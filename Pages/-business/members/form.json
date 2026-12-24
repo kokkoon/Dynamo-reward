@@ -1,0 +1,82 @@
+{
+  "display": "form",
+  "components": [
+    {
+      "label": "HTML",
+      "tag": "p",
+      "className": "",
+      "attrs": [
+        {
+          "attr": "",
+          "value": ""
+        }
+      ],
+      "content": "<div class=\"admin-wrapper container-fluid py-4\">\n    <div class=\"d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3\">\n        <div>\n            <h2 class=\"text-navy font-weight-bold mb-1\">CRM Member Registry</h2>\n            <p class=\"text-muted small mb-0\">Monitor registrations, trace verification OTP states, and track consumer channels.</p>\n        </div>\n        <div class=\"search-box-wrapper\">\n            <div class=\"input-group rounded-pill overflow-hidden bg-white shadow-sm border\">\n                <span class=\"input-group-text bg-white border-0 pr-0\">\n                    <span class=\"material-icons text-muted font-size-20\">search</span>\n                </span>\n                <input type=\"text\" id=\"member-search-input\" class=\"form-control border-0 px-3 py-2\" placeholder=\"Search by identifier or SID...\">\n            </div>\n        </div>\n    </div>\n\n    <div class=\"card shadow-sm border-0 rounded-lg overflow-hidden\">\n        <div class=\"admin-table-header d-none d-lg-flex row mx-0 py-3 bg-light border-bottom text-muted small font-weight-bold uppercase\">\n            <div class=\"col-lg-1 text-center\">SID</div>\n            <div class=\"col-lg-4\">Member Identity Channel</div>\n            <div class=\"col-lg-2 text-center\">Latest Secure OTP</div>\n            <div class=\"col-lg-3\">Registration Date</div>\n            <div class=\"col-lg-2 text-center\">Actions</div>\n        </div>\n\n        <div class=\"admin-table-body\" id=\"members-list-container\">\n            {% form.data.members.forEach(function(member) { %}\n            <div class=\"member-management-row row mx-0 align-items-center py-3 border-bottom\" \n                 data-id=\"{{member._id}}\" \n                 data-sid=\"{{member.sid}}\"\n                 data-identity=\"{{member.mobileEmail?.toLowerCase()}}\">\n                \n                <div class=\"col-12 col-lg-1 text-left text-lg-center mb-2 mb-lg-0\">\n                    <span class=\"badge bg-soft-navy text-navy font-weight-bold px-2.5 py-1.5 font-size-13\">\n                        #{{member.sid}}\n                    </span>\n                </div>\n\n                <div class=\"col-12 col-lg-4 mb-2 mb-lg-0\">\n                    <div class=\"d-flex align-items-center gap-3\">\n                        {% if (member.email) { %}\n                            <div class=\"identity-avatar bg-soft-purple text-purple\">\n                                <span class=\"material-icons\">email</span>\n                            </div>\n                            <div>\n                                <h6 class=\"mb-0 font-weight-bold text-navy text-break\">{{member.email}}</h6>\n                                <span class=\"badge bg-light text-muted border font-size-11 mt-1\">Email Account</span>\n                            </div>\n                        {% } else { %}\n                            <div class=\"identity-avatar bg-soft-blue text-primary\">\n                                <span class=\"material-icons\">smartphone</span>\n                            </div>\n                            <div>\n                                <h6 class=\"mb-0 font-weight-bold text-navy\">{{member.mobile}}</h6>\n                                <span class=\"badge bg-light text-muted border font-size-11 mt-1\">SMS Mobile Channel</span>\n                            </div>\n                        {% } %}\n                    </div>\n                </div>\n\n                <div class=\"col-6 col-lg-2 text-left text-lg-center mb-2 mb-lg-0\">\n                    <span class=\"d-inline-block d-lg-none text-muted small font-weight-bold mr-2\">Tracking OTP:</span>\n                    <code class=\"secure-otp-display font-weight-bold tracking-wider px-2 py-1 bg-light rounded text-danger\">\n                        {{member.verify_otp}}\n                    </code>\n                </div>\n\n                <div class=\"col-6 col-lg-3 text-left text-lg-left mb-2 mb-lg-0\">\n                    <span class=\"d-inline-block d-lg-none text-muted small font-weight-bold d-block mb-1\">Registration Date:</span>\n                    <div class=\"admin-date-wrapper\">\n                        <span class=\"d-block font-size-14 text-navy font-weight-bold\">\n                            {{ member.createdTime.substring(0, 10) }}\n                        </span>\n                        <span class=\"text-muted small d-block\">\n                            Time: {{ member.createdTime.substring(11, 16) }} UTC\n                        </span>\n                    </div>\n                </div>\n\n                <div class=\"col-12 col-lg-2 d-flex justify-content-end justify-content-lg-center align-items-center gap-2 mt-2 mt-lg-0 border-top-mobile-only\">\n                    <button type=\"button\" class=\"btn btn-sm btn-outline-secondary btn-crm-action btn-view-member\" title=\"View Logs\">\n                        <span class=\"material-icons font-size-16\">analytics</span>\n                    </button>\n                    <button type=\"button\" class=\"btn btn-sm btn-outline-danger btn-crm-action btn-delete-member\" title=\"Remove Profile\">\n                        <span class=\"material-icons font-size-16\">person_remove</span>\n                    </button>\n                </div>\n\n            </div>\n            {% }); %}\n        </div>\n    </div>\n</div>",
+      "refreshOnChange": false,
+      "customClass": "",
+      "hidden": false,
+      "tableView": false,
+      "modalEdit": false,
+      "key": "html",
+      "tags": [],
+      "properties": {},
+      "conditional": {
+        "show": null,
+        "when": null,
+        "eq": "",
+        "json": ""
+      },
+      "customConditional": "",
+      "logic": [],
+      "attributes": {},
+      "overlay": {
+        "style": "",
+        "page": "",
+        "left": "",
+        "top": "",
+        "width": "",
+        "height": ""
+      },
+      "type": "htmlelement",
+      "input": false,
+      "placeholder": "",
+      "prefix": "",
+      "suffix": "",
+      "multiple": false,
+      "defaultValue": null,
+      "protected": false,
+      "unique": false,
+      "persistent": false,
+      "clearOnHide": true,
+      "refreshOn": "",
+      "redrawOn": "",
+      "labelPosition": "top",
+      "description": "",
+      "errorLabel": "",
+      "tooltip": "",
+      "hideLabel": false,
+      "tabindex": "",
+      "disabled": false,
+      "autofocus": false,
+      "dbIndex": false,
+      "customDefaultValue": "",
+      "calculateValue": "",
+      "widget": null,
+      "validateOn": "change",
+      "validate": {
+        "required": false,
+        "custom": "",
+        "customPrivate": false,
+        "strictDateValidation": false,
+        "multiple": false,
+        "unique": false
+      },
+      "allowCalculateOverride": false,
+      "encrypted": false,
+      "showCharCount": false,
+      "showWordCount": false,
+      "allowMultipleMasks": false,
+      "id": "ex9vf1u"
+    }
+  ]
+}
