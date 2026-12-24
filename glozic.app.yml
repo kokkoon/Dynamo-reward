@@ -142,6 +142,22 @@ pages:
             - 'https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css'
             - 'https://cdn.jsdelivr.net/npm/flatpickr'
     -
+        pageId: 6af17e7abb6d4d001e6121c7
+        pageName: slide-list
+        pathName: /business
+        pathId: 69d8b5f39f68a2001e7f8f81
+        pageType: formio
+        localPath: Pages/-business/slide-list
+        files:
+            - form.json
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries: []
+    -
         pageId: 6b02ae069ffbe5001d487766
         pageName: branches
         pathName: /business
