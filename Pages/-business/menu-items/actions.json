@@ -1,0 +1,238 @@
+[
+  {
+    "name": "onSubmit",
+    "description": "Actions to be triggered manually",
+    "type": "manual",
+    "actions": [
+      {
+        "number": 0,
+        "next": 5,
+        "previous": null,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-0",
+          "actionTitle": "JS Editor",
+          "isHidden": false,
+          "nodeType": "JS Editor",
+          "actionName": "js_editor",
+          "isDisabled": false,
+          "properties": {
+            "variable": "formdata",
+            "value": "console.log(_var.submission)\nreturn(_var.submission)"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "jseditor",
+          "parent": "Functions"
+        }
+      },
+      {
+        "number": 5,
+        "next": 4,
+        "previous": 0,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-5",
+          "actionTitle": "If Else",
+          "isHidden": false,
+          "nodeType": "Condition",
+          "actionName": "IF_ELSE",
+          "isDisabled": false,
+          "properties": {
+            "type": "variable",
+            "whencondition": "{{formdata._id}}",
+            "operator": "is_not_empty",
+            "variable": "true"
+          }
+        },
+        "branches": [
+          {
+            "condition": false,
+            "name": "branch0",
+            "actions": [
+              {
+                "number": 8,
+                "next": 9,
+                "previous": null,
+                "parent": "node-5",
+                "configuration": {
+                  "actionID": "node-8",
+                  "actionTitle": "Collection Operation",
+                  "isHidden": false,
+                  "nodeType": "Collection",
+                  "actionName": "queryJson",
+                  "isDisabled": false,
+                  "properties": {
+                    "reqBody": "",
+                    "variable": "saveData",
+                    "requestType": "1",
+                    "isRequestBody": false,
+                    "isRequestBodyAssociated": false,
+                    "collectionId": "69e724771866cf001e29a272",
+                    "filters": "",
+                    "accessToken": "",
+                    "isCollectionEventTrigger": false,
+                    "fetchRecordField": "",
+                    "fetchRecordValue": "",
+                    "selectedCustomForm": "",
+                    "collectionFormSchema": "\"{{submission}}\"",
+                    "selectFields": [],
+                    "dataType": "array",
+                    "insertType": "insertOne",
+                    "isjsonquery": false,
+                    "jsonquery": null,
+                    "isAdvanceFilter": false,
+                    "advanceFilterJsonValue": null,
+                    "selectedAppId": "69a633ac2c98f8001e051a6a",
+                    "type": "collection_operation",
+                    "tenant": "dynamo-dev",
+                    "collection_opration_version": "2.0.0"
+                  }
+                },
+                "branches": null,
+                "taskType": "function",
+                "datatype": {
+                  "type": "collectionOperation",
+                  "parent": "Integration"
+                }
+              },
+              {
+                "number": 9,
+                "next": null,
+                "previous": 8,
+                "parent": "node-5",
+                "configuration": {
+                  "actionID": "node-9",
+                  "actionTitle": "Toast",
+                  "isHidden": false,
+                  "nodeType": "Toast",
+                  "actionName": "toast",
+                  "isDisabled": false,
+                  "properties": {
+                    "message": "Document Save successfully ",
+                    "color": "success",
+                    "text": "Toast"
+                  }
+                },
+                "branches": null,
+                "taskType": "function",
+                "datatype": {
+                  "type": "toast",
+                  "parent": "Functions"
+                }
+              }
+            ]
+          },
+          {
+            "condition": true,
+            "name": "branch1",
+            "actions": [
+              {
+                "number": 6,
+                "next": 7,
+                "previous": null,
+                "parent": "node-5",
+                "configuration": {
+                  "actionID": "node-6",
+                  "actionTitle": "Collection Operation",
+                  "isHidden": false,
+                  "nodeType": "Collection",
+                  "actionName": "queryJson",
+                  "isDisabled": false,
+                  "properties": {
+                    "reqBody": "",
+                    "variable": "saveValue",
+                    "requestType": "3",
+                    "isRequestBody": false,
+                    "isRequestBodyAssociated": true,
+                    "collectionId": "69e724771866cf001e29a272",
+                    "filters": "[{\"field\":\"documentId\",\"operator\":\"eq\",\"value\":\"{{formdata._id}}\"}]",
+                    "accessToken": "",
+                    "isCollectionEventTrigger": false,
+                    "fetchRecordField": "documentId",
+                    "fetchRecordValue": "{{formdata._id}}",
+                    "selectedCustomForm": "customForm",
+                    "collectionFormSchema": "\"{{submission}}\"",
+                    "selectFields": [],
+                    "dataType": "array",
+                    "insertType": "",
+                    "isjsonquery": false,
+                    "jsonquery": null,
+                    "isAdvanceFilter": false,
+                    "advanceFilterJsonValue": null,
+                    "selectedAppId": "69a633ac2c98f8001e051a6a",
+                    "type": "collection_operation",
+                    "tenant": "dynamo-dev",
+                    "collection_opration_version": "2.0.0"
+                  }
+                },
+                "branches": null,
+                "taskType": "function",
+                "datatype": {
+                  "type": "collectionOperation",
+                  "parent": "Integration"
+                }
+              },
+              {
+                "number": 7,
+                "next": null,
+                "previous": 6,
+                "parent": "node-5",
+                "configuration": {
+                  "actionID": "node-7",
+                  "actionTitle": "Toast",
+                  "isHidden": false,
+                  "nodeType": "Toast",
+                  "actionName": "toast",
+                  "isDisabled": false,
+                  "properties": {
+                    "message": "Document Update successfully ",
+                    "color": "success",
+                    "text": "Toast"
+                  }
+                },
+                "branches": null,
+                "taskType": "function",
+                "datatype": {
+                  "type": "toast",
+                  "parent": "Functions"
+                }
+              }
+            ]
+          }
+        ],
+        "taskType": "logic",
+        "datatype": {
+          "type": "IF_ELSE",
+          "parent": "Logic and controls"
+        }
+      },
+      {
+        "number": 4,
+        "next": null,
+        "previous": 5,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-4",
+          "actionTitle": "JS Editor",
+          "isHidden": false,
+          "nodeType": "JS Editor",
+          "actionName": "js_editor",
+          "isDisabled": false,
+          "properties": {
+            "variable": "goback",
+            "value": "setTimeout(() => {\n    //location.href = 'javascript:history.back()';\n    window.closeMenuDrawer();\n    window.fetchMenuItems();\n}, 2000);"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "jseditor",
+          "parent": "Functions"
+        }
+      }
+    ]
+  }
+]

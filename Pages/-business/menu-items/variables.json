@@ -1,0 +1,169 @@
+[
+  {
+    "url": "",
+    "var": "app",
+    "verified": false,
+    "type": "App",
+    "filters": [],
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "accessFiledValues": [],
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "options": "[]"
+  },
+  {
+    "url": "",
+    "var": "origin",
+    "verified": false,
+    "type": "JsExpression",
+    "filters": [],
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "defaultValue": "let origin = window.location.origin;\nif (origin.endsWith(\"dalemao.com\")) {\n  return(origin)\n} else {\n  return(origin + \"/\" + _var.app.name)\n}",
+    "accessFiledValues": [],
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "options": "[]"
+  },
+  {
+    "url": "",
+    "var": "categories",
+    "verified": false,
+    "type": "Collection",
+    "filters": [],
+    "connId": "69f12f98a22e7c001e9f4097",
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "accessFiledValues": [],
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "options": "{\"columns\":[{\"dataField\":\"documentId\",\"text\":\"documentId\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"order\",\"text\":\"Order\",\"sort\":true,\"datatype\":\"number\"},{\"dataField\":\"name\",\"text\":\"Name\",\"sort\":true,\"datatype\":\"string\"}],\"fieldsoptions\":[{\"value\":\"All\",\"label\":\"All\"},{\"value\":\"order\",\"label\":\"order\"},{\"value\":\"name\",\"label\":\"name\"}],\"AllFieldsoptions\":[{\"title\":\"Created\",\"key\":\"createdTime\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"Created By\",\"key\":\"createdBy\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"Modified\",\"key\":\"modifiedTime\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"Modified By\",\"key\":\"modifiedBy\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"sid\",\"key\":\"sid\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\",\"type\":\"number\"},{\"title\":\"Author\",\"key\":\"author\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"Order\",\"key\":\"order\",\"visible\":true,\"length\":\"0\",\"datatype\":\"number\",\"type\":\"number\"},{\"title\":\"_id\",\"key\":\"_id\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\"},{\"title\":\"Name\",\"key\":\"name\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Language\",\"key\":\"language\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Name\",\"key\":\"displayName\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"}]}",
+    "collection_opration_version": "2.0.0"
+  },
+  {
+    "url": "",
+    "var": "menus",
+    "verified": false,
+    "type": "Collection",
+    "filters": [
+      {
+        "index": 0,
+        "condition_type": "$and",
+        "filters": [
+          {
+            "index": 0,
+            "condition_type": "$and",
+            "filter": {
+              "field": "type",
+              "op": "eq",
+              "dataField": "aLaCarte"
+            }
+          }
+        ]
+      }
+    ],
+    "connId": "69e724771866cf001e29a272",
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "accessFiledValues": [],
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "options": "{\"columns\":[{\"dataField\":\"documentId\",\"text\":\"documentId\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"sid\",\"text\":\"sid\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"name\",\"text\":\"Name\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"type\",\"text\":\"Type\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"orderable\",\"text\":\"Orderable\",\"sort\":true,\"datatype\":\"boolean\"},{\"dataField\":\"category\",\"text\":\"Category\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"shortDescription\",\"text\":\"Short Description\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"price\",\"text\":\"Price\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"prepStation\",\"text\":\"Station\",\"sort\":true,\"datatype\":\"string\"}],\"fieldsoptions\":[{\"value\":\"All\",\"label\":\"All\"},{\"value\":\"sid\",\"label\":\"sid\"},{\"value\":\"name\",\"label\":\"name\"},{\"value\":\"type\",\"label\":\"type\"},{\"value\":\"orderable\",\"label\":\"orderable\"},{\"value\":\"category\",\"label\":\"category\"},{\"value\":\"shortDescription\",\"label\":\"shortDescription\"},{\"value\":\"price\",\"label\":\"price\"},{\"value\":\"prepStation\",\"label\":\"prepStation\"}],\"AllFieldsoptions\":[{\"title\":\"Created\",\"key\":\"createdTime\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"Created By\",\"key\":\"createdBy\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"Modified\",\"key\":\"modifiedTime\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"Modified By\",\"key\":\"modifiedBy\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"sid\",\"key\":\"sid\",\"visible\":true,\"length\":\"0\",\"datatype\":\"\",\"type\":\"number\"},{\"title\":\"Author\",\"key\":\"author\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"_id\",\"key\":\"_id\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\"},{\"title\":\"Item Type\",\"key\":\"itemType\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"radio\"},{\"title\":\"Name\",\"key\":\"name\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Size\",\"key\":\"size\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Type\",\"key\":\"type\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"radio\"},{\"title\":\"Category\",\"key\":\"category\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"select\",\"render_title\":\"row.category.label\"},{\"title\":\"Short Description\",\"key\":\"shortDescription\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Item\",\"key\":\"item\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"select\"},{\"title\":\"Price\",\"key\":\"price\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"currency\"},{\"title\":\"Group\",\"key\":\"group\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"select\"},{\"title\":\"Station\",\"key\":\"prepStation\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Item Code\",\"key\":\"itemCode\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Embedding Text\",\"key\":\"embedding_text\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Description\",\"key\":\"description\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textarea\"}]}",
+    "collection_opration_version": "2.0.0"
+  },
+  {
+    "url": "",
+    "var": "id",
+    "verified": false,
+    "type": "Input Variable",
+    "filters": [],
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "defaultValue": "id",
+    "accessFiledValues": [],
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "options": "[]",
+    "version": "v2"
+  },
+  {
+    "url": "",
+    "var": "menu",
+    "verified": false,
+    "type": "Object",
+    "filters": [
+      {
+        "index": 0,
+        "condition_type": "$and",
+        "filters": [
+          {
+            "index": 0,
+            "condition_type": "$and",
+            "filter": {
+              "field": "documentId",
+              "op": "eq",
+              "dataField": "{{id}}"
+            }
+          }
+        ]
+      }
+    ],
+    "connId": "69e724771866cf001e29a272",
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "accessFiledValues": [],
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "options": "{\"columns\":[{\"dataField\":\"documentId\",\"text\":\"documentId\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"sid\",\"text\":\"sid\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"name\",\"text\":\"Name\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"type\",\"text\":\"Type\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"orderable\",\"text\":\"Orderable\",\"sort\":true,\"datatype\":\"boolean\"},{\"dataField\":\"category\",\"text\":\"Category\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"shortDescription\",\"text\":\"Short Description\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"price\",\"text\":\"Price\",\"sort\":true,\"datatype\":\"string\"},{\"dataField\":\"prepStation\",\"text\":\"Station\",\"sort\":true,\"datatype\":\"string\"}],\"fieldsoptions\":[{\"value\":\"All\",\"label\":\"All\"},{\"value\":\"sid\",\"label\":\"sid\"},{\"value\":\"name\",\"label\":\"name\"},{\"value\":\"type\",\"label\":\"type\"},{\"value\":\"orderable\",\"label\":\"orderable\"},{\"value\":\"category\",\"label\":\"category\"},{\"value\":\"shortDescription\",\"label\":\"shortDescription\"},{\"value\":\"price\",\"label\":\"price\"},{\"value\":\"prepStation\",\"label\":\"prepStation\"}],\"AllFieldsoptions\":[{\"title\":\"Created\",\"key\":\"createdTime\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"Created By\",\"key\":\"createdBy\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"Modified\",\"key\":\"modifiedTime\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"Modified By\",\"key\":\"modifiedBy\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"sid\",\"key\":\"sid\",\"visible\":true,\"length\":\"0\",\"datatype\":\"\",\"type\":\"number\"},{\"title\":\"Author\",\"key\":\"author\",\"visible\":false,\"length\":\"0\",\"datatype\":\"\"},{\"title\":\"_id\",\"key\":\"_id\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\"},{\"title\":\"Item Type\",\"key\":\"itemType\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"radio\"},{\"title\":\"Name\",\"key\":\"name\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Size\",\"key\":\"size\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Type\",\"key\":\"type\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"radio\"},{\"title\":\"Category\",\"key\":\"category\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"select\",\"render_title\":\"row.category.label\"},{\"title\":\"Short Description\",\"key\":\"shortDescription\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Item\",\"key\":\"item\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"select\"},{\"title\":\"Price\",\"key\":\"price\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"currency\"},{\"title\":\"Group\",\"key\":\"group\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"select\"},{\"title\":\"Station\",\"key\":\"prepStation\",\"visible\":true,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Item Code\",\"key\":\"itemCode\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Embedding Text\",\"key\":\"embedding_text\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textfield\"},{\"title\":\"Description\",\"key\":\"description\",\"visible\":false,\"length\":\"0\",\"datatype\":\"string\",\"type\":\"textarea\"}]}",
+    "collection_opration_version": "2.0.0"
+  }
+]

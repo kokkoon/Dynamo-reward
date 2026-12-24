@@ -1,0 +1,45 @@
+{
+  "pageBeingLoaded": [
+    {
+      "id": 0,
+      "name": "pageBeingLoaded",
+      "type": "event",
+      "eventName": "Page being loaded",
+      "actions": [
+        {
+          "number": 0,
+          "next": null,
+          "previous": null,
+          "parent": "",
+          "configuration": {
+            "actionID": "node-0",
+            "actionTitle": "JS Editor",
+            "isHidden": false,
+            "nodeType": "JS Editor",
+            "actionName": "js_editor",
+            "isDisabled": true,
+            "properties": {
+              "variable": "setSubmissionData",
+              "value": "  const menu = window.form.data.menu || {};\n  const keysToDelete = ['close', 'submit', 'sid', 'connId', 'createdBy', 'createdTime', 'documentId', 'embedding', 'formId', 'modifiedBy','modifiedTime', 'tenant', 'updatedAt'];\n  keysToDelete.forEach(key => delete menu[key]);\n  //formio.data = structuredClone(menu);\n  //setTimeout(() => {\n    //formio.redraw();\n    //console.log(\"Hello after .2 seconds\");\n  //}, 200);\n  formio.setSubmission({data: menu})"
+            }
+          },
+          "branches": null,
+          "taskType": "function",
+          "datatype": {
+            "type": "jseditor",
+            "parent": "Functions"
+          }
+        }
+      ]
+    }
+  ],
+  "pageLoaded": [
+    {
+      "id": 0,
+      "name": "pageLoaded",
+      "type": "eventafter",
+      "eventName": "Page loaded",
+      "actions": []
+    }
+  ]
+}
