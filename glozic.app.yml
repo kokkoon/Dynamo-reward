@@ -9,4 +9,20 @@ git:
     remote: 'https://github.com/kokkoon/Dynamo-reward.git'
     defaultBranch: main
     syncPath: Pages
-pages: []
+pages:
+    -
+        pageId: 6b02ae069ffbe5001d487766
+        pageName: branches
+        pathName: /business
+        pathId: 69d8b5f39f68a2001e7f8f81
+        pageType: formio
+        localPath: Pages/-business/branches
+        files:
+            - form.json
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries: []
