@@ -1,0 +1,59 @@
+.page-content, body {
+    background-color: #f4f7f6 !important;
+}
+
+/* Scoped Wrapper - matching your Glozic layout */
+/* shadow p-3 mb-5 bg-light rounded */
+
+.gz-tb-card {
+    width: 95%;          /* Nearly full width on mobile */
+    margin: 0 auto;      /* Center the card */
+    background: #ffffff;
+    padding: 20px;       /* Reduced padding for small screens */
+    border-radius: 8px;
+    //box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.formio-component-milestones td:nth-child(1) { width: 15%; }
+.formio-component-milestones td:nth-child(2) { width: 35%; }
+.formio-component-milestones td:nth-child(3) { width: 35%; }
+
+.formio-component-terms td:nth-child(1) { width: 15%; }
+.formio-component-terms td:nth-child(2) { width: 65%; }
+
+/* When the screen is 768px or wider (Tablets/Desktops) */
+@media screen and (min-width: 768px) {
+    .gz-tb-card {
+        max-width: 90%;  /* Restrict width on larger screens */
+        padding: 20px;   /* Restore larger padding */
+    }
+}
+
+@media screen and (min-width: 768px) {
+  td:nth-child(1) {
+    width: 30%;
+  }
+  
+  td:nth-child(2) {
+    width: 30%;
+  }
+  
+  td:nth-child(3) {
+    width: 30%;
+  }
+  
+  td:nth-child(4) {
+    width: 10%
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .formio-component-contacts td {
+    width: 30%;
+  }
+
+  .formio-component-addresses td:nth-child(1) { width: 60%; }
+  .formio-component-addresses td:nth-child(2) { width: 30%; }
+  .formio-component-addresses td:nth-child(3) { width: 10%; }
+}

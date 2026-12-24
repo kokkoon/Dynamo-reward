@@ -1,0 +1,72 @@
+[
+  {
+    "name": "submitForm",
+    "description": "Actions to be triggered manually",
+    "type": "manual",
+    "actions": [
+      {
+        "number": 5,
+        "next": 6,
+        "previous": null,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-5",
+          "actionTitle": "Call a web service",
+          "isHidden": false,
+          "nodeType": "Call Web Service",
+          "actionName": "Call web service",
+          "isDisabled": false,
+          "properties": {
+            "apiUrl": "{{_baseurl}}/business/endpoint/business",
+            "reqMethod": "PUT",
+            "reqHeaders": "{\"Authorization\":\"Bearer Qa3h1l2XGoDs8qbGwRXqmRPYQYUEOZWuruGf5ptg\"}",
+            "reqBody": "{\n    \"data\" : \"{{submission}}\"\n}",
+            "variable": "company",
+            "type": "callwebservice",
+            "requestType": 1,
+            "isRequestHeaders": true,
+            "isRequestBody": true,
+            "isRequestBodyAssociated": false,
+            "collectionId": "company",
+            "contentType": "application/json",
+            "responseType": "responseBody",
+            "isMTLS": false,
+            "envList": [],
+            "tenant": "dynamo-dev"
+          }
+        },
+        "branches": null,
+        "taskType": "service",
+        "datatype": {
+          "type": "callWebService",
+          "parent": "Integration"
+        }
+      },
+      {
+        "number": 6,
+        "next": null,
+        "previous": 5,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-6",
+          "actionTitle": "Toast",
+          "isHidden": false,
+          "nodeType": "Toast",
+          "actionName": "toast",
+          "isDisabled": false,
+          "properties": {
+            "message": "Form Submitted",
+            "color": "Info",
+            "text": "Toast"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "toast",
+          "parent": "Functions"
+        }
+      }
+    ]
+  }
+]

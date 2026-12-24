@@ -1,0 +1,154 @@
+{
+  "$comment": "Local testing only. Same shape as the page Variables (form.data). Not imported into Glozic.",
+  "variables": {
+    "origin": null,
+    "user": {},
+    "app": {},
+    "sectors": [
+      {
+        "name": "Food & Beverage (F&B)",
+        "value": "FNB"
+      },
+      {
+        "name": "Personal Care & Wellness (Services)",
+        "value": "services"
+      },
+      {
+        "name": "Specialty Retail (Physical Goods)",
+        "value": "physicalGoods"
+      },
+      {
+        "name": "Professional & Lifestyle Services",
+        "value": "professionalLifestyle"
+      }
+    ],
+    "businessType": [
+      {
+        "sector": "FNB",
+        "name": "Full-Service Restaurant",
+        "value": "restaurant"
+      },
+      {
+        "sector": "FNB",
+        "name": "Quick Service (QSR)",
+        "value": "QSR"
+      },
+      {
+        "sector": "FNB",
+        "name": "Cafe & Coffee Shop",
+        "value": "cafe"
+      },
+      {
+        "sector": "FNB",
+        "name": "Bakery & Confectionery",
+        "value": "bakery"
+      },
+      {
+        "sector": "FNB",
+        "name": "Bar & Pub",
+        "value": "bar"
+      },
+      {
+        "sector": "FNB",
+        "name": "Hawker Stall / Food Truck",
+        "value": "stall"
+      },
+      {
+        "sector": "services",
+        "name": "Hair Salon",
+        "value": "hairSalon"
+      },
+      {
+        "sector": "services",
+        "name": "Nail Spa",
+        "value": "nailSpa"
+      },
+      {
+        "sector": "services",
+        "name": "Massage & Wellness",
+        "value": "massageWellness"
+      },
+      {
+        "sector": "services",
+        "name": "Beauty & Aesthetic Clinic",
+        "value": "beautyAesthetic"
+      },
+      {
+        "sector": "services",
+        "name": "Gym & Fitness",
+        "value": "gymFitness"
+      },
+      {
+        "sector": "physicalGoods",
+        "name": "Fashion & Apparel",
+        "value": "fashionApparel"
+      },
+      {
+        "sector": "physicalGoods",
+        "name": "Health & Beauty (Retail)",
+        "value": "healthBeauty"
+      },
+      {
+        "sector": "physicalGoods",
+        "name": "Electronics & Gadgets",
+        "value": "electronicsGadgets"
+      },
+      {
+        "sector": "physicalGoods",
+        "name": "Home & Living",
+        "value": "homeLiving"
+      },
+      {
+        "sector": "physicalGoods",
+        "name": "Pet Shop",
+        "value": "petShop"
+      },
+      {
+        "sector": "professionalLifestyle",
+        "name": "Optical Shop",
+        "value": "opticalShop"
+      },
+      {
+        "sector": "professionalLifestyle",
+        "name": "Laundry & Dry Cleaning",
+        "value": "laundry"
+      },
+      {
+        "sector": "professionalLifestyle",
+        "name": "Florist",
+        "value": "florist"
+      },
+      {
+        "sector": "professionalLifestyle",
+        "name": "Education / Enrichment",
+        "value": "education"
+      },
+      {
+        "sector": "professionalLifestyle",
+        "name": "Auto Workshop",
+        "value": "autoWorkshop"
+      }
+    ],
+    "business": {},
+    "company": null,
+    "currencyMap": null,
+    "languageOptions": null
+  },
+  "context": {
+    "user": {
+      "_id": "000000000000000000000001",
+      "firstName": "Test",
+      "lastName": "User",
+      "email": "test.user@example.com",
+      "status": true
+    },
+    "app": {
+      "id": "",
+      "name": "local-preview"
+    },
+    "tenant": {
+      "name": "local"
+    },
+    "query": {}
+  }
+}
