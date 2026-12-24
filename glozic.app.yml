@@ -60,6 +60,22 @@ pages:
         libraries:
             - 'https://cdn.jsdelivr.net/npm/chart.js'
     -
+        pageId: 6aa5daa690113f001e24dbfa
+        pageName: menu-items
+        pathName: /business
+        pathId: 69d8b5f39f68a2001e7f8f81
+        pageType: formio
+        localPath: Pages/-business/menu-items
+        files:
+            - form.json
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries: []
+    -
         pageId: 6b02ae069ffbe5001d487766
         pageName: branches
         pathName: /business
