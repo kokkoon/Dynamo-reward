@@ -1,0 +1,12 @@
+version: 2
+app:
+    id: 69a633ac2c98f8001e051a6a
+    name: reward
+    slug: reward
+tenant:
+    host: dynamo-dev
+git:
+    remote: 'https://github.com/kokkoon/Dynamo-reward.git'
+    defaultBranch: main
+    syncPath: Pages
+pages: []
