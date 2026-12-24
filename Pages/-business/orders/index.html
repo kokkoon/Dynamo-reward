@@ -1,0 +1,128 @@
+<div class="orders-module-scope">
+  <div class="om-container">
+    <div class="om-header-bar">
+      <h1>Orders Directory</h1>
+      <div style="display: flex; gap: 8px;">
+        <button class="om-btn om-btn-secondary" id="exportCsvBtn" onclick="exportFilteredCSV()">⬇ Export CSV</button>
+        <button class="om-btn om-btn-secondary" onclick="openColumnModal()">⚙ Column Settings</button>
+      </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="om-card">
+      <div class="om-filter-grid">
+        <!-- Branch (Inline) -->
+        <div class="om-form-group">
+          <label for="branchFilter">Branch:</label>
+          <select id="branchFilter" class="om-filter-control" style="width: 150px;">
+            <option value="">All Branches</option>
+          </select>
+        </div>
+
+        <!-- Date Range (Inline) -->
+        <div class="om-form-group">
+          <label for="dateRangePicker">Date Range:</label>
+          <div style="position: relative; display: flex; align-items: center; width: 220px;">
+            <input 
+              type="text" 
+              id="dateRangePicker" 
+              class="om-filter-control"
+              placeholder="All Time" 
+              readonly 
+              style="cursor: pointer; background: #fff; width: 100%; padding-right: 26px;" 
+            />
+            <button 
+              type="button" 
+              id="clearDateBtn" 
+              onclick="clearDateRange()" 
+              title="Clear date range (All Time)"
+              style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 16px; color: var(--om-text-muted); cursor: pointer; height: auto; padding: 0 2px; line-height: 1;"
+            >&times;</button>
+          </div>
+        </div>
+
+        <!-- Search (Inline) -->
+        <div class="om-form-group">
+          <label for="searchInput">Search:</label>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="om-filter-control" 
+            placeholder="Order / Table No" 
+            style="width: 180px;" 
+          />
+        </div>
+
+        <!-- Filter Button (Compact width) -->
+        <button class="om-btn om-btn-filter" onclick="applyFilters()">Filter</button>
+      </div>
+    </div>
+
+    <!-- Datatable Section -->
+    <div class="om-card">
+      <div class="om-table-responsive">
+        <table class="om-table" id="ordersTable">
+          <thead>
+            <tr id="tableHeaders"></tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="100%" class="om-loading-overlay">Loading data...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination / Footer controls -->
+      <div class="om-table-footer">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <label for="pageSizeSelect" style="font-size: 0.85rem; color: var(--om-text-muted); margin: 0;">Rows per page:</label>
+          <select id="pageSizeSelect" onchange="changePageSize(this.value)" style="height: 32px; width: 75px; padding: 4px 8px;">
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+          <span id="recordSummary" style="font-size: 0.85rem; color: var(--om-text-muted);"></span>
+        </div>
+
+        <div class="om-pagination-nav" id="paginationControls"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Isolated Column Settings Modal -->
+  <div class="om-modal-overlay" id="columnModal">
+    <div class="om-modal-card">
+      <h3 style="margin-top: 0; margin-bottom: 16px;">Configure Columns</h3>
+      <div class="om-checkbox-list" id="columnCheckboxes"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="om-btn om-btn-secondary" onclick="closeColumnModal()">Cancel</button>
+        <button class="om-btn" onclick="saveColumnSettings()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Drawer Backdrop -->
+  <div class="om-drawer-backdrop" id="orderDrawerBackdrop" onclick="closeOrderDrawer()"></div>
+
+  <!-- Right Drawer -->
+  <div class="om-drawer" id="orderDrawer">
+    <div class="om-drawer-header">
+      <div>
+        <h3 id="drawerOrderTitle">Order Details</h3>
+        <span id="drawerOrderSub" style="font-size: 0.8rem; color: var(--om-text-muted);"></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button class="om-btn om-btn-secondary" id="copyJsonBtn" onclick="copyOrderJson()" style="height: 32px; font-size: 0.8rem;">
+          📋 Copy JSON
+        </button>
+        <button class="om-drawer-close" onclick="closeOrderDrawer()">&times;</button>
+      </div>
+    </div>
+    <div class="om-drawer-body">
+      <pre class="om-json-viewer" id="drawerJsonContent"></pre>
+    </div>
+  </div>
+</div>

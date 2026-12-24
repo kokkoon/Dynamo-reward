@@ -1,0 +1,401 @@
+/* CSS Variables scoped only to this module */
+  .orders-module-scope {
+    --om-primary: #2563eb;
+    --om-primary-hover: #1d4ed8;
+    --om-bg: #f8fafc;
+    --om-surface: #ffffff;
+    --om-border: #e2e8f0;
+    --om-text: #0f172a;
+    --om-text-muted: #64748b;
+    --om-radius: 8px;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    color: var(--om-text);
+    padding: 12px;
+  }
+
+  .orders-module-scope * {
+    box-sizing: border-box;
+    margin-top: 5px;
+  }
+
+  .orders-module-scope .om-container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .orders-module-scope .om-card {
+    background: var(--om-surface);
+    border: 1px solid var(--om-border);
+    border-radius: var(--om-radius);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-bottom: 15px;
+    padding: 10px;
+  }
+
+  .orders-module-scope .om-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .orders-module-scope .om-header-bar h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--om-text);
+  }
+
+  /* Inline Filters Row */
+  .orders-module-scope .om-filter-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px 20px;
+    width: 100%;
+  }
+
+  /* Inline Form Groups (Label + Input side-by-side) */
+  .orders-module-scope .om-form-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .orders-module-scope .om-form-group label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--om-text-muted);
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  /* Input sizing */
+  .orders-module-scope .om-filter-control {
+    height: 36px;
+    padding: 6px 10px;
+    border: 1px solid var(--om-border);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .orders-module-scope .om-filter-control:focus {
+    border-color: var(--om-primary);
+  }
+
+  /* Auto/fitted width for filter button */
+  .orders-module-scope .om-btn-filter {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .orders-module-scope input,
+  .orders-module-scope select,
+  .orders-module-scope .om-btn {
+    height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--om-border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .orders-module-scope input:focus,
+  .orders-module-scope select:focus {
+    border-color: var(--om-primary);
+  }
+
+  .orders-module-scope .om-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    background: var(--om-primary);
+    color: #fff;
+    border: none;
+    line-height: normal;
+  }
+
+  .orders-module-scope .om-btn:hover {
+    background: var(--om-primary-hover);
+    color: #fff;
+  }
+
+  .orders-module-scope .om-btn-secondary {
+    background: #f1f5f9;
+    color: var(--om-text);
+    border: 1px solid var(--om-border);
+  }
+
+  .orders-module-scope .om-btn-secondary:hover {
+    background: #e2e8f0;
+    color: var(--om-text);
+  }
+
+  /* Table styling scoped strictly inside the module */
+  .orders-module-scope .om-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--om-border);
+    border-radius: var(--om-radius);
+    background: #fff;
+  }
+
+  .orders-module-scope table.om-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .orders-module-scope table.om-table thead {
+    background-color: #f8fafc;
+    border-bottom: 1px solid var(--om-border);
+  }
+
+  .orders-module-scope table.om-table th {
+    padding: 12px 16px;
+    font-weight: 600;
+    color: var(--om-text-muted);
+    white-space: nowrap;
+    user-select: none;
+    border: none;
+  }
+
+  .orders-module-scope table.om-table th.sortable {
+    cursor: pointer;
+  }
+
+  .orders-module-scope table.om-table th.sortable:hover {
+    background-color: #f1f5f9;
+    color: var(--om-text);
+  }
+
+  .orders-module-scope table.om-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--om-border);
+    border-top: none;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .orders-module-scope table.om-table tbody tr:hover {
+    background-color: #f8fafc;
+  }
+
+  .orders-module-scope .om-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .orders-module-scope .om-badge-success { background: #dcfce7; color: #166534; }
+  .orders-module-scope .om-badge-info { background: #e0f2fe; color: #075985; }
+
+  /* Table Footer / Pagination */
+  .orders-module-scope .om-table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0 0 0;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .orders-module-scope .om-pagination-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .orders-module-scope .om-page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+  }
+
+  .orders-module-scope .om-page-btn.active {
+    background: var(--om-primary);
+    color: #fff;
+    border-color: var(--om-primary);
+  }
+
+  /* Scoped Modal (No Bootstrap Conflict) */
+  .orders-module-scope .om-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    opacity: 1 !important;
+  }
+
+  .orders-module-scope .om-modal-overlay.show {
+    display: flex !important;
+  }
+
+  .orders-module-scope .om-modal-card {
+    background: #ffffff !important;
+    border-radius: var(--om-radius);
+    width: 480px;
+    max-width: 90%;
+    padding: 24px;
+    border: 1px solid var(--om-border);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 100000;
+    opacity: 1 !important;
+  }
+
+  .orders-module-scope .om-checkbox-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+  }
+
+  .orders-module-scope .om-checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .orders-module-scope .om-checkbox-item input {
+    height: auto;
+    margin: 0;
+  }
+
+  .orders-module-scope .om-loading-overlay {
+    text-align: center;
+    padding: 40px;
+    color: var(--om-text-muted);
+  }
+  
+  /* Make table rows visually interactive */
+  .orders-module-scope table.om-table tbody tr {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .orders-module-scope table.om-table tbody tr:hover {
+    background-color: #f1f5f9;
+  }
+  .orders-module-scope table.om-table tbody tr.om-row-selected {
+    background-color: #e2e8f0;
+  }
+
+  /* Right Drawer Backdrop */
+  .orders-module-scope .om-drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 99998;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .orders-module-scope .om-drawer-backdrop.show {
+    display: block;
+    opacity: 1;
+  }
+
+  /* Right Drawer Panel */
+  .orders-module-scope .om-drawer {
+    position: fixed;
+    top: 0;
+    right: -600px;
+    width: 560px;
+    max-width: 90vw;
+    height: 100vh;
+    background: #ffffff;
+    box-shadow: -6px 0 24px rgba(0, 0, 0, 0.15);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .orders-module-scope .om-drawer.show {
+    right: 0;
+  }
+
+  .orders-module-scope .om-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--om-border);
+    background: #f8fafc;
+  }
+
+  .orders-module-scope .om-drawer-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .orders-module-scope .om-drawer-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--om-text-muted);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+  .orders-module-scope .om-drawer-close:hover {
+    color: var(--om-text);
+    background: #e2e8f0;
+  }
+
+  .orders-module-scope .om-drawer-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #0f172a; /* Dark editor canvas for clear JSON readability */
+  }
+
+  .orders-module-scope .om-json-viewer {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  /* JSON syntax highlights */
+  .orders-module-scope .om-json-key { color: #38bdf8; }     /* Light blue keys */
+  .orders-module-scope .om-json-string { color: #a3e635; }  /* Green strings */
+  .orders-module-scope .om-json-number { color: #f59e0b; }  /* Amber numbers */
+  .orders-module-scope .om-json-boolean { color: #ec4899; } /* Pink booleans */
+  .orders-module-scope .om-json-null { color: #94a3b8; }    /* Muted gray null */
