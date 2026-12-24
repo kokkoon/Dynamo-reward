@@ -27,6 +27,23 @@ pages:
             - test-values.json
         libraries: []
     -
+        pageId: 6a5d82dd75e4c1001fcd4ff7
+        pageName: dashboard
+        pathName: /business
+        pathId: 69d8b5f39f68a2001e7f8f81
+        pageType: html
+        localPath: Pages/-business/dashboard
+        files:
+            - index.html
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries:
+            - 'https://cdn.jsdelivr.net/npm/chart.js'
+    -
         pageId: 6b02ae069ffbe5001d487766
         pageName: branches
         pathName: /business
