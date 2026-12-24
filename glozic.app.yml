@@ -11,6 +11,22 @@ git:
     syncPath: Pages
 pages:
     -
+        pageId: 6a082b11033630001eb98ecb
+        pageName: rewards
+        pathName: /business
+        pathId: 69d8b5f39f68a2001e7f8f81
+        pageType: formio
+        localPath: Pages/-business/rewards
+        files:
+            - form.json
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries: []
+    -
         pageId: 6a082b6a033630001eb98ecd
         pageName: members
         pathName: /business
