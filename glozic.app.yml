@@ -76,6 +76,22 @@ pages:
             - test-values.json
         libraries: []
     -
+        pageId: 6aa60adf90113f001e24dca9
+        pageName: menu-categories
+        pathName: /business
+        pathId: 69d8b5f39f68a2001e7f8f81
+        pageType: formio
+        localPath: Pages/-business/menu-categories
+        files:
+            - form.json
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries: []
+    -
         pageId: 6b02ae069ffbe5001d487766
         pageName: branches
         pathName: /business
