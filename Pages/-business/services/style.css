@@ -1,0 +1,74 @@
+.bg-navy { background-color: #1a2a3a !important; }
+.font-code { font-family: ui-monospace, Consolas, monospace; }
+.outline-none { outline: none !important; }
+.gap-2 { gap: 0.5rem !important; }
+.gap-3 { gap: 1rem !important; }
+
+/* --- ADMIN PANEL SPECIFIC STYLES --- */
+.text-navy {
+    color: #1a2a3a;
+}
+.bg-soft-navy {
+    background-color: #eef2f7;
+}
+
+/* Service Initial/Code visual placeholder */
+.service-code-badge {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.service-management-row {
+    background-color: #fff;
+    transition: background-color 0.2s ease;
+}
+
+.service-management-row:hover {
+    background-color: #fafdff;
+}
+
+/* Text clipping framework to maintain a highly structured layout grid */
+.text-truncate-custom {
+    max-width: 320px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Utilities for structural action icon buttons */
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+/* Customizing font scales for metrics inside a backend interface */
+.admin-metric, .admin-price {
+    font-size: 0.95rem;
+}
+
+/* --- TABLET/MOBILE MATRIX ADAPTATION --- */
+@media (max-width: 991.98px) {
+    .service-management-row {
+        margin: 15px !important;
+        border: 1px solid #e3e6f0;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        padding: 15px 5px !important;
+    }
+    .text-truncate-custom {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
