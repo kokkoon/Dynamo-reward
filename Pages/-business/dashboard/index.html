@@ -1,0 +1,274 @@
+<div class="dashboard-container" id="dashboard">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="brand">
+            <h1>
+                <span class="material-icons" style="color:#60a5fa;">storefront</span>
+                <span id="company-name-header">Dynamo</span>
+                <span style="font-size:12px; font-weight:400; color:#94a3b8; margin-left:4px;">Command Center</span>
+            </h1>
+        </div>
+        <div class="header-controls">
+            <div class="meta-pill" id="timezone-pill" style="display:none;">
+                <span class="material-icons" style="font-size:14px; color:#94a3b8;">public</span>
+                <span id="company-tz">UTC</span>
+            </div>
+            <div class="meta-pill" id="date-pill">
+                <span class="material-icons" style="font-size:15px; color:#94a3b8;">calendar_today</span>
+                <span id="business-date">Today</span>
+            </div>
+            <div class="live-indicator" id="data-source-indicator">
+                <span class="dot"></span>
+                <span id="data-source-label">Checking Data...</span>
+            </div>
+            <button id="refresh-data" class="btn-icon" title="Refresh Data">
+                <span class="material-icons">refresh</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Dual Panel -->
+    <div class="main-layout">
+        <!-- Left Panel: Grouped by Branch -->
+        <aside class="branch-list-panel">
+            <div class="branch-list-header">
+                <div class="branch-header-top">
+                    <h2>
+                        <span class="material-icons" style="font-size:16px; color:#2563eb;">apartment</span>
+                        Branches
+                    </h2>
+                    <span class="badge-count" id="branch-count">0</span>
+                </div>
+                <div class="search-box">
+                    <span class="material-icons">search</span>
+                    <input type="text" id="branch-search" placeholder="Search branch ID / name...">
+                </div>
+            </div>
+            <div class="branch-list-container" id="branch-list">
+                <!-- Branches rendered dynamically -->
+            </div>
+        </aside>
+
+        <!-- Main Panel: Content & Analytics -->
+        <main class="main-content-panel">
+            <!-- Active Context Filter Breadcrumb -->
+            <div class="context-bar">
+                <div class="filter-summary">
+                    <span class="material-icons" style="font-size:17px; color:#64748b;">tune</span>
+                    <span>Active Filter:</span>
+                    <span class="pill" id="active-branch-name">All Branches Consolidated</span>
+                </div>
+                <div style="font-size:11px; color:#64748b;" id="filter-terminal-summary">
+                    Showing aggregated real-time order logs
+                </div>
+            </div>
+
+            <!-- Stats Overview Row -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">
+                        <span>Total Orders</span>
+                        <span class="material-icons" style="font-size:16px; color:#64748b;">receipt_long</span>
+                    </div>
+                    <div class="stat-value" id="total-orders">0</div>
+                    <div class="stat-sub">
+                        <span class="stat-change positive" id="orders-change">
+                            <span class="material-icons">arrow_upward</span> 0%
+                        </span>
+                        <span>vs previous hr</span>
+                    </div>
+                </div>
+
+                <div class="stat-card revenue-card">
+                    <div class="stat-label">
+                        <span>Total Revenue</span>
+                        <span class="material-icons" style="font-size:16px; color:#10b981;">payments</span>
+                    </div>
+                    <div class="stat-value" id="total-revenue">$0</div>
+                    <div class="stat-sub">
+                        <span class="stat-change positive" id="revenue-change">
+                            <span class="material-icons">arrow_upward</span> 0%
+                        </span>
+                        <span>Gross Sales</span>
+                    </div>
+                </div>
+
+                <div class="stat-card sla-card">
+                    <div class="stat-label">
+                        <span>Average Order</span>
+                        <span class="material-icons" style="font-size:16px; color:#f59e0b;">shopping_bag</span>
+                    </div>
+                    <div class="stat-value" id="avg-order">$0</div>
+                    <div class="stat-sub">
+                        <span class="stat-change positive" id="avg-change">
+                            <span class="material-icons">arrow_upward</span> 0%
+                        </span>
+                        <span>Per ticket avg</span>
+                    </div>
+                </div>
+
+                <div class="stat-card term-card">
+                    <div class="stat-label">
+                        <span>Active Tables / Kiosks</span>
+                        <span class="material-icons" style="font-size:16px; color:#6366f1;">point_of_sale</span>
+                    </div>
+                    <div class="stat-value" id="active-terminals">0</div>
+                    <div class="stat-sub" id="active-terminal-sub" style="color:#2563eb; font-weight:600;">
+                        Ready for orders
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLA & Kitchen Service Fulfillment Section -->
+            <section class="sla-section">
+                <div class="sla-title-area">
+                    <h3>
+                        <span class="material-icons" style="color:#d97706; font-size:18px;">timer</span>
+                        Fulfillment SLA
+                    </h3>
+                    <p>Duration measured from order <strong>New</strong> status until <strong>Served</strong> or <strong>closed</strong> in audit trail.</p>
+                </div>
+                <div class="sla-metrics-row">
+                    <div class="sla-metric-box">
+                        <div class="sla-metric-label">
+                            <span class="material-icons" style="font-size:13px; color:#3b82f6;">schedule</span>
+                            Avg Serving Time
+                        </div>
+                        <div class="sla-metric-value" id="sla-avg">--</div>
+                    </div>
+                    <div class="sla-metric-box">
+                        <div class="sla-metric-label">
+                            <span class="material-icons" style="font-size:13px; color:#10b981;">flash_on</span>
+                            Shortest / Min
+                        </div>
+                        <div class="sla-metric-value fast" id="sla-min">--</div>
+                    </div>
+                    <div class="sla-metric-box highlight">
+                        <div class="sla-metric-label">
+                            <span class="material-icons" style="font-size:13px; color:#d97706;">warning_amber</span>
+                            Longest / Max
+                        </div>
+                        <div class="sla-metric-value slow" id="sla-max">--</div>
+                    </div>
+                    <div>
+                        <button class="btn-view-slow" id="btn-jump-longest">
+                            <span class="material-icons">sort</span>
+                            View Top 10 Longest
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Middle Charts Section -->
+            <section class="middle-section">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-title">
+                            <span class="material-icons" style="font-size:16px; color:#2563eb;">trending_up</span>
+                            Sales & Order Trends
+                        </span>
+                        <div class="chart-tabs">
+                            <button class="chart-tab active" data-period="hourly">Hourly</button>
+                            <button class="chart-tab" data-period="daily">Daily</button>
+                            <button class="chart-tab" data-period="weekly">Weekly</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="trend-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-title">
+                            <span class="material-icons" style="font-size:16px; color:#8b5cf6;">pie_chart</span>
+                            Category Distribution
+                        </span>
+                        <div class="chart-tabs">
+                            <button class="chart-tab active" data-type="orders">Orders</button>
+                            <button class="chart-tab" data-type="revenue">Revenue</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="category-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Section: Category Breakdown & Top 10 Longest Serving Orders -->
+            <section class="bottom-section">
+                <!-- Category Breakdown Table -->
+                <div class="data-panel">
+                    <div class="panel-header">
+                        <h3>
+                            <span class="material-icons" style="font-size:16px; color:#0f172a;">category</span>
+                            Menu Category Performance
+                        </h3>
+                        <span class="subtext">Sorted by revenue</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="dynamo-table" id="performance-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th class="num">Orders</th>
+                                    <th class="num">Revenue</th>
+                                    <th class="num">Avg Price</th>
+                                    <th class="num">Share</th>
+                                </tr>
+                            </thead>
+                            <tbody id="performance-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Top 10 Longest Serving Times Table -->
+                <div class="data-panel" id="longest-orders-panel">
+                    <div class="panel-header">
+                        <h3>
+                            <span class="material-icons" style="font-size:16px; color:#d97706;">hourglass_top</span>
+                            Top 10 Longest Serving Time Orders
+                        </h3>
+                        <span class="subtext">Audit Trail SLA Breach Watch</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="dynamo-table" id="sla-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:30px;">#</th>
+                                    <th>Order No</th>
+                                    <th>Branch</th>
+                                    <th>Table/Kiosk</th>
+                                    <th class="num">Serving Time</th>
+                                    <th>Order Placed</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sla-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- Audit Trail Drill-Down Modal -->
+<div class="modal-overlay" id="order-modal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="modal-order-title" style="font-size:14px; display:flex; align-items:center; gap:8px;">
+                <span class="material-icons" style="font-size:18px; color:#f59e0b;">receipt</span>
+                Order Audit Trail
+            </h3>
+            <button class="btn-icon" id="close-modal"><span class="material-icons">close</span></button>
+        </div>
+        <div class="modal-body" id="modal-order-content">
+            <!-- Timeline will be generated here -->
+        </div>
+    </div>
+</div>
