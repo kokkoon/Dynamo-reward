@@ -1,0 +1,95 @@
+[
+  {
+    "name": "onSubmit",
+    "description": "Actions to be triggered manually",
+    "type": "manual",
+    "actions": [
+      {
+        "number": 0,
+        "next": 3,
+        "previous": null,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-0",
+          "actionTitle": "JS Editor",
+          "isHidden": false,
+          "nodeType": "JS Editor",
+          "actionName": "js_editor",
+          "isDisabled": false,
+          "properties": {
+            "variable": "formdata",
+            "value": "console.log(_var.submission)\nreturn(_var.submission)"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "jseditor",
+          "parent": "Functions"
+        }
+      },
+      {
+        "number": 3,
+        "next": 4,
+        "previous": 0,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-3",
+          "actionTitle": "Call a web service",
+          "isHidden": false,
+          "nodeType": "Call Web Service",
+          "actionName": "Call web service",
+          "isDisabled": false,
+          "properties": {
+            "apiUrl": "{{_baseurl}}/business/endpoint/branch",
+            "reqMethod": "POST",
+            "reqHeaders": "{\"Authorization\":\"Bearer Qa3h1l2XGoDs8qbGwRXqmRPYQYUEOZWuruGf5ptg\"}",
+            "reqBody": "{\n    \"data\":\"{{submission}}\"\n}",
+            "variable": "branch",
+            "type": "callwebservice",
+            "requestType": 1,
+            "isRequestHeaders": true,
+            "isRequestBody": true,
+            "isRequestBodyAssociated": false,
+            "collectionId": "branch",
+            "contentType": "application/json",
+            "responseType": "responseBody",
+            "isMTLS": false,
+            "envList": [],
+            "tenant": "dynamo-dev"
+          }
+        },
+        "branches": null,
+        "taskType": "service",
+        "datatype": {
+          "type": "callWebService",
+          "parent": "Integration"
+        }
+      },
+      {
+        "number": 4,
+        "next": null,
+        "previous": 3,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-4",
+          "actionTitle": "JS Editor",
+          "isHidden": false,
+          "nodeType": "JS Editor",
+          "actionName": "js_editor",
+          "isDisabled": false,
+          "properties": {
+            "variable": "saveBranch",
+            "value": "setTimeout(() => {\n  window.closeBranchModal();\n  window.fetchBranches();\n})"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "jseditor",
+          "parent": "Functions"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,336 @@
+/* ===============================================================
+   Root Scope & Layout Reset
+   ============================================================= */
+.branch-module-scope {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #334155;
+  position: relative;
+}
+
+/* Hide the editor card anywhere in the standard page layout before reparenting */
+.branch-module-scope > .gz-tb-card,
+.branch-module-scope .formio-component-div2:not(.bm-modal-body .formio-component-div2) {
+  display: none !important;
+}
+
+/* When moved inside the modal body, make it visible and transparent */
+.bm-modal-body .gz-tb-card,
+.bm-modal-body .formio-component-div2 {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.bm-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.bm-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.bm-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* ======================================================================
+   Filter Bar
+   ==================================================================== */
+.bm-filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.bm-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bm-form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0;
+}
+
+.bm-filter-control {
+  height: 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  color: #1e293b;
+  background-color: #ffffff;
+}
+
+.bm-filter-control:focus {
+  outline: none;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.15);
+}
+
+/* ==================================================================
+   Buttons
+   ================================================================ */
+.bm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.bm-btn-primary { background: #0d9488; color: #ffffff; }
+.bm-btn-primary:hover { background: #0f766e; }
+
+.bm-btn-secondary { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+.bm-btn-secondary:hover { background: #f1f5f9; }
+
+.bm-btn-filter { background: #1e293b; color: #ffffff; }
+.bm-btn-filter:hover { background: #0f172a; }
+
+/* ====================================================================
+   Datatable
+   =================================================================== */
+.bm-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bm-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.bm-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-bottom: 2px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.bm-table th.sortable { cursor: pointer; user-select: none; }
+.bm-table th.sortable:hover { background: #f1f5f9; }
+
+.bm-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.bm-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.bm-table tbody tr:hover { background: #f8fafc; }
+.bm-table tbody tr.bm-row-selected { background: #ccfbf1 !important; }
+
+.bm-loading-overlay {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+/* Badges */
+.bm-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.bm-badge-neutral { background: #f1f5f9; color: #475569; }
+.bm-badge-success { background: #dcfce7; color: #166534; }
+.bm-badge-danger { background: #fee2e2; color: #991b1b; }
+
+/* Pagination */
+.bm-table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 8px;
+}
+
+.bm-pagination-nav { display: flex; gap: 4px; }
+.bm-page-btn { min-width: 32px; height: 32px; padding: 0 6px; }
+.bm-page-btn.active {
+  background: #0d9488 !important;
+  color: #ffffff !important;
+  border-color: #0d9488 !important;
+}
+
+/* ======================================================================
+   Modals (Add/Edit Branch Modal & Column Settings Modal)
+   ==================================================================== */
+.bm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 9998;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.bm-modal-overlay.show {
+  display: flex;
+}
+
+.bm-modal-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 90vw;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.bm-editor-modal-card {
+  background: #ffffff;
+  border-radius: 10px;
+  width: 820px;
+  max-width: 95vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  animation: bmModalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes bmModalFadeIn {
+  from { opacity: 0; transform: scale(0.97) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.bm-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.bm-modal-close {
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.bm-modal-close:hover {
+  color: #0f172a;
+  background-color: #e2e8f0;
+}
+
+.bm-modal-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ===================================================================
+   Form.io Components Inside Modal
+   ================================================================= */
+.bm-modal-body .nav-tabs {
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 20px;
+  gap: 6px;
+}
+
+.bm-modal-body .nav-tabs .nav-link {
+  border: none;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 6px 6px 0 0;
+}
+
+.bm-modal-body .nav-tabs .nav-link:hover {
+  color: #0d9488;
+  background-color: #f8fafc;
+}
+
+.bm-modal-body .nav-tabs .nav-link.active {
+  color: #0d9488;
+  border-bottom: 2px solid #0d9488;
+  background-color: transparent;
+}
+
+.bm-modal-body .form-control,
+.bm-modal-body .choices__inner {
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  padding: 6px 10px !important;
+  font-size: 14px;
+}
+
+.bm-modal-body .form-control:focus {
+  border-color: #0d9488 !important;
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.15) !important;
+}
+
+.bm-modal-body .btn-primary {
+  background-color: #0d9488 !important;
+  border-color: #0d9488 !important;
+}
+
+.bm-modal-body .btn-primary:hover {
+  background-color: #0f766e !important;
+}
+
+.bm-checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.bm-checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #334155;
+  cursor: pointer;
+}
