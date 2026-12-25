@@ -1,0 +1,877 @@
+.branch-layout-editor {
+  --ble-ink: #172033;
+  --ble-muted: #697586;
+  --ble-border: #e2e8f0;
+  --ble-surface: #ffffff;
+  --ble-background: #f5f7fb;
+  --ble-primary: #2563eb;
+  --ble-grid: 20px;
+  box-sizing: border-box;
+  min-height: calc(100vh - 32px);
+  padding: 24px;
+  color: var(--ble-ink);
+  background: var(--ble-background);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.branch-layout-editor *,
+.branch-layout-editor *::before,
+.branch-layout-editor *::after {
+  box-sizing: border-box;
+}
+
+.branch-layout-editor .ble-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 auto 18px;
+  max-width: 1800px;
+}
+
+.branch-layout-editor .ble-title-block {
+  min-width: 220px;
+}
+
+.branch-layout-editor .ble-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 9px;
+  color: #526174;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.branch-layout-editor .ble-back-link:hover {
+  color: var(--ble-primary);
+}
+
+.branch-layout-editor .ble-back-link .material-icons {
+  font-size: 17px;
+}
+
+.branch-layout-editor h1,
+.branch-layout-editor h2,
+.branch-layout-editor h3,
+.branch-layout-editor p {
+  margin-top: 0;
+}
+
+.branch-layout-editor h1 {
+  margin-bottom: 5px;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.branch-layout-editor .ble-title-block p,
+.branch-layout-editor .ble-panel-heading p {
+  margin-bottom: 0;
+  color: var(--ble-muted);
+  font-size: 13px;
+}
+
+.branch-layout-editor .ble-header-controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.branch-layout-editor .ble-branch-field {
+  display: grid;
+  gap: 5px;
+  min-width: 170px;
+  color: #526174;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.branch-layout-editor .ble-branch-field small {
+  color: #8a94a3;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.branch-layout-editor .ble-branch-name-field {
+  min-width: 150px;
+}
+
+.branch-layout-editor input,
+.branch-layout-editor select,
+.branch-layout-editor textarea {
+  width: 100%;
+  border: 1px solid #d7deea;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: var(--ble-ink);
+  font: inherit;
+}
+
+.branch-layout-editor input,
+.branch-layout-editor select {
+  min-height: 37px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.branch-layout-editor input:focus,
+.branch-layout-editor select:focus,
+.branch-layout-editor textarea:focus {
+  border-color: #83aaf8;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+}
+
+.branch-layout-editor button {
+  font: inherit;
+}
+
+.branch-layout-editor .ble-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 37px;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.branch-layout-editor .ble-button .material-icons {
+  font-size: 17px;
+}
+
+.branch-layout-editor .ble-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.branch-layout-editor .ble-button-primary {
+  border-color: var(--ble-primary);
+  background: var(--ble-primary);
+  color: #fff;
+}
+
+.branch-layout-editor .ble-button-primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.branch-layout-editor .ble-button-secondary {
+  border-color: var(--ble-border);
+  background: #fff;
+  color: #334155;
+}
+
+.branch-layout-editor .ble-button-secondary:hover:not(:disabled),
+.branch-layout-editor .ble-button-quiet:hover:not(:disabled) {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.branch-layout-editor .ble-button-quiet,
+.branch-layout-editor .ble-button-danger-quiet {
+  min-height: 32px;
+  padding: 6px 8px;
+  background: transparent;
+  color: #526174;
+  font-size: 11px;
+}
+
+.branch-layout-editor .ble-button-danger-quiet {
+  color: #be3b42;
+}
+
+.branch-layout-editor .ble-button-danger-quiet:hover:not(:disabled) {
+  background: #fff1f2;
+}
+
+.branch-layout-editor .ble-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 1800px;
+  margin: 0 auto 14px;
+  padding: 10px 13px;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #38557f;
+  font-size: 12px;
+}
+
+.branch-layout-editor .ble-status-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3b82f6;
+}
+
+.branch-layout-editor .ble-statusbar[data-tone="success"] {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.branch-layout-editor .ble-statusbar[data-tone="success"] .ble-status-dot {
+  background: #22c55e;
+}
+
+.branch-layout-editor .ble-statusbar[data-tone="error"] {
+  border-color: #fecaca;
+  background: #fff7f7;
+  color: #991b1b;
+}
+
+.branch-layout-editor .ble-statusbar[data-tone="error"] .ble-status-dot {
+  background: #ef4444;
+}
+
+.branch-layout-editor .ble-storage-note {
+  margin-left: auto;
+  color: #64748b;
+  font-size: 11px;
+  text-align: right;
+}
+
+.branch-layout-editor .ble-workspace {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 260px;
+  align-items: stretch;
+  gap: 14px;
+  max-width: 1800px;
+  min-height: 700px;
+  margin: 0 auto;
+}
+
+.branch-layout-editor .ble-panel {
+  min-width: 0;
+  border: 1px solid var(--ble-border);
+  border-radius: 10px;
+  background: var(--ble-surface);
+  box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
+}
+
+.branch-layout-editor .ble-tools-panel,
+.branch-layout-editor .ble-inspector-panel {
+  padding: 17px 15px;
+}
+
+.branch-layout-editor .ble-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.branch-layout-editor .ble-panel-heading h2,
+.branch-layout-editor .ble-canvas-toolbar h2 {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.branch-layout-editor .ble-panel-heading p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.branch-layout-editor .ble-tool-section {
+  margin-top: 23px;
+}
+
+.branch-layout-editor .ble-tool-section h3 {
+  margin-bottom: 9px;
+  color: #657184;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.branch-layout-editor .ble-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.branch-layout-editor .ble-tool-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 76px;
+  padding: 8px 4px;
+  border: 1px solid #e4e9f1;
+  border-radius: 8px;
+  background: #fff;
+  color: #3a4658;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 650;
+  transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+}
+
+.branch-layout-editor .ble-tool-button:hover {
+  transform: translateY(-1px);
+  border-color: #a9c4fa;
+  background: #f8fbff;
+}
+
+.branch-layout-editor .ble-tool-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 27px;
+  border: 1px solid #93b4f7;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.branch-layout-editor .ble-icon-wide {
+  width: 39px;
+}
+
+.branch-layout-editor .ble-icon-round {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.branch-layout-editor .ble-icon-booth {
+  border-color: #c4b5fd;
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+
+.branch-layout-editor .ble-icon-counter {
+  width: 40px;
+  border-color: #fdba74;
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.branch-layout-editor .ble-icon-wall {
+  width: 38px;
+  height: 7px;
+  border: 0;
+  border-radius: 3px;
+  background: #64748b;
+}
+
+.branch-layout-editor .ble-icon-entrance {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 17px;
+}
+
+.branch-layout-editor .ble-tool-hint {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #657184;
+}
+
+.branch-layout-editor .ble-tool-hint .material-icons {
+  flex: 0 0 auto;
+  color: #e4a11b;
+  font-size: 17px;
+}
+
+.branch-layout-editor .ble-tool-hint p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.branch-layout-editor .ble-canvas-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.branch-layout-editor .ble-canvas-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 58px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ble-border);
+}
+
+.branch-layout-editor .ble-canvas-toolbar h2 {
+  margin-bottom: 2px;
+}
+
+.branch-layout-editor .ble-canvas-toolbar span:not(.material-icons) {
+  color: #7b8796;
+  font-size: 10px;
+}
+
+.branch-layout-editor .ble-canvas-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.branch-layout-editor .ble-canvas-scroll {
+  flex: 1 1 auto;
+  min-height: 500px;
+  overflow: auto;
+  padding: 18px;
+  background: #f7f9fc;
+}
+
+.branch-layout-editor .ble-canvas {
+  position: relative;
+  width: 1200px;
+  height: 760px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 16%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 16%) 1px, transparent 1px);
+  background-size: var(--ble-grid) var(--ble-grid);
+  box-shadow: 0 4px 14px rgb(15 23 42 / 6%);
+  touch-action: none;
+}
+
+.branch-layout-editor .ble-empty-canvas {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 30px;
+  color: #8a94a3;
+  pointer-events: none;
+  text-align: center;
+}
+
+.branch-layout-editor .ble-empty-canvas .material-icons {
+  margin-bottom: 9px;
+  color: #b6c2d2;
+  font-size: 34px;
+}
+
+.branch-layout-editor .ble-empty-canvas strong {
+  color: #546174;
+  font-size: 14px;
+}
+
+.branch-layout-editor .ble-empty-canvas span:last-child {
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.branch-layout-editor .ble-object {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px;
+  border: 2px solid #6094ed;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #1e3a66;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.branch-layout-editor .ble-object:active {
+  cursor: grabbing;
+}
+
+.branch-layout-editor .ble-object.ble-object-selected {
+  z-index: 3;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 20%);
+}
+
+.branch-layout-editor .ble-object.ble-object-round {
+  border-radius: 50%;
+}
+
+.branch-layout-editor .ble-object.ble-object-square {
+  border-radius: 5px;
+}
+
+.branch-layout-editor .ble-object.ble-object-booth {
+  border-color: #a78bfa;
+  background: #f5f3ff;
+  color: #5b21b6;
+}
+
+.branch-layout-editor .ble-object.ble-object-counter {
+  border-color: #fb923c;
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.branch-layout-editor .ble-object.ble-object-wall {
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: #64748b;
+}
+
+.branch-layout-editor .ble-object.ble-object-entrance {
+  border: 2px dashed #22a05a;
+  border-radius: 4px;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.branch-layout-editor .ble-object-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.branch-layout-editor .ble-object-meta {
+  color: #5f6f85;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.branch-layout-editor .ble-object-wall .ble-object-name {
+  display: none;
+}
+
+.branch-layout-editor .ble-object-wall.ble-object-selected {
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 20%);
+}
+
+.branch-layout-editor .ble-resize-handle {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  background: #f97316;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 25%);
+  cursor: nwse-resize;
+}
+
+.branch-layout-editor .ble-canvas-footer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--ble-border);
+  color: #6b7788;
+  font-size: 10px;
+}
+
+.branch-layout-editor .ble-canvas-footer #ble-object-count {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.branch-layout-editor .ble-legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #6094ed;
+}
+
+.branch-layout-editor .ble-legend-fixture {
+  background: #a78bfa;
+}
+
+.branch-layout-editor .ble-inspector-content {
+  margin-top: 18px;
+}
+
+.branch-layout-editor .ble-inspector-empty {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 35px 9px;
+  color: #8994a3;
+  text-align: center;
+}
+
+.branch-layout-editor .ble-inspector-empty .material-icons {
+  color: #b5c0cf;
+  font-size: 27px;
+}
+
+.branch-layout-editor .ble-inspector-empty p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.branch-layout-editor .ble-property-group {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 15px;
+  color: #566274;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.branch-layout-editor .ble-property-group input,
+.branch-layout-editor .ble-property-group select {
+  min-height: 35px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.branch-layout-editor .ble-property-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.branch-layout-editor .ble-property-hint {
+  margin: -9px 0 14px;
+  color: #8994a3;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.branch-layout-editor .ble-inspector-subtitle {
+  color: #7b8796;
+  font-size: 10px;
+}
+
+.branch-layout-editor .ble-position-readout {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+  color: #758195;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.branch-layout-editor .ble-modal[hidden] {
+  display: none;
+}
+
+.branch-layout-editor .ble-modal {
+  position: fixed;
+  z-index: 1500;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.branch-layout-editor .ble-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(15 23 42 / 48%);
+}
+
+.branch-layout-editor .ble-modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100%);
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgb(15 23 42 / 22%);
+}
+
+.branch-layout-editor .ble-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 13px;
+}
+
+.branch-layout-editor .ble-modal-heading h2 {
+  margin-bottom: 4px;
+  font-size: 17px;
+}
+
+.branch-layout-editor .ble-modal-heading p {
+  margin-bottom: 0;
+  color: var(--ble-muted);
+  font-size: 11px;
+}
+
+.branch-layout-editor .ble-icon-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.branch-layout-editor .ble-modal textarea {
+  display: block;
+  min-height: 340px;
+  padding: 12px;
+  resize: vertical;
+  background: #f8fafc;
+  color: #243247;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.branch-layout-editor .ble-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+@media (max-width: 1250px) {
+  .branch-layout-editor .ble-workspace {
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+
+  .branch-layout-editor .ble-inspector-panel {
+    grid-column: 1 / -1;
+  }
+
+  .branch-layout-editor .ble-inspector-content {
+    max-width: 820px;
+  }
+}
+
+@media (max-width: 850px) {
+  .branch-layout-editor {
+    padding: 15px;
+  }
+
+  .branch-layout-editor .ble-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .branch-layout-editor .ble-header-controls {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .branch-layout-editor .ble-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .branch-layout-editor .ble-tools-panel {
+    order: 0;
+  }
+
+  .branch-layout-editor .ble-canvas-panel {
+    order: 1;
+  }
+
+  .branch-layout-editor .ble-inspector-panel {
+    order: 2;
+    grid-column: auto;
+  }
+
+  .branch-layout-editor .ble-tool-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .branch-layout-editor {
+    padding: 11px;
+  }
+
+  .branch-layout-editor .ble-header-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .branch-layout-editor .ble-branch-field,
+  .branch-layout-editor .ble-branch-name-field {
+    min-width: 0;
+  }
+
+  .branch-layout-editor .ble-statusbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .branch-layout-editor .ble-storage-note {
+    width: 100%;
+    margin-left: 17px;
+    text-align: left;
+  }
+
+  .branch-layout-editor .ble-tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .branch-layout-editor .ble-canvas-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .branch-layout-editor .ble-canvas-actions {
+    width: 100%;
+  }
+
+  .branch-layout-editor .ble-button-quiet,
+  .branch-layout-editor .ble-button-danger-quiet {
+    flex: 1 1 auto;
+  }
+
+  .branch-layout-editor .ble-canvas-scroll {
+    min-height: 400px;
+    padding: 10px;
+  }
+
+  .branch-layout-editor .ble-modal {
+    padding: 10px;
+  }
+
+  .branch-layout-editor .ble-modal-card {
+    padding: 15px;
+  }
+
+  .branch-layout-editor .ble-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .branch-layout-editor .ble-modal-actions .ble-button {
+    width: 100%;
+  }
+}

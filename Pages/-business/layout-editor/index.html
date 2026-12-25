@@ -1,0 +1,173 @@
+<div class="branch-layout-editor" id="branch-layout-editor">
+  <header class="ble-header">
+    <div class="ble-title-block">
+      <a class="ble-back-link" href="/page/-business/branches" aria-label="Back to branches">
+        <span class="material-icons" aria-hidden="true">arrow_back</span>
+        Branches
+      </a>
+      <h1>Floor layout editor</h1>
+      <p>Design a branch floor plan for your team.</p>
+    </div>
+
+    <div class="ble-header-controls">
+      <label class="ble-branch-field">
+        <span>Branch ID / code</span>
+        <input id="ble-branch-id" type="text" maxlength="100" placeholder="Enter a branch ID or code" autocomplete="off">
+      </label>
+      <label class="ble-branch-field ble-branch-name-field">
+        <span>Branch name <small>(optional)</small></span>
+        <input id="ble-branch-name" type="text" maxlength="120" placeholder="Branch name" autocomplete="off">
+      </label>
+      <button class="ble-button ble-button-secondary" id="ble-load-branch" type="button">
+        <span class="material-icons" aria-hidden="true">folder_open</span>
+        Load
+      </button>
+      <button class="ble-button ble-button-primary" id="ble-save" type="button">
+        <span class="material-icons" aria-hidden="true">save</span>
+        Save draft
+      </button>
+      <button class="ble-button ble-button-secondary" id="ble-open-json" type="button">
+        <span class="material-icons" aria-hidden="true">code</span>
+        Schema JSON
+      </button>
+    </div>
+  </header>
+
+  <div class="ble-statusbar" role="status" aria-live="polite">
+    <span class="ble-status-dot" aria-hidden="true"></span>
+    <span id="ble-status-message">Add a branch ID or code to save a branch-specific draft.</span>
+    <span class="ble-storage-note">Drafts are saved in this browser. Export JSON to transfer or integrate the layout.</span>
+  </div>
+
+  <main class="ble-workspace">
+    <aside class="ble-panel ble-tools-panel" aria-label="Layout elements">
+      <div class="ble-panel-heading">
+        <div>
+          <h2>Add to layout</h2>
+          <p>Choose an object to add it to the canvas.</p>
+        </div>
+      </div>
+
+      <section class="ble-tool-section" aria-labelledby="ble-tables-heading">
+        <h3 id="ble-tables-heading">Tables</h3>
+        <div class="ble-tool-grid">
+          <button type="button" class="ble-tool-button" data-add-type="table-2">
+            <span class="ble-tool-icon ble-icon-square">2</span>
+            <span>2 seats</span>
+          </button>
+          <button type="button" class="ble-tool-button" data-add-type="table-4">
+            <span class="ble-tool-icon ble-icon-square">4</span>
+            <span>4 seats</span>
+          </button>
+          <button type="button" class="ble-tool-button" data-add-type="table-6">
+            <span class="ble-tool-icon ble-icon-wide">6</span>
+            <span>6 seats</span>
+          </button>
+          <button type="button" class="ble-tool-button" data-add-type="vip-round">
+            <span class="ble-tool-icon ble-icon-round">V</span>
+            <span>VIP round</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="ble-tool-section" aria-labelledby="ble-features-heading">
+        <h3 id="ble-features-heading">Fixtures</h3>
+        <div class="ble-tool-grid">
+          <button type="button" class="ble-tool-button" data-add-type="booth">
+            <span class="ble-tool-icon ble-icon-booth">B</span>
+            <span>Booth</span>
+          </button>
+          <button type="button" class="ble-tool-button" data-add-type="counter">
+            <span class="ble-tool-icon ble-icon-counter">C</span>
+            <span>Counter</span>
+          </button>
+          <button type="button" class="ble-tool-button" data-add-type="wall">
+            <span class="ble-tool-icon ble-icon-wall"></span>
+            <span>Wall</span>
+          </button>
+          <button type="button" class="ble-tool-button" data-add-type="entrance">
+            <span class="ble-tool-icon ble-icon-entrance">↗</span>
+            <span>Entrance</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="ble-tool-hint">
+        <span class="material-icons" aria-hidden="true">lightbulb</span>
+        <p>Drag objects to move them. Use the corner handle to resize, or select an object to edit its details.</p>
+      </div>
+    </aside>
+
+    <section class="ble-panel ble-canvas-panel" aria-label="Floor plan canvas">
+      <div class="ble-canvas-toolbar">
+        <div>
+          <h2 id="ble-canvas-title">Floor plan</h2>
+          <span>20 px snap grid · 1200 × 760 px</span>
+        </div>
+        <div class="ble-canvas-actions">
+          <button type="button" class="ble-button ble-button-quiet" id="ble-rotate" disabled>
+            <span class="material-icons" aria-hidden="true">rotate_right</span>
+            Rotate
+          </button>
+          <button type="button" class="ble-button ble-button-quiet" id="ble-duplicate" disabled>
+            <span class="material-icons" aria-hidden="true">content_copy</span>
+            Duplicate
+          </button>
+          <button type="button" class="ble-button ble-button-danger-quiet" id="ble-delete" disabled>
+            <span class="material-icons" aria-hidden="true">delete_outline</span>
+            Delete
+          </button>
+        </div>
+      </div>
+      <div class="ble-canvas-scroll">
+        <div id="ble-canvas" class="ble-canvas" aria-label="Editable floor plan"></div>
+      </div>
+      <div class="ble-canvas-footer">
+        <span><i class="ble-legend-dot ble-legend-table"></i>Dining tables</span>
+        <span><i class="ble-legend-dot ble-legend-fixture"></i>Fixtures</span>
+        <span id="ble-object-count">0 objects</span>
+      </div>
+    </section>
+
+    <aside class="ble-panel ble-inspector-panel" aria-label="Selected object properties">
+      <div class="ble-panel-heading">
+        <div>
+          <h2>Properties</h2>
+          <p id="ble-inspector-subtitle">Select an object to edit it.</p>
+        </div>
+      </div>
+      <div id="ble-inspector" class="ble-inspector-content">
+        <div class="ble-inspector-empty">
+          <span class="material-icons" aria-hidden="true">touch_app</span>
+          <p>Select a table or fixture on the canvas to see its properties.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="ble-modal" id="ble-json-modal" hidden>
+    <div class="ble-modal-backdrop" data-close-json></div>
+    <section class="ble-modal-card" role="dialog" aria-modal="true" aria-labelledby="ble-json-title">
+      <div class="ble-modal-heading">
+        <div>
+          <h2 id="ble-json-title">Floor layout schema</h2>
+          <p>Versioned layout data for this branch.</p>
+        </div>
+        <button type="button" class="ble-icon-button" id="ble-close-json" aria-label="Close JSON">
+          <span class="material-icons" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <textarea id="ble-json-output" readonly spellcheck="false" aria-label="Layout JSON"></textarea>
+      <div class="ble-modal-actions">
+        <button type="button" class="ble-button ble-button-secondary" id="ble-copy-json">
+          <span class="material-icons" aria-hidden="true">content_copy</span>
+          Copy JSON
+        </button>
+        <button type="button" class="ble-button ble-button-primary" id="ble-download-json">
+          <span class="material-icons" aria-hidden="true">download</span>
+          Download JSON
+        </button>
+      </div>
+    </section>
+  </div>
+</div>
