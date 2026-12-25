@@ -173,3 +173,19 @@ pages:
             - events.json
             - test-values.json
         libraries: []
+    -
+        pageId: 6b2db7b575566d001d85f851
+        pageName: layout-editor
+        pathName: /business
+        pathId: 69d8b5f39f68a2001e7f8f81
+        pageType: html
+        localPath: Pages/-business/layout-editor
+        files:
+            - index.html
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries: []
