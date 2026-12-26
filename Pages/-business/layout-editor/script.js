@@ -513,6 +513,7 @@
       }
 
       var updatedBranch = Object.assign({}, branchRecord, { layout: layout });
+      console.log('Saving layout for branch', state.branchId, updatedBranch, 'to', getApiOrigin() + '/business/endpoint/branch');
       var saveResponse = await fetch(getApiOrigin() + '/business/endpoint/branch', {
         method: 'POST',
         headers: getApiHeaders(branchRecord),
