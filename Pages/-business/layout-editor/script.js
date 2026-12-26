@@ -498,7 +498,7 @@
     try {
       var branchRecord = state.branchRecord;
       if (!branchRecord || String(branchRecord._id) !== state.branchId) {
-        var branchUrl = getApiOrigin() + '/api/business/endpoint/branch?id=' + encodeURIComponent(state.branchId);
+        var branchUrl = getApiOrigin() + '/business/endpoint/branch?id=' + encodeURIComponent(state.branchId);
         var branchResponse = await fetch(branchUrl, {
           method: 'GET',
           headers: getApiHeaders()
@@ -513,7 +513,7 @@
       }
 
       var updatedBranch = Object.assign({}, branchRecord, { layout: layout });
-      var saveResponse = await fetch(getApiOrigin() + '/api/business/endpoint/branch', {
+      var saveResponse = await fetch(getApiOrigin() + '/business/endpoint/branch', {
         method: 'POST',
         headers: getApiHeaders(branchRecord),
         body: JSON.stringify(updatedBranch)
