@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "name": "onSubmit",
+    "description": "Actions to be triggered manually",
+    "type": "manual",
+    "actions": [
+      {
+        "number": 0,
+        "next": null,
+        "previous": null,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-0",
+          "actionTitle": "JS Editor",
+          "isHidden": false,
+          "nodeType": "JS Editor",
+          "actionName": "js_editor",
+          "isDisabled": false,
+          "properties": {
+            "variable": "submission",
+            "value": "return(_var.getPayload())"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "jseditor",
+          "parent": "Functions"
+        }
+      }
+    ]
+  }
+]
