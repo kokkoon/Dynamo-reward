@@ -10,9 +10,11 @@
   var state = {
     branchId: '',
     branchName: '',
+    branchRecord: null,
     items: [],
     selectedId: null,
     dirty: false,
+    saving: false,
     pointer: null
   };
 
@@ -46,6 +48,32 @@
     return STORAGE_PREFIX + encodeURIComponent(branchId.trim());
   }
 
+  function getApiOrigin() {
+    var formData = window.form && window.form.data ? window.form.data : {};
+    return String(formData.origin || window.location.origin).replace(/\/+$/, '');
+  }
+
+  function getApiHeaders(branchRecord) {
+    var formData = window.form && window.form.data ? window.form.data : {};
+    var headers = {
+      'Content-Type': 'application/json'
+    };
+    var currentBranch = branchRecord || getBranchRecord(formData.branch);
+    var tenant = formData.tenant || (currentBranch && currentBranch.tenant) || 'dynamo';
+    if (tenant) {
+      headers.tenant = typeof tenant === 'object' ? tenant.name : tenant;
+    }
+    if (formData.token) {
+      headers.Authorization = 'Bearer ' + formData.token;
+    }
+    return headers;
+  }
+
+  async function getResponseError(response) {
+    var message = await response.text();
+    return message || 'HTTP ' + response.status;
+  }
+
   function setStatus(message, tone) {
     var status = byId('ble-status-message');
     var bar = root.querySelector('.ble-statusbar');
@@ -67,8 +95,8 @@
     var inputId = byId('ble-branch-id').value.trim();
     var activeId = state.branchId.trim();
     var saveButton = byId('ble-save');
-    saveButton.disabled = !activeId || inputId !== activeId;
-    saveButton.setAttribute('aria-label', state.dirty ? 'Save unsaved layout draft' : 'Save layout draft');
+    saveButton.disabled = !activeId || inputId !== activeId || state.saving;
+    saveButton.setAttribute('aria-label', state.dirty ? 'Save unsaved branch layout' : 'Save branch layout');
   }
 
   function getPayload() {
@@ -136,7 +164,7 @@
     state.dirty = isDirty;
     updateSaveButton();
     if (isDirty) {
-      setStatus('Unsaved layout changes. Save the draft in this browser or export the JSON.', '');
+      setStatus('Unsaved layout changes. Save the layout to this branch or export the JSON.', '');
     }
   }
 
@@ -419,7 +447,7 @@
     } else {
       setStatus(state.items.length
       ? 'Loaded ' + state.items.length + ' objects for ' + (state.branchName || state.branchId) + '.'
-      : 'No saved layout for this branch yet. Add objects and save a draft.', '');
+      : 'No browser draft for this branch yet. Add objects and save the layout.', '');
     }
     return true;
   }
@@ -448,20 +476,72 @@
     };
   }
 
-  function saveLayout() {
+  async function saveLayout() {
     var error = validateLayout();
     if (error) {
       setStatus(error, 'error');
       return;
     }
+    if (state.saving) return;
 
+    var layout = getPayload();
+    var submittedLayout = JSON.stringify(layout);
+    var localSaveError = '';
     try {
-      window.localStorage.setItem(getStorageKey(state.branchId), JSON.stringify(getPayload()));
-      state.dirty = false;
-      updateSaveButton();
-      setStatus('Draft saved in this browser for ' + (state.branchName || state.branchId) + '.', 'success');
+      window.localStorage.setItem(getStorageKey(state.branchId), submittedLayout);
     } catch (storageError) {
-      setStatus('Could not save the draft in this browser: ' + storageError.message, 'error');
+      localSaveError = storageError.message;
+    }
+    state.saving = true;
+    updateSaveButton();
+    byId('ble-save').textContent = 'Saving...';
+    try {
+      var branchRecord = state.branchRecord;
+      if (!branchRecord || String(branchRecord._id) !== state.branchId) {
+        var branchUrl = getApiOrigin() + '/api/business/endpoint/branch?id=' + encodeURIComponent(state.branchId);
+        var branchResponse = await fetch(branchUrl, {
+          method: 'GET',
+          headers: getApiHeaders()
+        });
+        if (!branchResponse.ok) {
+          throw new Error('Could not load branch details: ' + await getResponseError(branchResponse));
+        }
+        branchRecord = getBranchRecord(await branchResponse.json());
+      }
+      if (!branchRecord || String(branchRecord._id) !== state.branchId) {
+        throw new Error('Branch details were not returned for this branch ID.');
+      }
+
+      var updatedBranch = Object.assign({}, branchRecord, { layout: layout });
+      var saveResponse = await fetch(getApiOrigin() + '/api/business/endpoint/branch', {
+        method: 'POST',
+        headers: getApiHeaders(branchRecord),
+        body: JSON.stringify(updatedBranch)
+      });
+      if (!saveResponse.ok) {
+        throw new Error('Could not save this branch layout: ' + await getResponseError(saveResponse));
+      }
+
+      state.branchRecord = updatedBranch;
+      state.dirty = JSON.stringify(getPayload()) !== submittedLayout;
+      updateSaveButton();
+
+      if (localSaveError) {
+        setStatus('Layout saved to the branch, but the browser draft could not be saved: ' + localSaveError, 'error');
+      } else if (state.dirty) {
+        setStatus('Layout saved to the branch. Newer changes still need to be saved.', '');
+      } else {
+        setStatus('Layout saved for ' + (state.branchName || state.branchId) + '.', 'success');
+      }
+    } catch (saveError) {
+      var draftMessage = localSaveError
+        ? ' The browser draft could not be saved: ' + localSaveError
+        : ' A browser draft was saved.';
+      setStatus(saveError.message + draftMessage, 'error');
+    } finally {
+      state.saving = false;
+      byId('ble-save').textContent = 'Save layout';
+      updateSaveButton();
     }
   }
 
@@ -630,6 +710,7 @@
     }
 
     state.branchId = branchId || recordId;
+    state.branchRecord = branchRecord;
     var branchValue = branchRecord && branchRecord.branch;
     state.branchName = branchRecord
       ? String(branchRecord.branchName || branchRecord.name ||
@@ -749,7 +830,7 @@
         if (event.target.value.trim() && event.target.value.trim() !== state.branchId) {
           setStatus('Branch ID changed. Select Load to retrieve its saved draft.', '');
         } else if (!event.target.value.trim()) {
-          setStatus('Add a branch ID or code to save a branch-specific draft.', '');
+          setStatus('Select a branch to create or update its layout.', '');
         }
       }
     });
