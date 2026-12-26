@@ -63,9 +63,9 @@
     if (tenant) {
       //headers.tenant = typeof tenant === 'object' ? tenant.name : tenant;
     }
-    if (formData.token) {
-      headers.Authorization = 'Bearer ' + formData.token;
-    }
+    //if (formData.token) {
+      headers.Authorization = "Bearer Qa3h1l2XGoDs8qbGwRXqmRPYQYUEOZWuruGf5ptg"; //'Bearer ' + formData.token;
+    //}
     return headers;
   }
 
