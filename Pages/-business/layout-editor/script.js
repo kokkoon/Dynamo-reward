@@ -61,7 +61,7 @@
     var currentBranch = branchRecord || getBranchRecord(formData.branch);
     var tenant = formData.tenant || (currentBranch && currentBranch.tenant) || 'dynamo';
     if (tenant) {
-      headers.tenant = typeof tenant === 'object' ? tenant.name : tenant;
+      //headers.tenant = typeof tenant === 'object' ? tenant.name : tenant;
     }
     if (formData.token) {
       headers.Authorization = 'Bearer ' + formData.token;
