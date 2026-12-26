@@ -100,6 +100,10 @@
       })
     };
   }
+  
+  window.getBranchLayoutPayload = function () {
+    return getPayload();
+  };
 
   function validateLayout() {
     if (!state.branchId.trim()) {
