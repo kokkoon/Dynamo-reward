@@ -1,6 +1,10 @@
 {
   "$comment": "Local testing only. Same shape as the page Variables (form.data). Not imported into Glozic.",
-  "variables": {},
+  "variables": {
+    "id": "id",
+    "origin": null,
+    "branch": {}
+  },
   "context": {
     "user": {
       "_id": "000000000000000000000001",
