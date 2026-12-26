@@ -112,6 +112,7 @@
 
 .bm-btn-filter { background: #1e293b; color: #ffffff; }
 .bm-btn-filter:hover { background: #0f172a; }
+.bm-layout-action { height: 32px; padding: 0 10px; white-space: nowrap; }
 
 /* ====================================================================
    Datatable

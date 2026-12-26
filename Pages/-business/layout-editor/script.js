@@ -612,19 +612,81 @@
     return '';
   }
 
+  function getBranchRecord(value) {
+    if (Array.isArray(value)) {
+      return value.length ? getBranchRecord(value[0]) : null;
+    }
+    if (!value || typeof value !== 'object') return null;
+    if (value._id || value.layout !== undefined) return value;
+    if (value.data !== undefined) return getBranchRecord(value.data);
+    return null;
+  }
+
+  function initializeBranchLayout(branchId, branch) {
+    var branchRecord = getBranchRecord(branch);
+    var recordId = branchRecord && branchRecord._id ? String(branchRecord._id) : '';
+    if (branchId && recordId && branchId !== recordId) {
+      branchRecord = null;
+    }
+
+    state.branchId = branchId || recordId;
+    var branchValue = branchRecord && branchRecord.branch;
+    state.branchName = branchRecord
+      ? String(branchRecord.branchName || branchRecord.name ||
+        (branchValue && typeof branchValue === 'object' && (branchValue.name || branchValue.branchName || branchValue.label)) ||
+        (typeof branchValue === 'string' && branchValue) || branchRecord.branchCode || '')
+      : '';
+    state.items = [];
+    state.selectedId = null;
+    state.dirty = false;
+
+    var layout = branchRecord && branchRecord.layout;
+    if (typeof layout === 'string' && layout.trim()) {
+      try {
+        layout = JSON.parse(layout);
+      } catch (error) {
+        setStatus('Could not read this branch layout: ' + error.message, 'error');
+        updateBranchInputs();
+        renderCanvas();
+        return;
+      }
+    }
+
+    if (layout !== undefined && layout !== null && layout !== '') {
+      try {
+        if (!layout || typeof layout !== 'object' || Array.isArray(layout) ||
+            layout.schemaVersion !== 1 || !Array.isArray(layout.items)) {
+          throw new Error('The branch layout has an unsupported or invalid format.');
+        }
+        state.items = layout.items.map(normalizeItem);
+      } catch (error) {
+        setStatus('Could not load this branch layout: ' + error.message, 'error');
+        updateBranchInputs();
+        renderCanvas();
+        return;
+      }
+    }
+
+    updateBranchInputs();
+    renderCanvas();
+    if (!branchRecord) {
+      setStatus('Branch data is unavailable. Starting with an empty layout.', '');
+    } else if (state.items.length) {
+      setStatus('Loaded ' + state.items.length + ' objects for ' + (state.branchName || state.branchId) + '.', '');
+    } else {
+      setStatus('No layout data for this branch yet. Add objects to get started.', '');
+    }
+  }
+
   function init() {
     root = document.getElementById('branch-layout-editor');
     if (!root) return;
     canvas = byId('ble-canvas');
 
+    var formData = window.form && window.form.data ? window.form.data : {};
     var params = new URLSearchParams(window.location.search);
-    var branchId = getQueryValue(params, ['branchId', 'id', 'branchCode']);
-    var branchName = getQueryValue(params, ['branchName', 'name']);
-    if (branchId) {
-      loadBranchLayout(branchId, branchName, true);
-    } else {
-      renderCanvas();
-    }
+    var branchId = String(formData.id || getQueryValue(params, ['branchId', 'id', 'branchCode']) || '');
+    initializeBranchLayout(branchId, formData.branch);
 
     root.addEventListener('click', function(event) {
       var addButton = event.target.closest('[data-add-type]');

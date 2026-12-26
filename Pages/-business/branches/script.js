@@ -243,6 +243,10 @@
       }
       tr.appendChild(th);
     });
+
+    const actionsHeader = document.createElement('th');
+    actionsHeader.textContent = 'Actions';
+    tr.appendChild(actionsHeader);
   }
 
   function toggleSort(key) {
@@ -259,7 +263,7 @@
   async function fetchBranches() {
     const tbody = document.getElementById('branchTableBody');
     if (!tbody) return;
-    tbody.innerHTML = `<tr><td colspan="${selectedColumns.length}" class="bm-loading-overlay">Loading branches...</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="${selectedColumns.length + 1}" class="bm-loading-overlay">Loading branches...</td></tr>`;
 
     const _var = {
       appName: state.filters.appName,
@@ -300,7 +304,7 @@
       renderTableBody(records);
       renderPagination();
     } catch (err) {
-      tbody.innerHTML = `<tr><td colspan="${selectedColumns.length}" style="color: #ef4444; text-align: center; padding: 20px;">Failed to load branches: ${err.message}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${selectedColumns.length + 1}" style="color: #ef4444; text-align: center; padding: 20px;">Failed to load branches: ${err.message}</td></tr>`;
     }
   }
 
@@ -313,7 +317,7 @@
     tbody.innerHTML = '';
 
     if (!data.length) {
-      tbody.innerHTML = `<tr><td colspan="${selectedColumns.length}" class="bm-loading-overlay">No branches match your filter.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${selectedColumns.length + 1}" class="bm-loading-overlay">No branches match your filter.</td></tr>`;
       return;
     }
 
@@ -335,6 +339,19 @@
         }
         tr.appendChild(td);
       });
+
+      const actionsCell = document.createElement('td');
+      const layoutButton = document.createElement('button');
+      layoutButton.type = 'button';
+      layoutButton.className = 'bm-btn bm-btn-secondary bm-layout-action';
+      layoutButton.textContent = 'Layout';
+      layoutButton.setAttribute('aria-label', `Open layout editor for ${resolveBranchDisplayName(row) || row._id}`);
+      layoutButton.onclick = event => {
+        event.stopPropagation();
+        window.location.href = `/page/business/layout-editor/${encodeURIComponent(row._id)}`;
+      };
+      actionsCell.appendChild(layoutButton);
+      tr.appendChild(actionsCell);
       tbody.appendChild(tr);
     });
   }
