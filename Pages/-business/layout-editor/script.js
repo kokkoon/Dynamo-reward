@@ -517,7 +517,7 @@
       var saveResponse = await fetch(getApiOrigin() + '/business/endpoint/branch', {
         method: 'POST',
         headers: getApiHeaders(branchRecord),
-        body: JSON.stringify(updatedBranch)
+        body: JSON.stringify({ data: updatedBranch })
       });
       if (!saveResponse.ok) {
         throw new Error('Could not save this branch layout: ' + await getResponseError(saveResponse));
