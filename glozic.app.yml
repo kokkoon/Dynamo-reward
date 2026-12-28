@@ -92,6 +92,27 @@ pages:
         libraries:
             - 'https://cdn.jsdelivr.net/npm/chart.js'
     -
+        pageId: 6aa5596c90113f001e24d90c
+        pageName: menu-list
+        pathName: /business
+        pathId: 69d8b5f39f68a2001e7f8f81
+        pageType: formio
+        localPath: Pages/-business/menu-list
+        files:
+            - form.json
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries:
+            - 'https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js'
+            - 'https://cdn.datatables.net/select/2.0.2/css/select.dataTables.min.css'
+            - 'https://cdn.datatables.net/select/2.0.2/js/dataTables.select.min.js'
+            - 'https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js'
+            - 'https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css'
+    -
         pageId: 6aa5daa690113f001e24dbfa
         pageName: menu-items
         pathName: /business
