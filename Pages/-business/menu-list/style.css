@@ -1,0 +1,36 @@
+table.table tr th, table.table tr td {
+    padding: 0px 12px !impoartant;
+    height: 37px !important;
+}
+table.childtable tr th, table.childtable tr td {
+    padding: 6px 12px !important;
+    height: unset !important; 
+}
+table.dataTable tfoot th {
+    border-bottom: 2px solid #111;
+}
+.bgheader th{
+  background-color: #cfe7dd; 
+}
+.bgheader tr {
+  overflow: hidden;
+  height: 14px;
+  white-space: nowrap;
+}
+td.first-col {
+      width: 2% !important;
+}
+#example_filter.dataTables_filter {
+    width: 100%; /* Make container full width */
+    justify-content: flex-end; /* Align content to the right */
+}
+
+#example_filter.dataTables_filter label {
+    width: auto; /* Allow label to expand */
+    gap: 10px; /* Space between "Search:" and input */
+    align-items: center; /* Vertically center items */
+}
+
+#example_filter.dataTables_filter input {
+    width: 250px !important; /* Wider input (adjust as needed) */
+}

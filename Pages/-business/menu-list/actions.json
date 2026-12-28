@@ -1,0 +1,32 @@
+[
+  {
+    "name": "redirectMenu",
+    "description": "Actions to be triggered manually",
+    "type": "manual",
+    "actions": [
+      {
+        "number": 0,
+        "next": null,
+        "previous": null,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-0",
+          "actionTitle": "Redirect",
+          "isHidden": false,
+          "nodeType": "Redirect",
+          "actionName": "redirect",
+          "isDisabled": false,
+          "properties": {
+            "url": "{{host}}/page/business/menu-item"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "redirect",
+          "parent": "Functions"
+        }
+      }
+    ]
+  }
+]
