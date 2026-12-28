@@ -3,6 +3,7 @@
   "variables": {
     "id": "id",
     "origin": null,
+    "host": null,
     "branch": {}
   },
   "context": {
