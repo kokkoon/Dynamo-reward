@@ -41,5 +41,27 @@
     "pageNo": "",
     "pageRecord": "",
     "options": "[]"
+  },
+  {
+    "url": "",
+    "var": "host",
+    "verified": false,
+    "type": "JsExpression",
+    "filters": [],
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "defaultValue": "if (_var.origin.endsWith(\"dalemao.com\")) {\n  return(_var.origin)\n} else {\n  return(_var.origin + \"/\" + _var.app.name)\n}",
+    "accessFiledValues": [],
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "options": "[]"
   }
 ]

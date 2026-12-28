@@ -2,7 +2,8 @@
   "$comment": "Local testing only. Same shape as the page Variables (form.data). Not imported into Glozic.",
   "variables": {
     "app": {},
-    "origin": null
+    "origin": null,
+    "host": null
   },
   "context": {
     "user": {
