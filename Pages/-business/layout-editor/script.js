@@ -13,6 +13,7 @@
     branchRecord: null,
     items: [],
     selectedId: null,
+    selectedVertexIndex: null,
     dirty: false,
     saving: false,
     pointer: null
@@ -24,9 +25,30 @@
     'table-6': { type: 'table', namePrefix: 'T', seats: 6, shape: 'rectangle', width: 120, height: 80, diningDurationMins: 90 },
     'vip-round': { type: 'table', namePrefix: 'VIP-', seats: 6, shape: 'round', width: 120, height: 120, diningDurationMins: 120 },
     booth: { type: 'booth', namePrefix: 'B', seats: 4, shape: 'rectangle', width: 120, height: 60, diningDurationMins: 90 },
-    counter: { type: 'counter', namePrefix: 'C', seats: null, shape: 'rectangle', width: 200, height: 60, diningDurationMins: null },
-    wall: { type: 'wall', namePrefix: 'Wall', seats: null, shape: 'rectangle', width: 160, height: 20, diningDurationMins: null },
-    entrance: { type: 'entrance', namePrefix: 'Entrance', seats: null, shape: 'rectangle', width: 120, height: 40, diningDurationMins: null }
+    counter: { type: 'counter', namePrefix: 'Prep counter ', counterRole: 'prep', seats: null, shape: 'rectangle', width: 200, height: 60, diningDurationMins: null },
+    wall: { type: 'wall', namePrefix: 'Wall', wallType: 'fixed', seats: null, shape: 'rectangle', width: 160, height: 20, diningDurationMins: null },
+    entrance: { type: 'entrance', namePrefix: 'Entrance', seats: null, shape: 'rectangle', width: 120, height: 40, diningDurationMins: null },
+    'zone-kitchen': { type: 'zone', namePrefix: 'Kitchen ', zoneType: 'kitchen', seats: null, shape: 'rectangle', width: 240, height: 160, diningDurationMins: null },
+    'zone-store': { type: 'zone', namePrefix: 'Store ', zoneType: 'store', seats: null, shape: 'rectangle', width: 160, height: 120, diningDurationMins: null },
+    'zone-dining': { type: 'zone', namePrefix: 'Dining area ', zoneType: 'dining', seats: null, shape: 'rectangle', width: 240, height: 160, diningDurationMins: null },
+    'zone-custom': { type: 'zone', namePrefix: 'Other area ', zoneType: 'custom', seats: null, shape: 'rectangle', width: 200, height: 140, diningDurationMins: null }
+  };
+  var ZONE_TYPE_LABELS = {
+    kitchen: 'Kitchen',
+    store: 'Store',
+    dining: 'Dining area',
+    custom: 'Other area'
+  };
+  var COUNTER_ROLE_LABELS = {
+    prep: 'Food prep',
+    drinks: 'Drinks prep',
+    pickup: 'Pickup / pass',
+    service: 'Service'
+  };
+  var WALL_TYPE_LABELS = {
+    fixed: 'Fixed wall (hard, grey)',
+    glass: 'Glass wall (transparent)',
+    partition: 'Partition (black)'
   };
 
   function byId(id) {
@@ -112,7 +134,7 @@
         gridSize: GRID_SIZE
       },
       items: state.items.map(function(item) {
-        return {
+        var payloadItem = {
           id: item.id,
           type: item.type,
           name: item.name,
@@ -125,6 +147,15 @@
           seats: item.seats,
           diningDurationMins: item.diningDurationMins
         };
+        if (item.type === 'zone') payloadItem.zoneType = item.zoneType;
+        if (item.type === 'zone' && item.shape === 'polygon') {
+          payloadItem.points = item.points.map(function(point) {
+            return { x: point.x, y: point.y };
+          });
+        }
+        if (item.type === 'counter') payloadItem.counterRole = item.counterRole;
+        if (item.type === 'wall') payloadItem.wallType = item.wallType;
+        return payloadItem;
       })
     };
   }
@@ -173,8 +204,9 @@
     if (item.type === 'table' && item.shape === 'square') return 'ble-object-square';
     if (item.type === 'booth') return 'ble-object-booth';
     if (item.type === 'counter') return 'ble-object-counter';
-    if (item.type === 'wall') return 'ble-object-wall';
+    if (item.type === 'wall') return 'ble-object-wall ble-wall-' + item.wallType;
     if (item.type === 'entrance') return 'ble-object-entrance';
+    if (item.type === 'zone') return 'ble-object-zone' + (item.shape === 'polygon' ? ' ble-object-polygon' : '');
     return '';
   }
 
@@ -184,11 +216,13 @@
     if (!state.items.length) {
       var empty = document.createElement('div');
       empty.className = 'ble-empty-canvas';
-      empty.innerHTML = '<span class="material-icons" aria-hidden="true">table_restaurant</span><strong>Your floor plan starts here</strong><span>Add tables or fixtures from the left panel.</span>';
+      empty.innerHTML = '<span class="material-icons" aria-hidden="true">table_restaurant</span><strong>Your floor plan starts here</strong><span>Add tables, fixtures, or areas from the left panel.</span>';
       canvas.appendChild(empty);
     }
 
-    state.items.forEach(function(item) {
+    state.items.slice().sort(function(first, second) {
+      return (first.type === 'zone' ? 0 : 1) - (second.type === 'zone' ? 0 : 1);
+    }).forEach(function(item) {
       var object = document.createElement('div');
       object.className = 'ble-object ' + classForItem(item);
       if (item.id === state.selectedId) object.classList.add('ble-object-selected');
@@ -196,12 +230,31 @@
       object.setAttribute('role', 'button');
       object.setAttribute('tabindex', '0');
       object.setAttribute('aria-pressed', item.id === state.selectedId ? 'true' : 'false');
-      object.setAttribute('aria-label', item.name + (item.seats ? ', ' + item.seats + ' seats' : ''));
+      var ariaLabel = item.name;
+      if (item.seats) ariaLabel += ', ' + item.seats + ' seats';
+      if (item.type === 'zone') ariaLabel += ', ' + (ZONE_TYPE_LABELS[item.zoneType] || 'Area');
+      if (item.type === 'counter') ariaLabel += ', ' + (COUNTER_ROLE_LABELS[item.counterRole] || 'Counter');
+      if (item.type === 'wall') ariaLabel += ', ' + (WALL_TYPE_LABELS[item.wallType] || 'Fixed wall');
+      object.setAttribute('aria-label', ariaLabel);
       object.style.left = item.x + 'px';
       object.style.top = item.y + 'px';
       object.style.width = item.width + 'px';
       object.style.height = item.height + 'px';
       object.style.transform = 'rotate(' + item.rotation + 'deg)';
+
+      if (item.type === 'zone' && item.shape === 'polygon') {
+        var polygonSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        polygonSvg.classList.add('ble-zone-polygon-svg');
+        polygonSvg.setAttribute('viewBox', '0 0 1000 1000');
+        polygonSvg.setAttribute('preserveAspectRatio', 'none');
+        polygonSvg.setAttribute('aria-hidden', 'true');
+        var polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        polygon.setAttribute('points', item.points.map(function(point) {
+          return (point.x * 1000) + ',' + (point.y * 1000);
+        }).join(' '));
+        polygonSvg.appendChild(polygon);
+        object.appendChild(polygonSvg);
+      }
 
       var name = document.createElement('span');
       name.className = 'ble-object-name';
@@ -213,11 +266,34 @@
         meta.className = 'ble-object-meta';
         meta.textContent = item.seats + ' seats';
         object.appendChild(meta);
+      } else if (item.type === 'zone') {
+        var zoneMeta = document.createElement('span');
+        zoneMeta.className = 'ble-object-meta';
+        var zoneLabel = ZONE_TYPE_LABELS[item.zoneType] || 'Area';
+        zoneMeta.textContent = zoneLabel.toUpperCase() + (zoneLabel.toLowerCase().slice(-5) === ' area' ? '' : ' AREA');
+        object.appendChild(zoneMeta);
+      } else if (item.type === 'counter') {
+        var counterMeta = document.createElement('span');
+        counterMeta.className = 'ble-object-meta';
+        counterMeta.textContent = COUNTER_ROLE_LABELS[item.counterRole] || 'Counter';
+        object.appendChild(counterMeta);
       } else if (item.type === 'entrance') {
         var entranceMeta = document.createElement('span');
         entranceMeta.className = 'ble-object-meta';
         entranceMeta.textContent = 'ENTRY';
         object.appendChild(entranceMeta);
+      }
+
+      if (item.type === 'zone' && item.shape === 'polygon' && item.id === state.selectedId) {
+        item.points.forEach(function(point, index) {
+          var vertexHandle = document.createElement('span');
+          vertexHandle.className = 'ble-vertex-handle' + (index === state.selectedVertexIndex ? ' ble-vertex-handle-selected' : '');
+          vertexHandle.setAttribute('data-vertex-index', String(index));
+          vertexHandle.setAttribute('aria-label', 'Polygon corner ' + (index + 1));
+          vertexHandle.style.left = (point.x * 100) + '%';
+          vertexHandle.style.top = (point.y * 100) + '%';
+          object.appendChild(vertexHandle);
+        });
       }
 
       if (item.id === state.selectedId) {
@@ -284,12 +360,20 @@
       subtitle.textContent = 'Select an object to edit it.';
       var empty = document.createElement('div');
       empty.className = 'ble-inspector-empty';
-      empty.innerHTML = '<span class="material-icons" aria-hidden="true">touch_app</span><p>Select a table or fixture on the canvas to see its properties.</p>';
+      empty.innerHTML = '<span class="material-icons" aria-hidden="true">touch_app</span><p>Select a table, fixture, or area on the canvas to see its properties.</p>';
       inspector.appendChild(empty);
       return;
     }
 
-    subtitle.textContent = item.type.charAt(0).toUpperCase() + item.type.slice(1);
+    if (item.type === 'zone') {
+      subtitle.textContent = (ZONE_TYPE_LABELS[item.zoneType] || 'Area') + ' zone';
+    } else if (item.type === 'counter') {
+      subtitle.textContent = (COUNTER_ROLE_LABELS[item.counterRole] || 'Service') + ' counter';
+    } else if (item.type === 'wall') {
+      subtitle.textContent = WALL_TYPE_LABELS[item.wallType] || 'Fixed wall';
+    } else {
+      subtitle.textContent = item.type.charAt(0).toUpperCase() + item.type.slice(1);
+    }
 
     var nameInput = appendPropertyField(inspector, 'Label', 'ble-prop-name', 'text');
     nameInput.maxLength = 40;
@@ -320,6 +404,60 @@
       duration.value = item.diningDurationMins;
     }
 
+    if (item.type === 'zone') {
+      var zoneType = appendPropertyField(inspector, 'Area type', 'ble-prop-zone-type', 'select', Object.keys(ZONE_TYPE_LABELS).map(function(value) {
+        return { value: value, label: ZONE_TYPE_LABELS[value] };
+      }));
+      zoneType.value = item.zoneType;
+    }
+
+    if (item.type === 'counter') {
+      var counterRole = appendPropertyField(inspector, 'Counter role', 'ble-prop-counter-role', 'select', Object.keys(COUNTER_ROLE_LABELS).map(function(value) {
+        return { value: value, label: COUNTER_ROLE_LABELS[value] };
+      }));
+      counterRole.value = item.counterRole;
+    }
+
+    if (item.type === 'wall') {
+      var wallType = appendPropertyField(inspector, 'Wall type', 'ble-prop-wall-type', 'select', Object.keys(WALL_TYPE_LABELS).map(function(value) {
+        return { value: value, label: WALL_TYPE_LABELS[value] };
+      }));
+      wallType.value = item.wallType;
+    }
+
+    if (item.type === 'zone') {
+      var zoneShape = appendPropertyField(inspector, 'Area shape', 'ble-prop-zone-shape', 'select', [
+        { value: 'rectangle', label: 'Rectangle' },
+        { value: 'polygon', label: 'Polygon' }
+      ]);
+      zoneShape.value = item.shape;
+
+      if (item.shape === 'polygon') {
+        var vertexActions = document.createElement('div');
+        vertexActions.className = 'ble-polygon-actions';
+        var addVertexButton = document.createElement('button');
+        addVertexButton.id = 'ble-add-vertex';
+        addVertexButton.type = 'button';
+        addVertexButton.className = 'ble-button ble-button-secondary';
+        addVertexButton.textContent = 'Add corner';
+        addVertexButton.disabled = item.points.length >= 12;
+        var removeVertexButton = document.createElement('button');
+        removeVertexButton.id = 'ble-remove-vertex';
+        removeVertexButton.type = 'button';
+        removeVertexButton.className = 'ble-button ble-button-secondary';
+        removeVertexButton.textContent = 'Remove selected';
+        removeVertexButton.disabled = item.points.length <= 3 || state.selectedVertexIndex === null;
+        vertexActions.appendChild(addVertexButton);
+        vertexActions.appendChild(removeVertexButton);
+        inspector.appendChild(vertexActions);
+
+        var polygonHint = document.createElement('p');
+        polygonHint.className = 'ble-property-hint ble-polygon-hint';
+        polygonHint.textContent = 'Drag corner handles to reshape the area. Add corner splits the longest edge.';
+        inspector.appendChild(polygonHint);
+      }
+    }
+
     var dimensions = document.createElement('div');
     dimensions.className = 'ble-property-hint';
     dimensions.innerHTML = 'Position and size snap to a ' + GRID_SIZE + ' px grid.';
@@ -343,6 +481,25 @@
     return name;
   }
 
+  function getNamePrefix(item) {
+    if (item.type === 'table') return 'T';
+    if (item.type === 'booth') return 'B';
+    if (item.type === 'counter') return 'Prep counter ';
+    if (item.type === 'wall') return 'Wall';
+    if (item.type === 'entrance') return 'Entrance';
+    if (item.type === 'zone') return (ZONE_TYPE_LABELS[item.zoneType] || 'Other area') + ' ';
+    return 'Object';
+  }
+
+  function createDefaultPolygonPoints() {
+    return [
+      { x: 0.12, y: 0.08 },
+      { x: 0.92, y: 0.18 },
+      { x: 0.82, y: 0.92 },
+      { x: 0.08, y: 0.78 }
+    ];
+  }
+
   function addItem(presetKey) {
     var preset = ITEM_PRESETS[presetKey];
     if (!preset) return;
@@ -359,10 +516,15 @@
       rotation: 0,
       shape: preset.shape,
       seats: preset.seats,
-      diningDurationMins: preset.diningDurationMins
+      diningDurationMins: preset.diningDurationMins,
+      zoneType: preset.zoneType || null,
+      counterRole: preset.counterRole || null,
+      wallType: preset.wallType || null,
+      points: null
     };
     state.items.push(item);
     state.selectedId = item.id;
+    state.selectedVertexIndex = null;
     setDirty(true);
     renderCanvas();
   }
@@ -380,12 +542,18 @@
     if (!item) return;
     var copy = Object.assign({}, item, {
       id: makeId(),
-      name: nextName(item.type === 'table' ? 'T' : item.type === 'booth' ? 'B' : item.type === 'counter' ? 'C' : item.type === 'wall' ? 'Wall' : 'Entrance'),
+      name: nextName(getNamePrefix(item)),
       x: snap(Math.min(item.x + GRID_SIZE * 2, CANVAS_WIDTH - item.width)),
       y: snap(Math.min(item.y + GRID_SIZE * 2, CANVAS_HEIGHT - item.height))
     });
+    if (item.points) {
+      copy.points = item.points.map(function(point) {
+        return { x: point.x, y: point.y };
+      });
+    }
     state.items.push(copy);
     state.selectedId = copy.id;
+    state.selectedVertexIndex = null;
     setDirty(true);
     renderCanvas();
   }
@@ -396,6 +564,7 @@
       return item.id !== state.selectedId;
     });
     state.selectedId = null;
+    state.selectedVertexIndex = null;
     setDirty(true);
     renderCanvas();
   }
@@ -439,6 +608,7 @@
     state.branchName = loadedName;
     state.items = loadedItems;
     state.selectedId = null;
+    state.selectedVertexIndex = null;
     state.dirty = Boolean(unassignedDraft && !hasSavedLayout);
     updateBranchInputs();
     renderCanvas();
@@ -453,12 +623,36 @@
   }
 
   function normalizeItem(item) {
-    if (!item || typeof item !== 'object' || !ITEM_PRESETS[item.type === 'table' ? 'table-2' : item.type]) {
+    var supportedType = item && item.type === 'table'
+      ? ITEM_PRESETS['table-2']
+      : item && item.type === 'zone'
+        ? ITEM_PRESETS['zone-kitchen']
+        : item && ITEM_PRESETS[item.type];
+    if (!item || typeof item !== 'object' || !supportedType) {
       throw new Error('A saved layout contains an unknown object type.');
     }
 
     var width = snap(Number(item.width) || GRID_SIZE * 4);
     var height = snap(Number(item.height) || GRID_SIZE * 3);
+    var shapeOptions = item.type === 'zone'
+      ? ['rectangle', 'polygon']
+      : ['square', 'round', 'rectangle'];
+    var shape = shapeOptions.indexOf(item.shape) >= 0 ? item.shape : 'rectangle';
+    var points = null;
+    if (item.type === 'zone' && shape === 'polygon') {
+      if (!Array.isArray(item.points) || item.points.length < 3 || item.points.length > 12) {
+        throw new Error('A polygon zone must have between 3 and 12 corners.');
+      }
+      points = item.points.map(function(point) {
+        if (!point || !Number.isFinite(Number(point.x)) || !Number.isFinite(Number(point.y))) {
+          throw new Error('A polygon zone contains an invalid corner.');
+        }
+        return {
+          x: Math.max(0, Math.min(1, Number(point.x))),
+          y: Math.max(0, Math.min(1, Number(point.y)))
+        };
+      });
+    }
     return {
       id: String(item.id || makeId()),
       type: String(item.type),
@@ -468,11 +662,15 @@
       width: Math.min(Math.max(GRID_SIZE, width), CANVAS_WIDTH),
       height: Math.min(Math.max(GRID_SIZE, height), CANVAS_HEIGHT),
       rotation: ((Number(item.rotation) || 0) % 360 + 360) % 360,
-      shape: ['square', 'round', 'rectangle'].indexOf(item.shape) >= 0 ? item.shape : 'rectangle',
+      shape: shape,
       seats: Number.isFinite(Number(item.seats)) && item.seats !== null ? Number(item.seats) : null,
       diningDurationMins: Number.isFinite(Number(item.diningDurationMins)) && item.diningDurationMins !== null
         ? Number(item.diningDurationMins)
-        : null
+        : null,
+      zoneType: item.type === 'zone' && ZONE_TYPE_LABELS[item.zoneType] ? item.zoneType : item.type === 'zone' ? 'custom' : null,
+      counterRole: item.type === 'counter' && COUNTER_ROLE_LABELS[item.counterRole] ? item.counterRole : item.type === 'counter' ? 'service' : null,
+      wallType: item.type === 'wall' && WALL_TYPE_LABELS[item.wallType] ? item.wallType : item.type === 'wall' ? 'fixed' : null,
+      points: points
     };
   }
 
@@ -619,6 +817,18 @@
         setStatus('Dining duration must be between 1 and 360 minutes.', 'error');
         return;
       }
+    } else if (target.id === 'ble-prop-zone-type') {
+      item.zoneType = target.value;
+    } else if (target.id === 'ble-prop-counter-role') {
+      item.counterRole = target.value;
+    } else if (target.id === 'ble-prop-wall-type') {
+      item.wallType = target.value;
+    } else if (target.id === 'ble-prop-zone-shape') {
+      item.shape = target.value;
+      if (item.shape === 'polygon' && !item.points) {
+        item.points = createDefaultPolygonPoints();
+      }
+      state.selectedVertexIndex = null;
     }
 
     setDirty(true);
@@ -637,16 +847,20 @@
     var item = state.items.find(function(entry) { return entry.id === itemId; });
     if (!item) return;
 
+    var vertexHandle = event.target.closest('.ble-vertex-handle');
     state.selectedId = itemId;
+    state.selectedVertexIndex = vertexHandle ? Number(vertexHandle.getAttribute('data-vertex-index')) : null;
     state.pointer = {
       id: itemId,
-      mode: event.target.closest('.ble-resize-handle') ? 'resize' : 'move',
+      mode: vertexHandle ? 'vertex' : event.target.closest('.ble-resize-handle') ? 'resize' : 'move',
+      vertexIndex: vertexHandle ? Number(vertexHandle.getAttribute('data-vertex-index')) : null,
       startX: event.clientX,
       startY: event.clientY,
       x: item.x,
       y: item.y,
       width: item.width,
-      height: item.height
+      height: item.height,
+      vertex: vertexHandle ? { x: item.points[Number(vertexHandle.getAttribute('data-vertex-index'))].x, y: item.points[Number(vertexHandle.getAttribute('data-vertex-index'))].y } : null
     };
     event.preventDefault();
     renderCanvas();
@@ -659,7 +873,17 @@
 
     var deltaX = event.clientX - state.pointer.startX;
     var deltaY = event.clientY - state.pointer.startY;
-    if (state.pointer.mode === 'resize') {
+    if (state.pointer.mode === 'vertex') {
+      var angle = item.rotation * Math.PI / 180;
+      var localDeltaX = deltaX * Math.cos(angle) + deltaY * Math.sin(angle);
+      var localDeltaY = -deltaX * Math.sin(angle) + deltaY * Math.cos(angle);
+      var localX = Math.max(0, Math.min(item.width, state.pointer.vertex.x * item.width + localDeltaX));
+      var localY = Math.max(0, Math.min(item.height, state.pointer.vertex.y * item.height + localDeltaY));
+      item.points[state.pointer.vertexIndex] = {
+        x: localX / item.width,
+        y: localY / item.height
+      };
+    } else if (state.pointer.mode === 'resize') {
       item.width = Math.max(GRID_SIZE, Math.min(CANVAS_WIDTH - item.x, snap(state.pointer.width + deltaX)));
       item.height = Math.max(GRID_SIZE, Math.min(CANVAS_HEIGHT - item.y, snap(state.pointer.height + deltaY)));
       if (item.shape === 'round' || item.shape === 'square') {
@@ -675,6 +899,45 @@
     }
 
     state.dirty = true;
+    renderCanvas();
+  }
+
+  function addPolygonVertex() {
+    var item = getSelectedItem();
+    if (!item || item.type !== 'zone' || item.shape !== 'polygon' || item.points.length >= 12) return;
+
+    var longestEdgeIndex = 0;
+    var longestEdgeLength = -1;
+    for (var i = 0; i < item.points.length; i += 1) {
+      var first = item.points[i];
+      var second = item.points[(i + 1) % item.points.length];
+      var dx = (second.x - first.x) * item.width;
+      var dy = (second.y - first.y) * item.height;
+      var length = dx * dx + dy * dy;
+      if (length > longestEdgeLength) {
+        longestEdgeLength = length;
+        longestEdgeIndex = i;
+      }
+    }
+    var edgeStart = item.points[longestEdgeIndex];
+    var edgeEnd = item.points[(longestEdgeIndex + 1) % item.points.length];
+    item.points.splice(longestEdgeIndex + 1, 0, {
+      x: (edgeStart.x + edgeEnd.x) / 2,
+      y: (edgeStart.y + edgeEnd.y) / 2
+    });
+    state.selectedVertexIndex = longestEdgeIndex + 1;
+    setDirty(true);
+    renderCanvas();
+  }
+
+  function removePolygonVertex() {
+    var item = getSelectedItem();
+    if (!item || item.type !== 'zone' || item.shape !== 'polygon' ||
+        item.points.length <= 3 || state.selectedVertexIndex === null) return;
+
+    item.points.splice(state.selectedVertexIndex, 1);
+    state.selectedVertexIndex = null;
+    setDirty(true);
     renderCanvas();
   }
 
@@ -720,6 +983,7 @@
       : '';
     state.items = [];
     state.selectedId = null;
+    state.selectedVertexIndex = null;
     state.dirty = false;
 
     var layout = branchRecord && branchRecord.layout;
@@ -777,7 +1041,11 @@
         return;
       }
 
-      if (event.target.closest('#ble-save')) {
+      if (event.target.closest('#ble-add-vertex')) {
+        addPolygonVertex();
+      } else if (event.target.closest('#ble-remove-vertex')) {
+        removePolygonVertex();
+      } else if (event.target.closest('#ble-save')) {
         saveLayout();
       } else if (event.target.closest('#ble-load-branch')) {
         loadBranchLayout(byId('ble-branch-id').value, byId('ble-branch-name').value, false);
@@ -797,9 +1065,11 @@
         downloadJson();
       } else if (event.target.closest('[data-item-id]')) {
         state.selectedId = event.target.closest('[data-item-id]').getAttribute('data-item-id');
+        state.selectedVertexIndex = null;
         renderCanvas();
       } else if (event.target === canvas) {
         state.selectedId = null;
+        state.selectedVertexIndex = null;
         renderCanvas();
       }
     });

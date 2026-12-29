@@ -79,7 +79,7 @@
           </button>
           <button type="button" class="ble-tool-button" data-add-type="counter">
             <span class="ble-tool-icon ble-icon-counter">C</span>
-            <span>Counter</span>
+            <span>Prep counter</span>
           </button>
           <button type="button" class="ble-tool-button" data-add-type="wall">
             <span class="ble-tool-icon ble-icon-wall"></span>
@@ -92,9 +92,31 @@
         </div>
       </section>
 
+      <section class="ble-tool-section" aria-labelledby="ble-areas-heading">
+        <h3 id="ble-areas-heading">Areas</h3>
+        <div class="ble-tool-grid">
+          <button type="button" class="ble-tool-button" data-add-type="zone-kitchen">
+            <span class="ble-tool-icon ble-icon-zone">K</span>
+            <span>Kitchen</span>
+          </button>
+          <button type="button" class="ble-tool-button" data-add-type="zone-store">
+            <span class="ble-tool-icon ble-icon-zone">S</span>
+            <span>Store</span>
+          </button>
+          <button type="button" class="ble-tool-button" data-add-type="zone-dining">
+            <span class="ble-tool-icon ble-icon-zone">D</span>
+            <span>Dining area</span>
+          </button>
+          <button type="button" class="ble-tool-button" data-add-type="zone-custom">
+            <span class="ble-tool-icon ble-icon-zone">+</span>
+            <span>Other area</span>
+          </button>
+        </div>
+      </section>
+
       <div class="ble-tool-hint">
         <span class="material-icons" aria-hidden="true">lightbulb</span>
-        <p>Drag objects to move them. Use the corner handle to resize, or select an object to edit its details.</p>
+        <p>Drag objects to move them. Areas stay behind fixtures; use the corner handle to resize or select an object to edit it.</p>
       </div>
     </aside>
 
@@ -125,6 +147,7 @@
       <div class="ble-canvas-footer">
         <span><i class="ble-legend-dot ble-legend-table"></i>Dining tables</span>
         <span><i class="ble-legend-dot ble-legend-fixture"></i>Fixtures</span>
+        <span><i class="ble-legend-dot ble-legend-zone"></i>Areas</span>
         <span id="ble-object-count">0 objects</span>
       </div>
     </section>
