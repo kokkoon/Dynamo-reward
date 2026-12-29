@@ -1,8 +1,9 @@
 (function() {
   const API_CONFIG = {
     origin: window.form?.data?.origin || window.location.origin,
-    listEndpoint: '/api/business/endpoint/branches',
-    itemEndpoint: '/api/business/endpoint/branch',
+    host: form?.data?.host || window.location.origin,
+    listEndpoint: '/business/endpoint/branches',
+    itemEndpoint: '/business/endpoint/branch',
     headers: {
       'Content-Type': 'application/json',
       'tenant': window.form?.data?.tenant || 'dynamo',

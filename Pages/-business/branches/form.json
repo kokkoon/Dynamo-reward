@@ -101,7 +101,7 @@
               "value": ""
             }
           ],
-          "customClass": "gz-tb-card",
+          "customClass": "gz-tb-card hidden",
           "hidden": false,
           "disabled": false,
           "key": "div1",
@@ -217,7 +217,7 @@
                               "inputType": "text",
                               "inputFormat": "plain",
                               "inputMask": "",
-                              "id": "ei9g3nl"
+                              "id": "e31rg6b"
                             },
                             {
                               "label": "Address Line 1",
@@ -291,7 +291,7 @@
                               "inputType": "text",
                               "inputFormat": "plain",
                               "inputMask": "",
-                              "id": "ebk8m8j"
+                              "id": "ef5pjmi"
                             },
                             {
                               "label": "Address Line 2",
@@ -365,7 +365,7 @@
                               "inputType": "text",
                               "inputFormat": "plain",
                               "inputMask": "",
-                              "id": "eerks6d"
+                              "id": "efyaxd"
                             }
                           ],
                           "width": 12,
@@ -448,7 +448,7 @@
                               "inputType": "text",
                               "inputFormat": "plain",
                               "inputMask": "",
-                              "id": "e3p5t3j"
+                              "id": "ehk8uikm"
                             }
                           ],
                           "width": 4,
@@ -531,7 +531,7 @@
                               "inputType": "text",
                               "inputFormat": "plain",
                               "inputMask": "",
-                              "id": "e16p2o8"
+                              "id": "et8mumg"
                             }
                           ],
                           "size": "md",
@@ -639,7 +639,7 @@
                                 "threshold": 0.3
                               },
                               "customOptions": {},
-                              "id": "e1hfalh"
+                              "id": "ec444ak"
                             }
                           ],
                           "size": "md",
@@ -710,7 +710,7 @@
                       "allowMultipleMasks": false,
                       "tree": false,
                       "autoAdjust": false,
-                      "id": "erw8qzi"
+                      "id": "ebmnpe"
                     }
                   ],
                   "width": 6,
@@ -821,7 +821,7 @@
                               "allowMultipleMasks": false,
                               "fieldSet": false,
                               "inline": false,
-                              "id": "ebajn9a"
+                              "id": "e8y27of"
                             }
                           ],
                           "width": 12,
@@ -899,7 +899,7 @@
                               "delimeter": ",",
                               "storeas": "string",
                               "maxTags": 0,
-                              "id": "ekut1z"
+                              "id": "eqwjdwz"
                             }
                           ],
                           "width": 12,
@@ -970,7 +970,7 @@
                       "allowMultipleMasks": false,
                       "tree": false,
                       "autoAdjust": false,
-                      "id": "ejdu6hd"
+                      "id": "exbzvy8"
                     }
                   ],
                   "width": 6,
@@ -1041,7 +1041,7 @@
               "tree": false,
               "autoAdjust": false,
               "hideOnChildrenHidden": false,
-              "id": "ee6ljw"
+              "id": "ehnrrvu"
             },
             {
               "label": "Tabs",
@@ -1052,73 +1052,66 @@
                   "components": [
                     {
                       "label": "Receipt Header",
-                      "labelPosition": "top",
-                      "customClass": "",
-                      "tabindex": "",
-                      "hidden": false,
                       "hideLabel": true,
-                      "autofocus": false,
-                      "disabled": false,
                       "tableView": false,
-                      "modalEdit": false,
-                      "multiple": false,
                       "defaultValue": "\n<div style=\"width: 280px; margin: 0 auto; font-family: 'Courier New', Courier, monospace; font-size: 12px; line-height: 1.3; color: #000;\">\n\n    <!-- Header: Logo and Brand Name -->\n    <table style=\"width: 100%; border-collapse: collapse; margin-bottom: 8px;\">\n        <tbody>\n            <tr>\n                <td style=\"width: 50%; vertical-align: middle; text-align: right; padding-right: 10px;\">\n                    <img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+IDEuIEJhY2tncm91bmQgQ2lyY2xlIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTgwIiBmaWxsPSIjMUMxMzI0IiAvPiAyLiBPdXRlciBCb3JkZXIgUmluZyA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjE2NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDFBNDVDIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIgLz4gMy4gU3RlYW0gV2F2ZXMgPHBhdGggZD0iTTE2MCAxNDAgQzE1MCAxMjAgMTcwIDEwMCAxNjAgODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0QxQTQ1QyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNyIgLz4gPHBhdGggZD0iTTIwMCAxMzAgQzE5MCAxMTAgMjEwIDkwIDIwMCA3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDFBNDVDIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC45IiAvPiA8cGF0aCBkPSJNMjQwIDE0MCBDMjMwIDEyMCAyNTAgMTAwIDI0MCA4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDFBNDVDIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC43IiAvPiA0LiBDb2ZmZWUgQ3VwIEhhbmRsZSA8cGF0aCBkPSJNMjQwIDE2NSBDMjgwIDE2NSAyODAgMjM1IDI0MCAyMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0QxQTQ1QyIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4gNS4gQ29mZmVlIEN1cCBCb2R5IDxwYXRoIGQ9Ik0xNDAgMTUwIEgxNzAgQzIwMCAxNTAgMjAwIDE4MCAyMDAgMTgwIEMyMDAgMTgwIDIwMCAxNTAgMjMwIDE1MCBIMjYwIEwyNDUgMjQ1IEMyNDMgMjU1IDIzNSAyNjUgMjI1IDI2NSBIMTc1IEMxNjUgMjY1IDE1NyAyNTUgMTU1IDI0NSBMMTQwIDE1MFoiIGZpbGw9IiNFMUU2RDEiIC8+IDYuIENvZmZlZSBMZWFmIC8gR3JhaW4gQWNjZW50IG9uIEN1cCA8cGF0aCBkPSJNMjAwIDE5MCBDMTgwIDIwMCAxODAgMjIwIDIwMCAyMzAgQzIyMCAyMjAgMjIwIDIwMCAyMDAgMTkwWiIgZmlsbD0iI0QxQTQ1QyIgLz4gPHBhdGggZD0iTTIwMCAxOTAgQzE5NSAyMDUgMTk1IDIxNSAyMDAgMjI1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQzEzMjQiIHN0cm9rZS13aWR0aD0iMiIgLz4gNy4gU2F1Y2VyIDxwYXRoIGQ9Ik0xMjAgMjg1IEMxMjAgMjc1IDEzMCAyNzUgMTUwIDI3NSBIMjUwIEMyNzAgMjc1IDI4MCAyNzUgMjgwIDI4NSBDMjgwIDI5NSAyNzAgMjk1IDI1MCAyOTUgSDE1MCBDMTMwIDI5NSAxMjAgMjk1IDEyMCAyODVaIiBmaWxsPSIjRDFBNDVDIiAvPiA4LiBCcmFuZCBUZXh0IDx0ZXh0IHg9IjIwMCIgeT0iMzM1IiBmb250LWZhbWlseT0iJ01vbnRzZXJyYXQnLCAnQXJpYWwnLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0VBRTFFMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjQiPkNBQkVOIENPTEQ8L3RleHQ+IDx0ZXh0IHg9IjIwMCIgeT0iMzU1IiBmb250LWZhbWlseT0iJ01vbnRzZXJyYXQnLCAnQXJpYWwnLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjRDFBNDVDIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iNiI+Q1JBRlQgQ09GRkVFPC90ZXh0Pjwvc3ZnPg==\" alt=\"Coffee Cup Logo\" width=\"40\" height=\"40\" style=\"display: inline-block; vertical-align: middle;\">\n                </td>\n\n                <td style=\"width: 50%; vertical-align: middle; text-align: left; padding-left: 2px;\">\n                    <span style=\"font-size: 16px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;\">\n                        葛瑪蘭\n                    </span>\n                </td>\n            </tr>\n        </tbody>\n    </table>\n\n    <!-- Store Address and Contact Details -->\n    <div style=\"text-align: center; border-bottom: 1px dashed #000; padding-bottom: 8px; margin-bottom: 8px;\">\n        <div>宜蘭縣礁溪鄉礁溪路五段123號</div>\n        <div>No. 123, Section 5, Jiaoxi Rd, Deyang Village, Jiaoxi Township,</div>\n        <div>Yilan County, Taiwan 262</div>\n        <div style=\"margin-top: 2px;\">Tel: +88677555858</div>\n    </div>\n\n</div>\n",
                       "persistent": "client-only",
-                      "protected": false,
-                      "dbIndex": false,
-                      "encrypted": false,
                       "redrawOn": "data",
                       "clearOnHide": false,
                       "customDefaultValue": "value = `\n<div style=\"width: 280px; font-family: 'Courier New', Courier, monospace; font-size: 12px; line-height: 1.3; color: #000; margin: 0 auto;\">\n\n    <table style=\"width: 100%; border-collapse: collapse; margin-bottom: 8px;\">\n        <tbody>\n            <tr>\n                <td style=\"width: 50%; vertical-align: middle; text-align: right; padding-right: 10px;\">\n                    <img\n                        src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+IDEuIEJhY2tncm91bmQgQ2lyY2xlIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTgwIiBmaWxsPSIjMUMxMzI0IiAvPiAyLiBPdXRlciBCb3JkZXIgUmluZyA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjE2NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDFBNDVDIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIgLz4gMy4gU3RlYW0gV2F2ZXMgPHBhdGggZD0iTTE2MCAxNDAgQzE1MCAxMjAgMTcwIDEwMCAxNjAgODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0QxQTQ1QyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNyIgLz4gPHBhdGggZD0iTTIwMCAxMzAgQzE5MCAxMTAgMjEwIDkwIDIwMCA3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDFBNDVDIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC45IiAvPiA8cGF0aCBkPSJNMjQwIDE0MCBDMjMwIDEyMCAyNTAgMTAwIDI0MCA4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDFBNDVDIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC43IiAvPiA0LiBDb2ZmZWUgQ3VwIEhhbmRsZSA8cGF0aCBkPSJNMjQwIDE2NSBDMjgwIDE2NSAyODAgMjM1IDI0MCAyMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0QxQTQ1QyIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4gNS4gQ29mZmVlIEN1cCBCb2R5IDxwYXRoIGQ9Ik0xNDAgMTUwIEgxNzAgQzIwMCAxNTAgMjAwIDE4MCAyMDAgMTgwIEMyMDAgMTgwIDIwMCAxNTAgMjMwIDE1MCBIMjYwIEwyNDUgMjQ1IEMyNDMgMjU1IDIzNSAyNjUgMjI1IDI2NSBIMTc1IEMxNjUgMjY1IDE1NyAyNTUgMTU1IDI0NSBMMTQwIDE1MFoiIGZpbGw9IiNFMUU2RDEiIC8+IDYuIENvZmZlZSBMZWFmIC8gR3JhaW4gQWNjZW50IG9uIEN1cCA8cGF0aCBkPSJNMjAwIDE5MCBDMTgwIDIwMCAxODAgMjIwIDIwMCAyMzAgQzIyMCAyMjAgMjIwIDIwMCAyMDAgMTkwWiIgZmlsbD0iI0QxQTQ1QyIgLz4gPHBhdGggZD0iTTIwMCAxOTAgQzE5NSAyMDUgMTk1IDIxNSAyMDAgMjI1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQzEzMjQiIHN0cm9rZS13aWR0aD0iMiIgLz4gNy4gU2F1Y2VyIDxwYXRoIGQ9Ik0xMjAgMjg1IEMxMjAgMjc1IDEzMCAyNzUgMTUwIDI3NSBIMjUwIEMyNzAgMjc1IDI4MCAyNzUgMjgwIDI4NSBDMjgwIDI5NSAyNzAgMjk1IDI1MCAyOTUgSDE1MCBDMTMwIDI5NSAxMjAgMjk1IDEyMCAyODVaIiBmaWxsPSIjRDFBNDVDIiAvPiA4LiBCcmFuZCBUZXh0IDx0ZXh0IHg9IjIwMCIgeT0iMzM1IiBmb250LWZhbWlseT0iJ01vbnRzZXJyYXQnLCAnQXJpYWwnLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0VBRTFFMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjQiPkNBQkVOIENPTEQ8L3RleHQ+IDx0ZXh0IHg9IjIwMCIgeT0iMzU1IiBmb250LWZhbWlseT0iJ01vbnRzZXJyYXQnLCAnQXJpYWwnLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjRDFBNDVDIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iNiI+Q1JBRlQgQ09GRkVFPC90ZXh0Pjwvc3ZnPg==\"\n                        alt=\"Coffee Cup Logo\"\n                        width=\"40\"\n                        height=\"40\"\n                    >\n                </td>\n\n                <td style=\"width: 50%; vertical-align: middle; text-align: left; padding-left: 2px;\">\n                    <span style=\"font-size: 16px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;\">\n                        葛瑪蘭\n                    </span>\n                </td>\n            </tr>\n        </tbody>\n    </table>\n\n    <div style=\"text-align: center; border-bottom: 1px dashed #000; padding-bottom: 8px; margin-bottom: 8px;\">\n        <div>宜蘭縣礁溪鄉礁溪路五段123號</div>\n        <div>${form.data.app.name}</div>\n        <div>No. 123, Section 5, Jiaoxi Rd, Deyang Village, Jiaoxi Township,</div>\n        <div>Yilan County, Taiwan 262</div>\n        <div style=\"margin-top: 2px;\">Tel: +88677555858</div>\n    </div>\n\n</div>\n`;",
-                      "calculateValue": "",
                       "calculateServer": false,
-                      "allowCalculateOverride": false,
+                      "key": "receiptHeader",
+                      "type": "CkeditorCutome",
+                      "input": true,
+                      "placeholder": "",
+                      "prefix": "",
+                      "customClass": "",
+                      "suffix": "",
+                      "multiple": false,
+                      "protected": false,
+                      "unique": false,
+                      "hidden": false,
+                      "refreshOn": "",
+                      "modalEdit": false,
+                      "labelPosition": "top",
+                      "description": "",
+                      "errorLabel": "",
+                      "tooltip": "",
+                      "tabindex": "",
+                      "disabled": false,
+                      "autofocus": false,
+                      "dbIndex": false,
+                      "calculateValue": "",
+                      "widget": null,
+                      "attributes": {},
                       "validateOn": "change",
                       "validate": {
                         "required": false,
-                        "customMessage": "",
                         "custom": "",
                         "customPrivate": false,
-                        "json": "",
                         "strictDateValidation": false,
                         "multiple": false,
                         "unique": false
                       },
-                      "unique": false,
-                      "errorLabel": "",
-                      "key": "receiptHeader",
-                      "tags": [],
-                      "properties": {},
-                      "customConditional": "",
                       "conditional": {
-                        "json": "",
                         "show": null,
                         "when": null,
                         "eq": ""
                       },
-                      "logic": [],
-                      "attributes": {},
                       "overlay": {
                         "style": "",
-                        "page": "",
                         "left": "",
                         "top": "",
                         "width": "",
                         "height": ""
                       },
-                      "type": "CkeditorCutome",
-                      "input": true,
-                      "placeholder": "",
-                      "prefix": "",
-                      "suffix": "",
-                      "refreshOn": "",
-                      "description": "",
-                      "tooltip": "",
-                      "widget": null,
+                      "allowCalculateOverride": false,
+                      "encrypted": false,
                       "showCharCount": false,
                       "showWordCount": false,
+                      "properties": {},
                       "allowMultipleMasks": false,
-                      "id": "ehl2hhr"
+                      "id": "ezzh2ce"
                     }
                   ]
                 },
@@ -1221,7 +1214,7 @@
                               "mask": false,
                               "inputType": "text",
                               "inputMask": "",
-                              "id": "es6wimb"
+                              "id": "ekmzcqrs"
                             }
                           ],
                           "width": 6,
@@ -1298,7 +1291,7 @@
                               "dataGridLabel": true,
                               "value": "",
                               "name": "",
-                              "id": "eeprqu"
+                              "id": "eci42i1"
                             }
                           ],
                           "width": 6,
@@ -1369,7 +1362,7 @@
                       "tree": false,
                       "autoAdjust": false,
                       "hideOnChildrenHidden": false,
-                      "id": "eow62j"
+                      "id": "e3fe7kn"
                     }
                   ]
                 }
@@ -1433,7 +1426,7 @@
               "properties": {},
               "allowMultipleMasks": false,
               "tree": false,
-              "id": "em21lmq"
+              "id": "econ33m"
             },
             {
               "label": "Columns",
@@ -1512,7 +1505,7 @@
                       "disableOnInvalid": false,
                       "theme": "primary",
                       "dataGridLabel": true,
-                      "id": "egtiggm"
+                      "id": "etqb62k"
                     }
                   ],
                   "width": 3,
@@ -1596,7 +1589,7 @@
                       "disableOnInvalid": false,
                       "theme": "primary",
                       "dataGridLabel": true,
-                      "id": "ezzk35"
+                      "id": "e7rsm0r"
                     }
                   ],
                   "width": 3,
@@ -1675,7 +1668,7 @@
               "tree": false,
               "autoAdjust": false,
               "hideOnChildrenHidden": false,
-              "id": "eso8g29"
+              "id": "eqz7zan"
             },
             {
               "label": "App Name",
@@ -1748,7 +1741,7 @@
               "inputType": "text",
               "inputFormat": "plain",
               "inputMask": "",
-              "id": "ed02xnj"
+              "id": "ebe08f1"
             }
           ],
           "placeholder": "",
@@ -1787,7 +1780,7 @@
           "showWordCount": false,
           "allowMultipleMasks": false,
           "tree": false,
-          "id": "exu9bzh"
+          "id": "e833kt5"
         }
       ],
       "id": "ebrroot",
