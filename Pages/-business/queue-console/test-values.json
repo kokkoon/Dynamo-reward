@@ -1,0 +1,21 @@
+{
+  "$comment": "Local testing only. Same shape as the page Variables (form.data). Not imported into Glozic.",
+  "variables": {},
+  "context": {
+    "user": {
+      "_id": "000000000000000000000001",
+      "firstName": "Test",
+      "lastName": "User",
+      "email": "test.user@example.com",
+      "status": true
+    },
+    "app": {
+      "id": "",
+      "name": "local-preview"
+    },
+    "tenant": {
+      "name": "local"
+    },
+    "query": {}
+  }
+}
