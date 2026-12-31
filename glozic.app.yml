@@ -9,6 +9,7 @@ git:
     remote: 'https://github.com/kokkoon/Dynamo-reward.git'
     defaultBranch: main
     syncPath: Pages
+    endpointSyncPath: Endpoints
 pages:
     -
         pageId: 6a082b11033630001eb98ecb
@@ -210,3 +211,20 @@ pages:
             - events.json
             - test-values.json
         libraries: []
+    -
+        pageId: 6b346b2075566d001d86186c
+        pageName: queue-kiosk
+        pathName: /business
+        pathId: 69d8b5f39f68a2001e7f8f81
+        pageType: html
+        localPath: Pages/-business/queue-kiosk
+        files:
+            - index.html
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries: []
+endpoints: []

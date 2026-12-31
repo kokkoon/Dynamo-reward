@@ -1,0 +1,11 @@
+{
+  "$comment": "Local testing only. Not imported into Glozic.",
+  "request": {
+    "method": "POST",
+    "query": { "label": "endpoint" },
+    "body": {}
+  },
+  "variables": {
+    "label": "endpoint"
+  }
+}

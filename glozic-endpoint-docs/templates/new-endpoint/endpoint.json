@@ -1,0 +1,11 @@
+{
+  "title": "New endpoint",
+  "endpointName": "new-endpoint",
+  "requestMethod": "POST",
+  "responseType": "json",
+  "description": "Describe what this endpoint does",
+  "endpointScope": 1,
+  "externalAccess": false,
+  "enableLogs": true,
+  "pathName": "root"
+}
