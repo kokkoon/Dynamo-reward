@@ -4,6 +4,7 @@
     "origin": null,
     "app": {},
     "host": null,
+    "today": null,
     "tickets": []
   },
   "context": {
