@@ -573,59 +573,6 @@
     renderCanvas();
   }
 
-  function loadBranchLayout(branchId, branchName, force) {
-    var normalizedId = branchId.trim();
-    if (!normalizedId) {
-      setStatus('Enter a branch ID or code to load its draft.', 'error');
-      return false;
-    }
-
-    var previousBranchId = state.branchId.trim();
-    var unassignedDraft = !previousBranchId && state.dirty ? state.items.slice() : null;
-    if (state.dirty && !force) {
-      var prompt = unassignedDraft
-        ? 'Use this branch context for the unsaved layout? If this branch already has a saved draft, it will be loaded instead.'
-        : 'Discard the unsaved changes and load this branch layout?';
-      if (!window.confirm(prompt)) return false;
-    }
-
-    var loadedName = branchName.trim();
-    var loadedItems = unassignedDraft || [];
-    var hasSavedLayout = false;
-    try {
-      var saved = window.localStorage.getItem(getStorageKey(normalizedId));
-      if (saved) {
-        var parsed = JSON.parse(saved);
-        if (parsed.schemaVersion !== 1 || !Array.isArray(parsed.items)) {
-          throw new Error('The saved layout has an unsupported or invalid format.');
-        }
-        loadedName = branchName.trim() || (parsed.branch && parsed.branch.name) || '';
-        loadedItems = parsed.items.map(normalizeItem);
-        hasSavedLayout = true;
-      }
-    } catch (error) {
-      setStatus('Could not load this saved layout: ' + error.message, 'error');
-      return false;
-    }
-
-    state.branchId = normalizedId;
-    state.branchName = loadedName;
-    state.items = loadedItems;
-    state.selectedId = null;
-    state.selectedVertexIndex = null;
-    state.dirty = Boolean(unassignedDraft && !hasSavedLayout);
-    updateBranchInputs();
-    renderCanvas();
-    if (state.dirty) {
-      setDirty(true);
-    } else {
-      setStatus(state.items.length
-      ? 'Loaded ' + state.items.length + ' objects for ' + (state.branchName || state.branchId) + '.'
-      : 'No browser draft for this branch yet. Add objects and save the layout.', '');
-    }
-    return true;
-  }
-
   function normalizeItem(item) {
     var supportedType = item && item.type === 'table'
       ? ITEM_PRESETS['table-2']
@@ -1019,7 +966,9 @@
 
     updateBranchInputs();
     renderCanvas();
-    if (!branchRecord) {
+    if (!state.branchId) {
+      setStatus('Branch ID is unavailable. Open the editor from a branch before saving.', 'error');
+    } else if (!branchRecord) {
       setStatus('Branch data is unavailable. Starting with an empty layout.', '');
     } else if (state.items.length) {
       setStatus('Loaded ' + state.items.length + ' objects for ' + (state.branchName || state.branchId) + '.', '');
@@ -1051,8 +1000,6 @@
         removePolygonVertex();
       } else if (event.target.closest('#ble-save')) {
         saveLayout();
-      } else if (event.target.closest('#ble-load-branch')) {
-        loadBranchLayout(byId('ble-branch-id').value, byId('ble-branch-name').value, false);
       } else if (event.target.closest('#ble-rotate')) {
         rotateSelected();
       } else if (event.target.closest('#ble-duplicate')) {
@@ -1090,23 +1037,12 @@
     root.addEventListener('input', function(event) {
       if (event.target.id === 'ble-prop-name') {
         updateProperty(event.target);
-      } else if (event.target.id === 'ble-branch-name') {
-        state.branchName = event.target.value;
-        setDirty(true);
       }
     });
 
     root.addEventListener('change', function(event) {
       if (event.target.matches('[data-property]') && event.target.id !== 'ble-prop-name') {
         updateProperty(event.target);
-      }
-      if (event.target.id === 'ble-branch-id') {
-        updateSaveButton();
-        if (event.target.value.trim() && event.target.value.trim() !== state.branchId) {
-          setStatus('Branch ID changed. Select Load to retrieve its saved draft.', '');
-        } else if (!event.target.value.trim()) {
-          setStatus('Select a branch to create or update its layout.', '');
-        }
       }
     });
 
