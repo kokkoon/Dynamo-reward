@@ -5,6 +5,8 @@
     "app": {},
     "host": null,
     "today": null,
+    "branchId": "preview-branch",
+    "branchName": "Sample Restaurant",
     "tickets": []
   },
   "context": {

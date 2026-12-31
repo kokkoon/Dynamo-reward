@@ -1,0 +1,127 @@
+<div class="queue-kiosk" id="queue-kiosk">
+  <header class="qk-header">
+    <div class="qk-brand">
+      <span class="qk-brand-mark material-icons" aria-hidden="true">restaurant</span>
+      <div>
+        <p class="qk-eyebrow">WELCOME TO</p>
+        <p class="qk-branch-name" id="qk-branch-name">Your branch</p>
+      </div>
+    </div>
+    <div class="qk-connection" id="qk-connection" data-state="online" role="status" aria-live="polite">
+      <span class="qk-connection-dot" aria-hidden="true"></span>
+      <span id="qk-connection-label">Connected</span>
+    </div>
+  </header>
+
+  <main class="qk-main">
+    <section class="qk-intro">
+      <span class="qk-intro-icon material-icons" aria-hidden="true">confirmation_number</span>
+      <h1>Join the queue</h1>
+      <p>Tell us about your party and we’ll save your place.</p>
+    </section>
+
+    <div class="qk-content">
+      <section class="qk-card qk-ticket-card" aria-labelledby="qk-party-title">
+        <div class="qk-card-heading">
+          <span class="qk-step">1</span>
+          <div>
+            <h2 id="qk-party-title">Your party</h2>
+            <p>How many guests are in your group?</p>
+          </div>
+        </div>
+
+        <form id="qk-ticket-form">
+          <div class="qk-party-controls">
+            <div class="qk-party-row">
+              <div class="qk-party-label">
+                <span class="material-icons" aria-hidden="true">person</span>
+                <label for="qk-adults">Adults</label>
+              </div>
+              <div class="qk-stepper">
+                <button type="button" class="qk-stepper-button" data-step-target="qk-adults" data-step="-1" aria-label="Remove one adult">−</button>
+                <input id="qk-adults" name="adults" type="number" min="0" max="20" value="1" inputmode="numeric">
+                <button type="button" class="qk-stepper-button" data-step-target="qk-adults" data-step="1" aria-label="Add one adult">+</button>
+              </div>
+            </div>
+            <div class="qk-party-row">
+              <div class="qk-party-label">
+                <span class="material-icons" aria-hidden="true">child_care</span>
+                <label for="qk-children">Children</label>
+              </div>
+              <div class="qk-stepper">
+                <button type="button" class="qk-stepper-button" data-step-target="qk-children" data-step="-1" aria-label="Remove one child">−</button>
+                <input id="qk-children" name="children" type="number" min="0" max="20" value="0" inputmode="numeric">
+                <button type="button" class="qk-stepper-button" data-step-target="qk-children" data-step="1" aria-label="Add one child">+</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="qk-form-error" id="qk-form-error" role="alert" hidden></p>
+          <button class="qk-submit-button" id="qk-submit" type="submit">
+            <span class="material-icons" aria-hidden="true">confirmation_number</span>
+            <span>Get a queue ticket</span>
+          </button>
+          <p class="qk-privacy-note">
+            <span class="material-icons" aria-hidden="true">info</span>
+            No personal details needed. Please stay nearby for your turn.
+          </p>
+        </form>
+
+        <section class="qk-issued-ticket" id="qk-issued-ticket" aria-live="polite" hidden>
+          <div class="qk-issued-check material-icons" aria-hidden="true">check_circle</div>
+          <p class="qk-eyebrow">YOUR TICKET NUMBER</p>
+          <p class="qk-issued-number" id="qk-issued-number">—</p>
+          <p class="qk-issued-party" id="qk-issued-party"></p>
+          <p class="qk-provisional-note" id="qk-provisional-note" hidden>
+            Saved on this device while offline. Your number is provisional until it syncs.
+          </p>
+          <button class="qk-another-button" id="qk-another-ticket" type="button">Add another party</button>
+        </section>
+      </section>
+
+      <section class="qk-card qk-queue-card" aria-labelledby="qk-queue-title">
+        <div class="qk-queue-heading">
+          <div class="qk-card-heading">
+            <span class="qk-step qk-step-secondary">2</span>
+            <div>
+              <h2 id="qk-queue-title">Waiting list</h2>
+              <p>Tickets are called in number order.</p>
+            </div>
+          </div>
+          <button class="qk-refresh-button" id="qk-refresh" type="button" aria-label="Refresh waiting list">
+            <span class="material-icons" aria-hidden="true">refresh</span>
+          </button>
+        </div>
+
+        <div class="qk-queue-summary">
+          <div>
+            <span class="qk-summary-label">Waiting</span>
+            <strong id="qk-waiting-count">0</strong>
+            <span id="qk-waiting-word">parties</span>
+          </div>
+          <div class="qk-next-ticket">
+            <span class="qk-summary-label">Next in line</span>
+            <strong id="qk-next-number">—</strong>
+          </div>
+        </div>
+
+        <div class="qk-sync-notice" id="qk-sync-notice" role="status" aria-live="polite" hidden>
+          <span class="material-icons" aria-hidden="true">cloud_upload</span>
+          <span id="qk-sync-message"></span>
+          <button id="qk-sync-now" type="button">Sync now</button>
+        </div>
+
+        <ol class="qk-waiting-list" id="qk-waiting-list" aria-label="Tickets waiting in ascending number order"></ol>
+        <p class="qk-empty-queue" id="qk-empty-queue">
+          <span class="material-icons" aria-hidden="true">event_available</span>
+          <span>No one is waiting yet. You could be first!</span>
+        </p>
+        <p class="qk-updated" id="qk-updated"></p>
+      </section>
+    </div>
+
+    <p class="qk-footer-note" id="qk-footer-note">
+      Please listen for your ticket number when it is called.
+    </p>
+  </main>
+</div>
