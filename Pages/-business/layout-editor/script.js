@@ -305,6 +305,10 @@
       canvas.appendChild(object);
     });
 
+    var tableCount = state.items.filter(function(item) {
+      return item.type === 'table';
+    }).length;
+    byId('ble-table-count').textContent = tableCount + (tableCount === 1 ? ' table' : ' tables');
     byId('ble-object-count').textContent = state.items.length + (state.items.length === 1 ? ' object' : ' objects');
     var selected = getSelectedItem();
     byId('ble-rotate').disabled = !selected;

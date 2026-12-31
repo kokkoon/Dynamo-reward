@@ -12,11 +12,11 @@
     <div class="ble-header-controls">
       <label class="ble-branch-field">
         <span>Branch ID / code</span>
-        <input id="ble-branch-id" type="text" maxlength="100" placeholder="Enter a branch ID or code" autocomplete="off">
+        <input id="ble-branch-id" type="text" maxlength="100" placeholder="Enter a branch ID or code" autocomplete="off" readonly>
       </label>
       <label class="ble-branch-field ble-branch-name-field">
         <span>Branch name <small>(optional)</small></span>
-        <input id="ble-branch-name" type="text" maxlength="120" placeholder="Branch name" autocomplete="off">
+        <input id="ble-branch-name" type="text" maxlength="120" placeholder="Branch name" autocomplete="off" readonly>
       </label>
       <button class="ble-button ble-button-secondary" id="ble-load-branch" type="button">
         <span class="material-icons" aria-hidden="true">folder_open</span>
@@ -148,6 +148,7 @@
         <span><i class="ble-legend-dot ble-legend-table"></i>Dining tables</span>
         <span><i class="ble-legend-dot ble-legend-fixture"></i>Fixtures</span>
         <span><i class="ble-legend-dot ble-legend-zone"></i>Areas</span>
+        <span id="ble-table-count">0 tables</span>
         <span id="ble-object-count">0 objects</span>
       </div>
     </section>

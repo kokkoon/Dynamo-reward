@@ -119,6 +119,12 @@
   font-size: 13px;
 }
 
+.branch-layout-editor input[readonly] {
+  background: #f8fafc;
+  color: #526174;
+  cursor: default;
+}
+
 .branch-layout-editor input:focus,
 .branch-layout-editor select:focus,
 .branch-layout-editor textarea:focus {
