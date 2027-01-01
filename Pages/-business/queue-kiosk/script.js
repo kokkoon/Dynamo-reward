@@ -350,6 +350,7 @@
     socket.on('connect', function() {
       state.socketConnected = true;
       setConnectionStatus();
+      console.log("Connected", socket.id);
       scheduleQueueRefresh();
     });
     socket.on('disconnect', function() {
