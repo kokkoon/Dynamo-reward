@@ -18,7 +18,7 @@
           "actionName": "queryJson",
           "isDisabled": false,
           "properties": {
-            "reqBody": "{\n  \"mobile\": \"{{request.body.mobile}}\",\n  \"number\": \"{{newNumber}}\",\n  \"status\": \"WAITING\"\n}",
+            "reqBody": "{\n  \"mobile\": \"{{request.body.mobile}}\",\n  \"branchId\": \"{{branchId}}\",\n  \"number\": \"{{newNumber}}\",\n  \"status\": \"WAITING\"\n}",
             "variable": "newQueue",
             "requestType": "1",
             "isRequestBody": false,

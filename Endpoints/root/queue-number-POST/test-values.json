@@ -8,6 +8,7 @@
   "variables": {
     "startOfToday": null,
     "mobile": null,
+    "branchId": null,
     "lastQueue": [],
     "all": null,
     "newNumber": null
