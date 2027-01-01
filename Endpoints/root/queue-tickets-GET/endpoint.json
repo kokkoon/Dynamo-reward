@@ -1,0 +1,11 @@
+{
+  "title": "Queue Tickets",
+  "endpointName": "queue-tickets",
+  "requestMethod": "GET",
+  "responseType": "json",
+  "description": "GET all queue tickets ",
+  "endpointScope": 1,
+  "externalAccess": false,
+  "enableLogs": false,
+  "pathName": "root"
+}
