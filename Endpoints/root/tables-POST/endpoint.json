@@ -1,0 +1,11 @@
+{
+  "title": "Tables",
+  "endpointName": "tables",
+  "requestMethod": "POST",
+  "responseType": "json",
+  "description": "Given ssignable tables derived from the layout. Upsert/reactivate those tables and mark tables missing from the snapshot inactive. Returns a summary such as created, updated, reactivated, deactivated, and unchanged counts.",
+  "endpointScope": 2,
+  "externalAccess": false,
+  "enableLogs": true,
+  "pathName": "root"
+}

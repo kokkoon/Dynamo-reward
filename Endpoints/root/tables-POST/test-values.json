@@ -1,0 +1,15 @@
+{
+  "$comment": "Local testing only. Sample request and Variable values. Not imported into Glozic.",
+  "request": {
+    "method": "POST",
+    "query": {},
+    "body": {}
+  },
+  "variables": {
+    "body": null,
+    "branch": null,
+    "layout": null,
+    "tables": null,
+    "allTables": []
+  }
+}

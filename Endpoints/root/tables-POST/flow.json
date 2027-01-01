@@ -1,0 +1,224 @@
+[
+  {
+    "id": 0,
+    "name": "pageBeingLoaded",
+    "type": "event",
+    "eventName": "Page being loaded",
+    "actions": [
+      {
+        "number": 4,
+        "next": 6,
+        "previous": null,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-4",
+          "actionTitle": "JS Editor",
+          "isHidden": false,
+          "nodeType": "JS Editor",
+          "actionName": "js_editor",
+          "isDisabled": false,
+          "properties": {
+            "variable": "diff",
+            "value": "function diffBranchTables(branchId, layoutTables, existingTables) {\n  const existingByLayoutId = new Map(\n    existingTables.map(doc => [doc.layoutItemId, doc])\n  );\n  const seenLayoutIds = new Set();\n\n  const toInsert = [];\n  const toUpdate = [];\n\n  const isPositionChanged = (a = {}, b = {}) =>\n    a.x !== b.x ||\n    a.y !== b.y ||\n    a.width !== b.width ||\n    a.height !== b.height ||\n    a.rotation !== b.rotation;\n\n  // 1. Check tables present in the layout (Insert or Update/Reactivate)\n  for (const t of layoutTables) {\n    seenLayoutIds.add(t.layoutItemId);\n    const existing = existingByLayoutId.get(t.layoutItemId);\n\n    if (!existing) {\n      toInsert.push({\n        branchId,\n        ...t,\n        status: 'active'\n      });\n      continue;\n    }\n\n    const hasChanged =\n      existing.status !== 'active' ||\n      existing.name !== t.name ||\n      existing.type !== t.type ||\n      existing.capacity !== t.capacity ||\n      existing.diningDurationMins !== t.diningDurationMins ||\n      isPositionChanged(existing.position, t.position);\n\n    if (hasChanged) {\n      toUpdate.push({\n        _id: existing._id,\n        tableData: {\n          name: t.name,\n          type: t.type,\n          capacity: t.capacity,\n          diningDurationMins: t.diningDurationMins,\n          position: t.position,\n          status: 'active'\n        }\n      });\n    }\n  }\n\n  // 2. Check existing DB tables missing from the layout (Inactivate)\n  for (const existing of existingTables) {\n    if (!seenLayoutIds.has(existing.layoutItemId) && existing.status !== 'inactive') {\n      toUpdate.push({\n        _id: existing._id,\n        tableData: {\n          status: 'inactive'\n        }\n      });\n    }\n  }\n\n  return { toInsert, toUpdate };\n}\n\nconst { toInsert, toUpdate } = diffBranchTables(\n  _var.branch._id,\n  _var.tables,\n  _var.allTables\n);\n\nreturn({ toInsert: toInsert, toUpdate: toUpdate})"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "jseditor",
+          "parent": "Functions"
+        }
+      },
+      {
+        "number": 6,
+        "next": 9,
+        "previous": 4,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-6",
+          "actionTitle": "If Else",
+          "isHidden": false,
+          "nodeType": "Condition",
+          "actionName": "IF_ELSE",
+          "isDisabled": false,
+          "properties": {
+            "type": "variable",
+            "whencondition": "{{diff.toInsert.length}}",
+            "operator": "greater_than",
+            "value": "0",
+            "variable": "toInsertMany"
+          }
+        },
+        "branches": [
+          {
+            "condition": false,
+            "name": "branch0",
+            "actions": []
+          },
+          {
+            "condition": true,
+            "name": "branch1",
+            "actions": [
+              {
+                "number": 11,
+                "next": null,
+                "previous": null,
+                "parent": "node-6",
+                "configuration": {
+                  "actionID": "node-11",
+                  "actionTitle": "Collection Operation",
+                  "isHidden": false,
+                  "nodeType": "Collection",
+                  "actionName": "queryJson",
+                  "isDisabled": false,
+                  "properties": {
+                    "reqBody": "\"{{diff.toInsert}}\"",
+                    "variable": "insertedTables",
+                    "requestType": "1",
+                    "isRequestBody": false,
+                    "isRequestBodyAssociated": false,
+                    "collectionId": "6b34701875566d001d8618e8",
+                    "filters": "",
+                    "accessToken": "__GLOZIC_SECRET__",
+                    "isCollectionEventTrigger": false,
+                    "fetchRecordField": "",
+                    "fetchRecordValue": "",
+                    "selectedCustomForm": "",
+                    "collectionFormSchema": "",
+                    "selectFields": [],
+                    "dataType": "array",
+                    "insertType": "insertMany",
+                    "isjsonquery": false,
+                    "jsonquery": null,
+                    "isAdvanceFilter": false,
+                    "advanceFilterJsonValue": null,
+                    "selectedAppId": "69a633ac2c98f8001e051a6a",
+                    "type": "collection_operation",
+                    "tenant": "dynamo-dev",
+                    "collection_opration_version": "2.0.0"
+                  }
+                },
+                "branches": null,
+                "taskType": "function",
+                "datatype": {
+                  "type": "collectionOperation",
+                  "parent": "Integration"
+                }
+              }
+            ]
+          }
+        ],
+        "taskType": "logic",
+        "datatype": {
+          "type": "IF_ELSE",
+          "parent": "Logic and controls"
+        }
+      },
+      {
+        "number": 9,
+        "next": 8,
+        "previous": 6,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-9",
+          "actionTitle": "JS Editor",
+          "isHidden": false,
+          "nodeType": "JS Editor",
+          "actionName": "js_editor",
+          "isDisabled": false,
+          "properties": {
+            "variable": "toUpdate",
+            "value": "return(_var.diff.toUpdate)"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "jseditor",
+          "parent": "Functions"
+        }
+      },
+      {
+        "number": 8,
+        "next": null,
+        "previous": 9,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-8",
+          "actionTitle": "Loop",
+          "isHidden": false,
+          "nodeType": "Loop",
+          "actionName": "Loop",
+          "isDisabled": false,
+          "properties": {
+            "type": "variable",
+            "whencondition": "",
+            "operator": "",
+            "value": "{{toUpdate.length}}",
+            "variable": "tableToUpdate",
+            "selected_variable": "{{toUpdate}}"
+          }
+        },
+        "branches": [
+          {
+            "condition": true,
+            "name": "branch0",
+            "actions": [
+              {
+                "number": 12,
+                "next": null,
+                "previous": null,
+                "parent": "node-8",
+                "configuration": {
+                  "actionID": "node-12",
+                  "actionTitle": "Collection Operation",
+                  "isHidden": false,
+                  "nodeType": "Collection",
+                  "actionName": "queryJson",
+                  "isDisabled": false,
+                  "properties": {
+                    "reqBody": "\"{{tableToUpdate}}\"",
+                    "variable": "updatedTable",
+                    "requestType": "3",
+                    "isRequestBody": false,
+                    "isRequestBodyAssociated": false,
+                    "collectionId": "6b34701875566d001d8618e8",
+                    "filters": "",
+                    "accessToken": "",
+                    "isCollectionEventTrigger": false,
+                    "fetchRecordField": "documentId",
+                    "fetchRecordValue": "{{tableToUpdate._id}}",
+                    "selectedCustomForm": "",
+                    "collectionFormSchema": "",
+                    "selectFields": [],
+                    "dataType": "array",
+                    "insertType": "",
+                    "isjsonquery": false,
+                    "jsonquery": null,
+                    "isAdvanceFilter": false,
+                    "advanceFilterJsonValue": null,
+                    "selectedAppId": "69a633ac2c98f8001e051a6a",
+                    "type": "collection_operation",
+                    "tenant": "dynamo-dev",
+                    "collection_opration_version": "2.0.0"
+                  }
+                },
+                "branches": null,
+                "taskType": "function",
+                "datatype": {
+                  "type": "collectionOperation",
+                  "parent": "Integration"
+                }
+              }
+            ]
+          }
+        ],
+        "taskType": "logic",
+        "datatype": {
+          "type": "WHILE",
+          "parent": "Logic and controls"
+        }
+      }
+    ]
+  }
+]
