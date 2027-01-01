@@ -233,6 +233,24 @@ pages:
             - test-values.json
         libraries: []
     -
+        pageId: 6b1382fea98f4b001d4a6004
+        pageName: ods
+        pathName: /public
+        pathId: 5a190371db85375976b48002
+        pageType: html
+        localPath: Pages/-public/ods
+        files:
+            - index.html
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries:
+            - 'https://cdn.socket.io/4.8.3/socket.io.min.js'
+            - 'https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js'
+    -
         pageId: 6b2db7b575566d001d85f851
         pageName: layout-editor
         pathName: /business
