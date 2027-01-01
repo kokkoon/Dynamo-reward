@@ -76,6 +76,25 @@ pages:
             - test-values.json
         libraries: []
     -
+        pageId: 6a435692231de3001e59bce5
+        pageName: menu-kiosk
+        pathName: /public
+        pathId: 5a190371db85375976b48002
+        pageType: html
+        localPath: Pages/-public/menu-kiosk
+        files:
+            - index.html
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries:
+            - 'https://cdn.jsdelivr.net/npm/react-qr-code@2.2.0/lib/index.min.js'
+            - 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'
+            - 'https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js'
+    -
         pageId: 6a5d82dd75e4c1001fcd4ff7
         pageName: dashboard
         pathName: /business
