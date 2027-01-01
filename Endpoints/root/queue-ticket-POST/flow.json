@@ -1,0 +1,9 @@
+[
+  {
+    "id": 0,
+    "name": "pageBeingLoaded",
+    "type": "event",
+    "eventName": "Page being loaded",
+    "actions": []
+  }
+]
