@@ -1,0 +1,11 @@
+{
+  "title": "My Queue",
+  "endpointName": "my-queue",
+  "requestMethod": "GET",
+  "responseType": "json",
+  "description": "My Queue Status",
+  "endpointScope": 1,
+  "externalAccess": false,
+  "enableLogs": false,
+  "pathName": "root"
+}

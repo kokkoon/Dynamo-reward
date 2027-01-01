@@ -1,0 +1,39 @@
+[
+  {
+    "id": 0,
+    "name": "pageBeingLoaded",
+    "type": "event",
+    "eventName": "Page being loaded",
+    "actions": [
+      {
+        "number": 0,
+        "next": null,
+        "previous": null,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-0",
+          "actionTitle": "Render Web Content",
+          "isHidden": false,
+          "nodeType": "Render Content",
+          "actionName": "renderwebcontent",
+          "isDisabled": false,
+          "properties": {
+            "type": "TEXT",
+            "subType": "",
+            "variable": "",
+            "value": "{{aheadCount}}",
+            "custom_content_type": "",
+            "status_code": "200",
+            "render_status": "success"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "renderwebcontent",
+          "parent": "Integration"
+        }
+      }
+    ]
+  }
+]
