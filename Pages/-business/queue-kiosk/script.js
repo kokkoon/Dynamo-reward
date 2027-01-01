@@ -7,6 +7,7 @@
   var REFRESH_INTERVAL_MS = 30000;
   var root;
   var formData;
+  var socketRefreshTimeout;
   var state = {
     branchId: '',
     branch: null,
@@ -18,7 +19,8 @@
     lastTicketProvisional: false,
     lastSequence: 0,
     syncing: false,
-    issuing: false
+    issuing: false,
+    socketConnected: false
   };
 
   function byId(id) {
@@ -278,7 +280,9 @@
   function setConnectionStatus() {
     var online = navigator.onLine;
     byId('qk-connection').setAttribute('data-state', online ? 'online' : 'offline');
-    byId('qk-connection-label').textContent = online ? 'Connected' : 'Offline mode';
+    byId('qk-connection-label').textContent = online
+      ? (state.socketConnected ? 'Live updates' : 'Connected (polling)')
+      : 'Offline mode';
     byId('qk-submit').disabled = state.issuing || !state.branchId;
     byId('qk-refresh').disabled = !state.branchId;
     if (!online && state.pendingTickets.length) {
@@ -286,6 +290,57 @@
     } else if (online && state.pendingTickets.length) {
       showMessage(state.pendingTickets.length + ' offline ticket(s) are ready to sync.', 'warning');
     }
+  }
+
+  function scheduleQueueRefresh() {
+    if (socketRefreshTimeout) window.clearTimeout(socketRefreshTimeout);
+    socketRefreshTimeout = window.setTimeout(function() {
+      socketRefreshTimeout = null;
+      if (!navigator.onLine || !state.branchId) return;
+      refreshTickets().catch(function(error) {
+        showMessage('Could not refresh the waiting list: ' + error.message, 'warning');
+      });
+    }, 350);
+  }
+
+  function getSocketOrigin() {
+    var candidate = String(formData.origin || formData.host || '').trim();
+    if (!candidate) return window.location.origin;
+    try {
+      return new URL(candidate, window.location.origin).origin;
+    } catch (error) {
+      console.warn('Invalid Socket.IO server URL; using the page origin:', error);
+      return window.location.origin;
+    }
+  }
+
+  function connectQueueSocket() {
+    if (typeof window.io !== 'function') {
+      console.warn('Socket.IO is unavailable; the queue kiosk will use polling.');
+      return;
+    }
+
+    var socket = window.io(getSocketOrigin(), {
+      transports: ['websocket'],
+      reconnection: true,
+      reconnectionAttempts: Infinity,
+      reconnectionDelay: 1000,
+      timeout: 20000
+    });
+
+    socket.on('connect', function() {
+      state.socketConnected = true;
+      setConnectionStatus();
+      scheduleQueueRefresh();
+    });
+    socket.on('disconnect', function() {
+      state.socketConnected = false;
+      setConnectionStatus();
+    });
+    socket.on('connect_error', function(error) {
+      console.warn('Queue updates are unavailable; polling will continue:', error.message);
+    });
+    socket.on('queue_update', scheduleQueueRefresh);
   }
 
   function makeId() {
@@ -677,6 +732,7 @@
     state.lastSequence = Math.max(state.lastSequence, maxSequence(state.serverTickets));
     renderQueue();
     setConnectionStatus();
+    connectQueueSocket();
 
     byId('qk-branch-select').addEventListener('change', function(event) {
       var selectedBranch = findBranch(event.target.value);
@@ -733,6 +789,16 @@
     });
     window.addEventListener('offline', setConnectionStatus);
     if (navigator.onLine && state.pendingTickets.length) syncPendingTickets();
+    if (navigator.onLine && state.branchId) {
+      refreshTickets().catch(function(error) {
+        showMessage('Could not load this branch’s waiting list: ' + error.message, 'warning');
+      });
+    }
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden && navigator.onLine && state.branchId) {
+        scheduleQueueRefresh();
+      }
+    });
     window.setInterval(function() {
       if (navigator.onLine) {
         refreshTickets().catch(function(error) {
