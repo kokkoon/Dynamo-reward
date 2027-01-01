@@ -278,6 +278,17 @@ endpoints:
             - variables.json
             - test-values.json
     -
+        endpointId: 69e9bb3c3be9e8001de6691a
+        endpointName: my-queue
+        requestMethod: GET
+        pathName: root
+        localPath: Endpoints/root/my-queue-GET
+        files:
+            - endpoint.json
+            - flow.json
+            - variables.json
+            - test-values.json
+    -
         endpointId: 6b349edb75566d001d8619e6
         endpointName: tables
         requestMethod: POST
