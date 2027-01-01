@@ -130,6 +130,23 @@ pages:
         libraries:
             - 'https://cdn.jsdelivr.net/npm/chart.js'
     -
+        pageId: 6a7ee281fea30d0028c8c43d
+        pageName: pos-cust
+        pathName: /public
+        pathId: 5a190371db85375976b48002
+        pageType: html
+        localPath: Pages/-public/pos-cust
+        files:
+            - index.html
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries:
+            - 'https://fonts.googleapis.com/icon?family=Material+Icons'
+    -
         pageId: 6a952caff6141a001efc0c00
         pageName: kds
         pathName: /public
