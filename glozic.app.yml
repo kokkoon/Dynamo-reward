@@ -12,6 +12,24 @@ git:
     endpointSyncPath: Endpoints
 pages:
     -
+        pageId: 69e474ff8af0a8001effe56b
+        pageName: queue-board
+        pathName: /business
+        pathId: 69d8b5f39f68a2001e7f8f81
+        pageType: formio
+        localPath: Pages/-business/queue-board
+        files:
+            - form.json
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries:
+            - 'https://cdn.socket.io/4.8.3/socket.io.min.js'
+            - 'https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js'
+    -
         pageId: 6a082b11033630001eb98ecb
         pageName: rewards
         pathName: /business
