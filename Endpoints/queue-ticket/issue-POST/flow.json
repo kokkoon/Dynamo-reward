@@ -1,0 +1,295 @@
+[
+  {
+    "id": 0,
+    "name": "pageBeingLoaded",
+    "type": "event",
+    "eventName": "Page being loaded",
+    "actions": [
+      {
+        "number": 3,
+        "next": 4,
+        "previous": null,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-3",
+          "actionTitle": "JS Editor",
+          "isHidden": false,
+          "nodeType": "JS Editor",
+          "actionName": "js_editor",
+          "isDisabled": false,
+          "properties": {
+            "variable": "prepared",
+            "value": "const body = _var.req.body || {};\nconst branchId = _var.branchId;\nconst clientTicketId = _var.clientTicketId;\nconst adults = _var.adults;\nconst children = _var.children;\nlet error = '';\nif (!branchId) error = 'branchId is required.';\nelse if (!clientTicketId) error = 'clientTicketId is required.';\nelse if (!Number.isInteger(adults) || !Number.isInteger(children) || adults < 0 || children < 0 || adults > 20 || children > 20 || adults + children < 1) error = 'Adults and children must be whole numbers from 0 to 20, with at least one guest.';\nconst previousTickets = Array.isArray(_var.todayQueue) ? _var.todayQueue : [];\nconst highestNumber = previousTickets.reduce((maximum, ticket) => Math.max(maximum, Number(ticket.sequenceNumber != null ? ticket.sequenceNumber : ticket.number) || 0), 0);\nconst sequenceNumber = highestNumber + 1;\nconst serviceDate = String(body.serviceDate || new Date(_var.today).toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' }));\nreturn({\n  valid: !error,\n  error: error,\n  ticket: {\n    branchId: branchId,\n    clientTicketId: clientTicketId,\n    adults: adults,\n    children: children,\n    partySize: adults + children,\n    number: sequenceNumber,\n    sequenceNumber: sequenceNumber,\n    status: 'WAITING',\n    serviceDate: serviceDate,\n    timeZone: String(body.timeZone || 'Asia/Singapore')\n  }\n});"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "jseditor",
+          "parent": "Functions"
+        }
+      },
+      {
+        "number": 4,
+        "next": null,
+        "previous": 3,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-4",
+          "actionTitle": "If Else",
+          "isHidden": false,
+          "nodeType": "Condition",
+          "actionName": "IF_ELSE",
+          "isDisabled": false,
+          "properties": {
+            "type": "variable",
+            "whencondition": "{{existingTicket.length}}",
+            "operator": "greater_than",
+            "value": "0",
+            "variable": "isDuplicate"
+          }
+        },
+        "branches": [
+          {
+            "condition": false,
+            "name": "new_ticket",
+            "actions": [
+              {
+                "number": 5,
+                "next": null,
+                "previous": null,
+                "parent": "node-4",
+                "configuration": {
+                  "actionID": "node-5",
+                  "actionTitle": "If Else",
+                  "isHidden": false,
+                  "nodeType": "Condition",
+                  "actionName": "IF_ELSE",
+                  "isDisabled": false,
+                  "properties": {
+                    "type": "variable",
+                    "whencondition": "{{prepared.valid}}",
+                    "operator": "equals",
+                    "value": "true",
+                    "variable": "isValid"
+                  }
+                },
+                "branches": [
+                  {
+                    "condition": false,
+                    "name": "invalid_request",
+                    "actions": [
+                      {
+                        "number": 6,
+                        "next": null,
+                        "previous": null,
+                        "parent": "node-5",
+                        "configuration": {
+                          "actionID": "node-6",
+                          "actionTitle": "Render Content",
+                          "isHidden": false,
+                          "nodeType": "Render Content",
+                          "actionName": "renderwebcontent",
+                          "isDisabled": false,
+                          "properties": {
+                            "type": "JSON",
+                            "subType": "",
+                            "variable": "",
+                            "value": "{\"error\":\"{{prepared.error}}\"}",
+                            "custom_content_type": "",
+                            "status_code": "400",
+                            "render_status": "success"
+                          }
+                        },
+                        "branches": null,
+                        "taskType": "function",
+                        "datatype": {
+                          "type": "renderwebcontent",
+                          "parent": "Integration"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "condition": true,
+                    "name": "valid_request",
+                    "actions": [
+                      {
+                        "number": 7,
+                        "next": 8,
+                        "previous": null,
+                        "parent": "node-5",
+                        "configuration": {
+                          "actionID": "node-7",
+                          "actionTitle": "Collection Operation",
+                          "isHidden": false,
+                          "nodeType": "Collection",
+                          "actionName": "queryJson",
+                          "isDisabled": false,
+                          "properties": {
+                            "reqBody": "\"{{prepared.ticket}}\"",
+                            "variable": "createdTicket",
+                            "requestType": "1",
+                            "isRequestBody": false,
+                            "isRequestBodyAssociated": false,
+                            "collectionId": "69e09d398af0a8001effc120",
+                            "filters": "",
+                            "accessToken": "__GLOZIC_SECRET__",
+                            "isCollectionEventTrigger": true,
+                            "fetchRecordField": "",
+                            "fetchRecordValue": "",
+                            "selectedCustomForm": "",
+                            "collectionFormSchema": "",
+                            "selectFields": [],
+                            "dataType": "array",
+                            "insertType": "insertOne",
+                            "isjsonquery": false,
+                            "jsonquery": null,
+                            "isAdvanceFilter": false,
+                            "advanceFilterJsonValue": null,
+                            "selectedAppId": "69a633ac2c98f8001e051a6a",
+                            "type": "collection_operation",
+                            "tenant": "dynamo-dev",
+                            "collection_opration_version": "2.0.0"
+                          }
+                        },
+                        "branches": null,
+                        "taskType": "function",
+                        "datatype": {
+                          "type": "collectionOperation",
+                          "parent": "Integration"
+                        }
+                      },
+                      {
+                        "number": 8,
+                        "next": 9,
+                        "previous": 7,
+                        "parent": "node-5",
+                        "configuration": {
+                          "actionID": "node-8",
+                          "actionTitle": "JS Editor",
+                          "isHidden": false,
+                          "nodeType": "JS Editor",
+                          "actionName": "js_editor",
+                          "isDisabled": false,
+                          "properties": {
+                            "variable": "issueResponse",
+                            "value": "return({ ticket: _var.prepared.ticket, duplicate: false })"
+                          }
+                        },
+                        "branches": null,
+                        "taskType": "function",
+                        "datatype": {
+                          "type": "jseditor",
+                          "parent": "Functions"
+                        }
+                      },
+                      {
+                        "number": 9,
+                        "next": null,
+                        "previous": 8,
+                        "parent": "node-5",
+                        "configuration": {
+                          "actionID": "node-9",
+                          "actionTitle": "Render Content",
+                          "isHidden": false,
+                          "nodeType": "Render Content",
+                          "actionName": "renderwebcontent",
+                          "isDisabled": false,
+                          "properties": {
+                            "type": "JSON",
+                            "subType": "",
+                            "variable": "",
+                            "value": "{{issueResponse}}",
+                            "custom_content_type": "",
+                            "status_code": "200",
+                            "render_status": "success"
+                          }
+                        },
+                        "branches": null,
+                        "taskType": "function",
+                        "datatype": {
+                          "type": "renderwebcontent",
+                          "parent": "Integration"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "taskType": "logic",
+                "datatype": {
+                  "type": "IF_ELSE",
+                  "parent": "Logic and controls"
+                }
+              }
+            ]
+          },
+          {
+            "condition": true,
+            "name": "duplicate_ticket",
+            "actions": [
+              {
+                "number": 10,
+                "next": 11,
+                "previous": null,
+                "parent": "node-4",
+                "configuration": {
+                  "actionID": "node-10",
+                  "actionTitle": "JS Editor",
+                  "isHidden": false,
+                  "nodeType": "JS Editor",
+                  "actionName": "js_editor",
+                  "isDisabled": false,
+                  "properties": {
+                    "variable": "duplicateResponse",
+                    "value": "const ticket = _var.existingTicket[0];\nconst sequenceNumber = Number(ticket.sequenceNumber != null ? ticket.sequenceNumber : ticket.number);\nreturn({\n  ticket: Object.assign({}, ticket, { sequenceNumber: sequenceNumber }),\n  duplicate: true\n})"
+                  }
+                },
+                "branches": null,
+                "taskType": "function",
+                "datatype": {
+                  "type": "jseditor",
+                  "parent": "Functions"
+                }
+              },
+              {
+                "number": 11,
+                "next": null,
+                "previous": 10,
+                "parent": "node-4",
+                "configuration": {
+                  "actionID": "node-11",
+                  "actionTitle": "Render Content",
+                  "isHidden": false,
+                  "nodeType": "Render Content",
+                  "actionName": "renderwebcontent",
+                  "isDisabled": false,
+                  "properties": {
+                    "type": "JSON",
+                    "subType": "",
+                    "variable": "",
+                    "value": "{{duplicateResponse}}",
+                    "custom_content_type": "",
+                    "status_code": "200",
+                    "render_status": "success"
+                  }
+                },
+                "branches": null,
+                "taskType": "function",
+                "datatype": {
+                  "type": "renderwebcontent",
+                  "parent": "Integration"
+                }
+              }
+            ]
+          }
+        ],
+        "taskType": "logic",
+        "datatype": {
+          "type": "IF_ELSE",
+          "parent": "Logic and controls"
+        }
+      }
+    ]
+  }
+]

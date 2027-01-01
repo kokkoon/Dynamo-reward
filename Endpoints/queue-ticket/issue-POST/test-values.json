@@ -1,0 +1,38 @@
+{
+  "$comment": "Local testing only. Sample request and Variable values. Not imported into Glozic.",
+  "request": {
+    "method": "POST",
+    "query": {},
+    "body": {
+      "branchId": "test-branch-id",
+      "clientTicketId": "test-client-ticket-id",
+      "adults": 2,
+      "children": 1,
+      "partySize": 3,
+      "serviceDate": "2027-01-01",
+      "timeZone": "Asia/Singapore"
+    }
+  },
+  "variables": {
+    "today": "2027-01-01T00:00:00+08:00",
+    "req": {
+      "method": "POST",
+      "query": {},
+      "body": {
+        "branchId": "test-branch-id",
+        "clientTicketId": "test-client-ticket-id",
+        "adults": 2,
+        "children": 1,
+        "partySize": 3,
+        "serviceDate": "2027-01-01",
+        "timeZone": "Asia/Singapore"
+      }
+    },
+    "branchId": "test-branch-id",
+    "clientTicketId": "test-client-ticket-id",
+    "adults": 2,
+    "children": 1,
+    "existingTicket": [],
+    "todayQueue": []
+  }
+}
