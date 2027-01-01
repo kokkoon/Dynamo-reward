@@ -1,0 +1,146 @@
+<div class="kds-board">
+    <div class="board-header">
+        <div class="header-left">
+            <div class="header-brand">
+                <span class="material-icons" style="font-size:24px;color:#4CAF50;">kitchen</span>
+                <h1>KDS: <span id="company-name"><%= form.data.paymentDetails.name %></span></h1>
+            </div>
+            <button class="kds-header-btn-refresh" id="btn-kds-reload" title="Reload KDS Application">
+                <span class="material-icons">refresh</span>
+            </button>
+            <div class="header-divider"></div>
+            <div class="header-location">
+                <span class="material-icons" style="font-size:16px;">storefront</span>
+                <span class="branch-name" id="header-branch"><%= form.data.branch || 'Main Branch' %></span>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="station-info">
+                <span class="material-icons" style="font-size:16px;">radio_button_checked</span>
+                <span>STATION:</span>
+                <strong id="current-station-name"><%= form.data.stn.toUpperCase() %></strong>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="stats-info">
+                <div class="stat-item">
+                    <span class="label">ORDERS</span>
+                    <span id="total-count" class="value">0</span>
+                </div>
+            </div>
+            <div class="header-autoprint-toggle">
+                <label class="autoprint-label" for="chk-auto-print-slip">
+                    <input type="checkbox" id="chk-auto-print-slip" />
+                    <span class="material-icons print-icon">print</span>
+                    <span class="toggle-text">AUTO PRINT</span>
+                </label>
+            </div>
+            <button class="header-sound-btn" id="btn-toggle-sound" title="Toggle Sound Alert">
+                <span class="material-icons" id="sound-icon">volume_up</span>
+            </button>
+            <div class="header-divider"></div>
+            <div class="header-datetime" id="header-datetime">
+                <span class="material-icons" style="font-size:16px;">schedule</span>
+                <span id="header-time"><%= moment().format("HH:mm") %></span>
+                <span class="date" id="header-date"><%= moment().format("DD MMM YYYY") %></span>
+            </div>
+        </div>
+        <div class="blind-menu-container" id="blindMenuContainer">
+            <div class="blind-panel" id="blindPanel">
+                <div class="blind-content">
+                    <!--<a href="#" class="blind-item">
+                        <i class="fas fa-utensils"></i>
+                        Business Setup
+                    </a>-->
+                    <a href="<%= form.data.host %>/page/public/menu-v2" class="blind-item">
+                        <i class="fas fa-utensil-spoon"></i>
+                        Menu Setup
+                    </a>
+                    <a href="{{form.data.host}}/page/public/pos/k01/{{form.data.branch}}" class="blind-item">
+                        <i class="fas fa-utensil-spoon"></i>
+                        POS Console
+                    </a>
+                </div>
+            </div>
+            <div class="blind-handle" id="blindHandle">
+                <i class="fas fa-chevron-down"></i>
+                <span>MENU</span>
+            </div>
+        </div>
+    </div>
+    <div class="kds-container">
+        <!-- Main Board -->
+        <div class="kds-main-board" id="kds-scroll-viewport">
+            <div class="kds-section-archive" id="archive-section">
+                <div class="archive-toggle-bar" id="btn-toggle-archive">
+                    <span class="material-icons">history</span>
+                    <span>PAST/COMPLETED ORDERS (<span id="archive-count">0</span>)</span>
+                    <span class="material-icons toggle-arrow" id="archive-arrow">expand_more</span>
+                </div>
+                <div class="orders-wrapper archive-grid hidden" id="completed-orders-grid">
+                </div>
+            </div>
+
+            <div id="first-active-anchor"></div>
+
+            <div class="kds-new-order-banner" id="kds-new-banner">
+                <div class="banner-left">
+                    <span class="material-icons">notifications_active</span>
+                    <span id="kds-banner-text">1 NEW ORDER RECEIVED</span>
+                </div>
+                <button class="banner-btn">ACKNOWLEDGE ALL (OK)</button>
+            </div>
+            
+            <div class="kds-section-active">
+                <div class="active-section-title">ACTIVE PREPARATION QUEUE</div>
+                <div class="orders-wrapper" id="active-orders-grid">
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Toggle Button -->
+        <button class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar()">
+            <span class="material-icons" id="sidebarToggleIcon">chevron_left</span>
+        </button>
+
+        <!-- Prep Sidebar -->
+        <div class="kds-prep-sidebar" id="prepSidebar">
+            <div class="sidebar-header">
+                <h3>Batch Prep Advice</h3>
+                <button class="sidebar-close-btn" onclick="toggleSidebar()">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="prep-list" id="prep-recommendations"></div>
+        </div>
+    </div>
+    <div class="kds-jump-ribbon" id="floating-jump-ribbon">
+        <span class="material-icons">arrow_upward</span>
+        <span>GO TO 1ST ACTIVE ORDER</span>
+    </div>
+    <!-- Kitchen Thermal Print Canvas (matches menu-kiosk engine) -->
+    <div id="gz_thermal_print_canvas" style="display:none;">
+        <div style="font-family: monospace, sans-serif; color: #000; padding: 6px; width: 100%; max-width: 280px; box-sizing: border-box;">
+            <div style="text-align: center; margin-bottom: 6px;">
+                <h2 id="print_order_branch" style="margin: 0; font-size: 16px; font-weight: 900;">KITCHEN TICKET</h2>
+                <div style="font-size: 11px; margin-top: 2px;">
+                    <div><strong>ORDER:</strong> <span id="print_order_no"></span></div>
+                    <div><strong>TABLE:</strong> <span id="print_order_table"></span></div>
+                    <div><strong>STATION:</strong> <span id="print_order_station"></span></div>
+                    <div><strong>TIME:</strong> <span id="print_order_date"></span></div>
+                </div>
+            </div>
+            
+            <hr style="border: none; border-top: 1px dashed #000; margin: 4px 0;" />
+            
+            <!-- Table container: survives thermal printing layout engines -->
+            <div id="print_items_container"></div>
+            
+            <hr style="border: none; border-top: 1px dashed #000; margin: 4px 0;" />
+            
+            <div style="text-align: center; font-size: 10px; font-weight: bold; margin-top: 6px;">
+                --- END OF ORDER ---
+            </div>
+        </div>
+    </div>
+</div>
