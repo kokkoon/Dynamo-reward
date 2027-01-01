@@ -245,6 +245,17 @@ pages:
         libraries: []
 endpoints:
     -
+        endpointId: 69e731051866cf001e29a3de
+        endpointName: queue-tickets
+        requestMethod: GET
+        pathName: root
+        localPath: Endpoints/root/queue-tickets-GET
+        files:
+            - endpoint.json
+            - flow.json
+            - variables.json
+            - test-values.json
+    -
         endpointId: 6b349edb75566d001d8619e6
         endpointName: tables
         requestMethod: POST
