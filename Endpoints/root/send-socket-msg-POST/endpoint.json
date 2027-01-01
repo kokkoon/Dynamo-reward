@@ -1,0 +1,11 @@
+{
+  "title": "Send Socket MSG",
+  "endpointName": "send-socket-msg",
+  "requestMethod": "POST",
+  "responseType": "json",
+  "description": "Send Queue Update Socket Message",
+  "endpointScope": 1,
+  "externalAccess": false,
+  "enableLogs": false,
+  "pathName": "root"
+}

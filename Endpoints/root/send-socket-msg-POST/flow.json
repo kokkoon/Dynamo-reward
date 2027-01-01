@@ -1,0 +1,48 @@
+[
+  {
+    "id": 0,
+    "name": "pageBeingLoaded",
+    "type": "event",
+    "eventName": "Page being loaded",
+    "actions": [
+      {
+        "number": 1,
+        "next": null,
+        "previous": null,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-1",
+          "actionTitle": "Call a web service",
+          "isHidden": false,
+          "nodeType": "Call Web Service",
+          "actionName": "Call web service",
+          "isDisabled": false,
+          "properties": {
+            "apiUrl": "{{_baseurl}}/api/socketio",
+            "reqMethod": "POST",
+            "reqHeaders": "",
+            "reqBody": "{\n    \"topic\":\"queue_update\",\n    \"message\":\"{{socketMsg}}\"\n}",
+            "variable": "socketMsg",
+            "type": "callwebservice",
+            "requestType": 1,
+            "isRequestHeaders": false,
+            "isRequestBody": true,
+            "isRequestBodyAssociated": false,
+            "collectionId": "socketMsg",
+            "contentType": "application/json",
+            "responseType": "responseBody",
+            "isMTLS": false,
+            "envList": [],
+            "tenant": "dynamo-dev"
+          }
+        },
+        "branches": null,
+        "taskType": "service",
+        "datatype": {
+          "type": "callWebService",
+          "parent": "Integration"
+        }
+      }
+    ]
+  }
+]
