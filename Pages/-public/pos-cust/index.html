@@ -1,0 +1,110 @@
+<div class="pos-cust-wrapper" id="posCustWrapper">
+        
+        <!-- ============================================================
+        SLIDER CONTAINER (Background)
+        ============================================================ -->
+        <div class="gz-slider-container" id="sliderContainer">
+            <!-- Slides will be injected dynamically via JavaScript -->
+        </div>
+        
+        <!-- ============================================================
+        SLIDER DOTS
+        ============================================================ -->
+        <div class="gz-slider-dots" id="sliderDots"></div>
+        
+        <!-- ============================================================
+        BRAND OVERLAY
+        ============================================================ -->
+        <div class="gz-customer-brand" id="brandOverlay">
+            <h1 id="brandName">Welcome</h1>
+            <p id="brandTagline">Thank you for dining with us</p>
+        </div>
+        
+        <!-- ============================================================
+        STATUS INDICATOR
+        ============================================================ -->
+        <div class="gz-customer-status" id="statusIndicator">
+            <span class="status-dot idle" id="statusDot"></span>
+            <span class="status-text" id="statusText">Ready</span>
+        </div>
+        
+        <!-- ============================================================
+        DRAWER OVERLAY (Dim background when drawer is open)
+        ============================================================ -->
+        <div class="gz-drawer-overlay" id="drawerOverlay"></div>
+        
+        <!-- ============================================================
+        CART DRAWER - RIGHT SIDE SLIDE-OUT
+        ============================================================ -->
+        <div class="gz-cart-drawer" id="cartDrawer">
+            <!-- Drawer Header -->
+            <div class="gz-cart-drawer-header">
+                <h2>
+                    <span class="material-icons">receipt</span>
+                    Your Order
+                </h2>
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span class="table-number">
+                        <span class="material-icons" style="font-size:16px;">table_restaurant</span>
+                        <span id="drawerTableNumber">SGK01</span>
+                    </span>
+                    <span class="order-number" id="drawerOrderNumber">#0000</span>
+                    <button class="gz-cart-drawer-close" id="drawerCloseBtn">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Drawer Body (Items) -->
+            <div class="gz-cart-drawer-body" id="drawerBody">
+                <!-- Cart items rendered here -->
+                <div class="gz-cart-empty">
+                    <span class="material-icons">shopping_cart</span>
+                    <p>Your cart is empty</p>
+                    <p class="sub-text">Items will appear here once added</p>
+                </div>
+            </div>
+            
+            <!-- Drawer Footer (Totals) -->
+            <div class="gz-cart-drawer-footer" id="drawerFooter">
+                <div class="gz-cart-total-row">
+                    <span class="label">Subtotal</span>
+                    <span class="value" id="drawerSubtotal">$0.00</span>
+                </div>
+                <div class="gz-cart-total-row">
+                    <span class="label">Service (10%)</span>
+                    <span class="value" id="drawerService">$0.00</span>
+                </div>
+                <div class="gz-cart-total-row">
+                    <span class="label">Tax (8%)</span>
+                    <span class="value" id="drawerTax">$0.00</span>
+                </div>
+                <div class="gz-cart-grand-total">
+                    <span class="label">Total</span>
+                    <span class="value" id="drawerTotal">$0.00</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ============================================================
+        PAYMENT MODAL - CENTER
+        ============================================================ -->
+        <div class="gz-payment-modal" id="paymentModal">
+            <div class="gz-payment-modal-content" id="paymentContent">
+                <!-- Dynamic content rendered here -->
+            </div>
+        </div>
+        
+        <!-- ============================================================
+        THANK YOU OVERLAY
+        ============================================================ -->
+        <div class="gz-thankyou-overlay" id="thankyouOverlay">
+            <div class="gz-thankyou-content">
+                <div class="check-icon">✅</div>
+                <h1>Thank You!</h1>
+                <p>Your order has been placed</p>
+                <p class="order-ref" id="thankyouOrderRef">Order #0000</p>
+            </div>
+        </div>
+        
+    </div>

@@ -1,0 +1,835 @@
+        /* ============================================================
+           GLOBAL RESETS & BASE
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            background: #1a1a2e;
+            width: 100vw !important;
+            height: 100vh !important;
+            overflow: hidden !important;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+        
+        /* ============================================================
+           CUSTOMER DISPLAY WRAPPER
+           ============================================================ */
+        .pos-cust-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #1a1a2e;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* ============================================================
+           SLIDER CONTAINER - Full Coverage (Background)
+           ============================================================ */
+        .gz-slider-container {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            z-index: 0 !important;
+            overflow: hidden !important;
+        }
+        
+        .gz-slider-slide {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            opacity: 0 !important;
+            transition: opacity 1.5s ease-in-out !important;
+            will-change: opacity !important;
+        }
+        
+        .gz-slider-slide.active {
+            opacity: 1 !important;
+        }
+        
+        .gz-slider-overlay {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: rgba(0, 0, 0, 0.35) !important;
+            z-index: 1 !important;
+            pointer-events: none !important;
+        }
+        
+        /* ============================================================
+           SLIDER DOTS
+           ============================================================ */
+        .gz-slider-dots {
+            position: absolute !important;
+            bottom: 40px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            display: flex !important;
+            gap: 12px !important;
+            z-index: 3 !important;
+        }
+        
+        .gz-slider-dot {
+            width: 14px !important;
+            height: 14px !important;
+            border-radius: 50% !important;
+            background: rgba(255, 255, 255, 0.4) !important;
+            border: 2px solid rgba(255, 255, 255, 0.2) !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            padding: 0 !important;
+        }
+        
+        .gz-slider-dot.active {
+            background: #ffffff !important;
+            border-color: #ffffff !important;
+            transform: scale(1.2) !important;
+        }
+        
+        /* ============================================================
+           BRAND OVERLAY - Centered on top of slider
+           ============================================================ */
+        .gz-customer-brand {
+            position: relative !important;
+            z-index: 2 !important;
+            text-align: center !important;
+            width: 90% !important;
+            max-width: 600px !important;
+            padding: 20px !important;
+            pointer-events: none !important;
+        }
+        
+        .gz-customer-brand h1 {
+            font-size: 48px !important;
+            font-weight: 900 !important;
+            color: #ffffff !important;
+            margin: 0 0 12px 0 !important;
+            text-shadow: 
+                0 2px 4px rgba(0, 0, 0, 0.9),
+                0 4px 8px rgba(0, 0, 0, 0.7),
+                0 8px 16px rgba(0, 0, 0, 0.5) !important;
+        }
+        
+        .gz-customer-brand p {
+            font-size: 20px !important;
+            color: rgba(255, 255, 255, 0.85) !important;
+            margin: 0 !important;
+            text-shadow: 
+                0 2px 4px rgba(0, 0, 0, 0.9),
+                0 4px 8px rgba(0, 0, 0, 0.6) !important;
+            font-weight: 500 !important;
+        }
+        
+        /* ============================================================
+           STATUS INDICATOR - Bottom right
+           ============================================================ */
+        .gz-customer-status {
+            position: absolute !important;
+            bottom: 30px !important;
+            right: 30px !important;
+            z-index: 3 !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            background: rgba(0, 0, 0, 0.6) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            padding: 10px 18px !important;
+            border-radius: 30px !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            pointer-events: none !important;
+        }
+        
+        .gz-customer-status .status-dot {
+            width: 10px !important;
+            height: 10px !important;
+            border-radius: 50% !important;
+            background: #22c55e !important;
+            animation: pulse-dot 2s ease-in-out infinite !important;
+        }
+        
+        .gz-customer-status .status-dot.idle {
+            background: #94a3b8 !important;
+            animation: none !important;
+        }
+        
+        .gz-customer-status .status-dot.active {
+            background: #22c55e !important;
+            animation: pulse-dot 2s ease-in-out infinite !important;
+        }
+        
+        .gz-customer-status .status-text {
+            color: #ffffff !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.5px !important;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+        
+        /* ============================================================
+           CART DRAWER - RIGHT SIDE SLIDE-OUT PANEL
+           ============================================================ */
+        .gz-cart-drawer {
+            position: fixed !important;
+            top: 0 !important;
+            right: 0 !important;
+            height: 100vh !important;
+            width: 0 !important;
+            max-width: 480px !important;
+            background: #ffffff !important;
+            z-index: 100 !important;
+            overflow: hidden !important;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            box-shadow: -8px 0 40px rgba(0, 0, 0, 0.3) !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        
+        .gz-cart-drawer.active {
+            width: 100% !important;
+            max-width: 480px !important;
+        }
+        
+        /* Drawer overlay (dim background) */
+        .gz-drawer-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            background: rgba(0, 0, 0, 0.4) !important;
+            z-index: 99 !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transition: opacity 0.4s ease !important;
+            backdrop-filter: blur(2px) !important;
+            -webkit-backdrop-filter: blur(2px) !important;
+        }
+        
+        .gz-drawer-overlay.active {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+        
+        /* ============================================================
+           CART DRAWER HEADER
+           ============================================================ */
+        .gz-cart-drawer-header {
+            padding: 20px 24px !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            background: #ffffff !important;
+            flex-shrink: 0 !important;
+            min-height: 72px !important;
+        }
+        
+        .gz-cart-drawer-header h2 {
+            font-size: 20px !important;
+            font-weight: 800 !important;
+            color: #1e293b !important;
+            margin: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+        }
+        
+        .gz-cart-drawer-header .order-number {
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            color: #64748b !important;
+            background: #f1f5f9 !important;
+            padding: 4px 12px !important;
+            border-radius: 20px !important;
+        }
+        
+        .gz-cart-drawer-header .table-number {
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            color: #64748b !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 4px !important;
+        }
+        
+        .gz-cart-drawer-close {
+            background: none !important;
+            border: none !important;
+            color: #94a3b8 !important;
+            cursor: pointer !important;
+            padding: 8px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 50% !important;
+            transition: background 0.2s ease !important;
+        }
+        
+        .gz-cart-drawer-close:hover {
+            background: #f1f5f9 !important;
+        }
+        
+        /* ============================================================
+           CART DRAWER BODY
+           ============================================================ */
+        .gz-cart-drawer-body {
+            flex: 1 !important;
+            overflow-y: auto !important;
+            padding: 16px 24px !important;
+            background: #f8fafc !important;
+        }
+        
+        .gz-cart-drawer-body::-webkit-scrollbar {
+            width: 4px !important;
+        }
+        
+        .gz-cart-drawer-body::-webkit-scrollbar-track {
+            background: #f1f5f9 !important;
+        }
+        
+        .gz-cart-drawer-body::-webkit-scrollbar-thumb {
+            background: #cbd5e1 !important;
+            border-radius: 4px !important;
+        }
+        
+        /* ============================================================
+           CART ITEMS
+           ============================================================ */
+        .gz-cart-item {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: flex-start !important;
+            padding: 14px 0 !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            background: #ffffff !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+            border-radius: 8px !important;
+            margin-bottom: 4px !important;
+        }
+        
+        .gz-cart-item:last-child {
+            border-bottom: none !important;
+            margin-bottom: 0 !important;
+        }
+        
+        .gz-cart-item .item-info {
+            flex: 1 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 4px !important;
+        }
+        
+        .gz-cart-item .item-main {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            flex-wrap: wrap !important;
+        }
+        
+        .gz-cart-item .item-qty {
+            font-weight: 800 !important;
+            color: #002663 !important;
+            font-size: 15px !important;
+            min-width: 28px !important;
+        }
+        
+        .gz-cart-item .item-name {
+            font-weight: 600 !important;
+            color: #1e293b !important;
+            font-size: 15px !important;
+        }
+        
+        .gz-cart-item .item-price {
+            font-weight: 800 !important;
+            color: #002663 !important;
+            font-size: 15px !important;
+            flex-shrink: 0 !important;
+            margin-left: 8px !important;
+        }
+        
+        .gz-cart-item .item-modifiers {
+            font-size: 12px !important;
+            color: #94a3b8 !important;
+            padding-left: 38px !important;
+            line-height: 1.4 !important;
+        }
+        
+        .gz-cart-item .item-modifiers.options {
+            color: #8b5cf6 !important;
+        }
+        
+        .gz-cart-item .item-modifiers.selections {
+            color: #7c3aed !important;
+        }
+        
+        .gz-cart-item .item-modifiers.notes {
+            color: #f59e0b !important;
+            font-style: italic !important;
+        }
+        
+        .gz-cart-item .item-modifiers.size {
+            color: #2563eb !important;
+        }
+        
+        .gz-cart-item .custom-badge {
+            font-size: 8px !important;
+            background: #28a745 !important;
+            color: #ffffff !important;
+            padding: 1px 8px !important;
+            border-radius: 10px !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.3px !important;
+        }
+        
+        /* Group title (like the sample image) */
+        .gz-cart-group-title {
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            color: #64748b !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px !important;
+            padding: 12px 0 8px 0 !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            margin-bottom: 8px !important;
+        }
+        
+        /* ============================================================
+           CART DRAWER FOOTER (Totals)
+           ============================================================ */
+        .gz-cart-drawer-footer {
+            padding: 16px 24px !important;
+            border-top: 2px solid #f1f5f9 !important;
+            background: #ffffff !important;
+            flex-shrink: 0 !important;
+        }
+        
+        .gz-cart-total-row {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 4px 0 !important;
+            font-size: 14px !important;
+            color: #64748b !important;
+        }
+        
+        .gz-cart-total-row .label {
+            font-weight: 500 !important;
+        }
+        
+        .gz-cart-total-row .value {
+            font-weight: 600 !important;
+        }
+        
+        .gz-cart-grand-total {
+            border-top: 2px dashed #e2e8f0 !important;
+            margin-top: 8px !important;
+            padding-top: 12px !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+        }
+        
+        .gz-cart-grand-total .label {
+            font-size: 18px !important;
+            font-weight: 800 !important;
+            color: #1e293b !important;
+        }
+        
+        .gz-cart-grand-total .value {
+            font-size: 24px !important;
+            font-weight: 900 !important;
+            color: #002663 !important;
+        }
+        
+        .gz-cart-empty {
+            text-align: center !important;
+            padding: 60px 20px !important;
+            color: #94a3b8 !important;
+        }
+        
+        .gz-cart-empty .material-icons {
+            font-size: 64px !important;
+            color: #cbd5e1 !important;
+            margin-bottom: 16px !important;
+        }
+        
+        .gz-cart-empty p {
+            font-size: 18px !important;
+            font-weight: 600 !important;
+            margin: 0 !important;
+        }
+        
+        .gz-cart-empty .sub-text {
+            font-size: 14px !important;
+            font-weight: 400 !important;
+            margin-top: 8px !important;
+        }
+        
+        /* ============================================================
+           PAYMENT MODAL - CENTER (Unchanged)
+           ============================================================ */
+        .gz-payment-modal {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            background: rgba(0, 0, 0, 0.8) !important;
+            z-index: 200 !important;
+            display: none !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 20px !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+        }
+        
+        .gz-payment-modal.active {
+            display: flex !important;
+        }
+        
+        .gz-payment-modal-content {
+            background: #ffffff !important;
+            border-radius: 28px !important;
+            max-width: 480px !important;
+            width: 100% !important;
+            padding: 32px !important;
+            text-align: center !important;
+            animation: slideUp 0.4s ease !important;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) !important;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .gz-payment-modal-content .payment-icon {
+            font-size: 72px !important;
+            margin-bottom: 16px !important;
+        }
+        
+        .gz-payment-modal-content h2 {
+            font-size: 24px !important;
+            font-weight: 800 !important;
+            color: #1e293b !important;
+            margin: 0 0 8px 0 !important;
+        }
+        
+        .gz-payment-modal-content .payment-amount {
+            font-size: 36px !important;
+            font-weight: 900 !important;
+            color: #002663 !important;
+            margin: 12px 0 !important;
+        }
+        
+        .gz-payment-modal-content .payment-instruction {
+            font-size: 16px !important;
+            color: #64748b !important;
+            margin: 0 0 20px 0 !important;
+            line-height: 1.6 !important;
+        }
+        
+        /* QR Code Display */
+        .gz-qr-code {
+            width: 200px !important;
+            height: 200px !important;
+            margin: 16px auto !important;
+            background: #ffffff !important;
+            border-radius: 16px !important;
+            padding: 12px !important;
+            border: 2px solid #e2e8f0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        
+        .gz-qr-code img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+        }
+        
+        .gz-qr-code .placeholder {
+            color: #94a3b8 !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+        }
+        
+        /* Card Reader Animation */
+        .gz-card-reader {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 16px !important;
+            padding: 20px !important;
+        }
+        
+        .gz-card-reader .card-icon {
+            font-size: 64px !important;
+        }
+        
+        .gz-card-reader .wave {
+            width: 200px !important;
+            height: 20px !important;
+            background: linear-gradient(90deg, transparent, #002663, transparent) !important;
+            border-radius: 50% !important;
+            animation: wave-pulse 1.5s ease-in-out infinite !important;
+            filter: blur(8px) !important;
+        }
+        
+        @keyframes wave-pulse {
+            0%, 100% { transform: scaleX(0.8); opacity: 0.3; }
+            50% { transform: scaleX(1.2); opacity: 1; }
+        }
+        
+        /* Payment Status */
+        .gz-payment-status {
+            margin-top: 16px !important;
+            padding: 12px !important;
+            border-radius: 12px !important;
+            font-weight: 700 !important;
+        }
+        
+        .gz-payment-status.pending {
+            background: #fef3c7 !important;
+            color: #d97706 !important;
+        }
+        
+        .gz-payment-status.processing {
+            background: #dbeafe !important;
+            color: #2563eb !important;
+        }
+        
+        .gz-payment-status.completed {
+            background: #d1fae5 !important;
+            color: #059669 !important;
+        }
+        
+        /* ============================================================
+           THANK YOU OVERLAY
+           ============================================================ */
+        .gz-thankyou-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            background: rgba(0, 0, 0, 0.85) !important;
+            z-index: 300 !important;
+            display: none !important;
+            align-items: center !important;
+            justify-content: center !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+        }
+        
+        .gz-thankyou-overlay.active {
+            display: flex !important;
+        }
+        
+        .gz-thankyou-content {
+            text-align: center !important;
+            animation: bounceIn 0.6s ease !important;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .gz-thankyou-content .check-icon {
+            font-size: 80px !important;
+            color: #22c55e !important;
+            margin-bottom: 20px !important;
+        }
+        
+        .gz-thankyou-content h1 {
+            font-size: 42px !important;
+            font-weight: 900 !important;
+            color: #ffffff !important;
+            margin: 0 0 12px 0 !important;
+        }
+        
+        .gz-thankyou-content p {
+            font-size: 20px !important;
+            color: rgba(255, 255, 255, 0.8) !important;
+            margin: 0 0 8px 0 !important;
+        }
+        
+        .gz-thankyou-content .order-ref {
+            font-size: 16px !important;
+            color: rgba(255, 255, 255, 0.5) !important;
+            margin-top: 8px !important;
+        }
+        
+        /* ============================================================
+           RESPONSIVE BREAKPOINTS
+           ============================================================ */
+        @media (max-width: 768px) {
+            .gz-customer-brand h1 {
+                font-size: 32px !important;
+            }
+            
+            .gz-customer-brand p {
+                font-size: 16px !important;
+            }
+            
+            .gz-slider-dots {
+                bottom: 80px !important;
+                gap: 10px !important;
+            }
+            
+            .gz-slider-dot {
+                width: 12px !important;
+                height: 12px !important;
+            }
+            
+            .gz-customer-status {
+                bottom: 20px !important;
+                right: 20px !important;
+                padding: 8px 14px !important;
+            }
+            
+            .gz-customer-status .status-text {
+                font-size: 11px !important;
+            }
+            
+            .gz-cart-drawer {
+                max-width: 100% !important;
+                width: 0 !important;
+            }
+            
+            .gz-cart-drawer.active {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            
+            .gz-cart-drawer-header h2 {
+                font-size: 17px !important;
+            }
+            
+            .gz-cart-grand-total .value {
+                font-size: 22px !important;
+            }
+            
+            .gz-payment-modal-content {
+                padding: 24px !important;
+            }
+            
+            .gz-payment-modal-content .payment-amount {
+                font-size: 28px !important;
+            }
+            
+            .gz-qr-code {
+                width: 160px !important;
+                height: 160px !important;
+            }
+            
+            .gz-thankyou-content h1 {
+                font-size: 32px !important;
+            }
+            
+            .gz-thankyou-content .check-icon {
+                font-size: 60px !important;
+            }
+        }
+        
+        @media (max-width: 540px) {
+            .gz-customer-brand h1 {
+                font-size: 26px !important;
+            }
+            
+            .gz-customer-brand p {
+                font-size: 14px !important;
+            }
+            
+            .gz-slider-dots {
+                bottom: 70px !important;
+                gap: 8px !important;
+            }
+            
+            .gz-slider-dot {
+                width: 10px !important;
+                height: 10px !important;
+            }
+            
+            .gz-customer-status {
+                bottom: 16px !important;
+                right: 16px !important;
+                padding: 6px 12px !important;
+                gap: 6px !important;
+            }
+            
+            .gz-customer-status .status-dot {
+                width: 8px !important;
+                height: 8px !important;
+            }
+            
+            .gz-customer-status .status-text {
+                font-size: 10px !important;
+            }
+            
+            .gz-cart-drawer-body {
+                padding: 12px 16px !important;
+            }
+            
+            .gz-cart-drawer-footer {
+                padding: 12px 16px !important;
+            }
+            
+            .gz-cart-item {
+                padding: 10px 8px !important;
+            }
+            
+            .gz-cart-item .item-name {
+                font-size: 13px !important;
+            }
+        }
