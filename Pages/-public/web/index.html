@@ -1,0 +1,488 @@
+<div class="dynamo-wrapper">
+    <div id="home" class="page-section">
+        <div class="ramen-home">
+            <!-- HERO SECTION -->
+            <header class="hero-section">
+                <div class="hero-content">
+                    <h1>
+                        <%= data.paymentDetails.name %>
+                    </h1>
+                    <p>Authentic flavors from Hokkaido to your bowl.</p>
+                    <div class="hero-actions" style="display: flex; gap: 10px;">
+                        <button class="hero-btn">Order Now</button>
+                        <% if (!data.user || !data.user.status) { %>
+                            <button class="login-btn-outline">Login</button>
+                        <% } %>
+                    </div>
+            </header>
+
+            <!-- HORIZONTAL SCROLL CARDS -->
+            <section class="horizontal-scroll-container">
+                <div class="section-header">
+                    <h3>Top Picks</h3>
+                    <a href="#" class="more-link">More</a>
+                </div>
+                <div class="card-track">
+                    <div class="food-card horizontal">
+                        <div class="badge">50% OFF</div>
+                        <div class="card-image-wrapper">
+                            <img src="/reward/assets/ramen-tonkatsu.jpg" alt="Tonkotsu">
+                            <div class="card-overlay-info">
+                                <h4 class="wordart-title">Tonkotsu<br>Special</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="food-card horizontal">
+                        <div class="badge">NEW</div>
+                        <div class="card-image-wrapper">
+                            <img src="/reward/assets/photo-ramen.avif" alt="Spicy Miso">
+                            <div class="card-overlay-info">
+                                <h4 class="wordart-title">Spicy<br>Miso</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROMOTIONS SECTION -->
+            <section class="promotions-section">
+                <h3>Promotions</h3>
+                <div class="banner-list">
+                    <div class="promo-banner" style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);">
+                        <div class="promo-text">
+                            <h4>Seasonal Truffle Ramen</h4>
+                            <p>Limited time launch special</p>
+                            <div class="promo-actions">
+                                <span class="promo-price">$12.50</span>
+                                <button class="promo-btn">Claim</button>
+                            </div>
+                        </div>
+                        <img src="/reward/assets/ramen_icon.png" class="promo-img">
+                    </div>
+
+                    <div class="promo-banner" style="background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);">
+                        <div class="promo-text">
+                            <h4>Refer a Friend</h4>
+                            <p>Both get a free Gyoza side</p>
+                            <div class="promo-actions">
+                                <span class="promo-price">FREE</span>
+                                <button class="promo-btn">Invite Now</button>
+                            </div>
+                        </div>
+                        <img src="/reward/assets/man_icon.png" class="promo-img">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABOUT US SECTION -->
+            <section class="about-us-section">
+                <div class="section-header">
+                    <h3>About Us</h3>
+                </div>
+                <div class="about-track spiral-effect" id="aboutCarousel">
+                    <div class="about-card" data-index="2"
+                        style="background-image: url('/reward/assets/ramen_cook.jpg');">
+                        <div class="about-overlay">
+                            <h4>Generations</h4>
+                            <p>Authentic style.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-card" data-index="0"
+                        style="background-image: url('/reward/assets/tonkotsu-ramen-broth.jpg');">
+                        <div class="about-overlay">
+                            <h4>12-Hour Broth</h4>
+                            <p>Simmered to perfection.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-card" data-index="1"
+                        style="background-image: url('/reward/assets/hokkaido_flour.jpeg');">
+                        <div class="about-overlay">
+                            <h4>Hokkaido Flour</h4>
+                            <p>Fresh daily.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-card" data-index="2"
+                        style="background-image: url('/reward/assets/ramen_cook.jpg');">
+                        <div class="about-overlay">
+                            <h4>Generations</h4>
+                            <p>Authentic style.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-card" data-index="0"
+                        style="background-image: url('/reward/assets/tonkotsu-ramen-broth.jpg');">
+                        <div class="about-overlay">
+                            <h4>12-Hour Broth</h4>
+                            <p>Simmered to perfection.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- REWARDS PAGE -->
+    <div id="rewards" class="page-section">
+        <div class="rewards-header">
+            <span class="material-icons bowl-icon">ramen_dining</span>
+            <div class="brand-info">
+                <h1>Dynamo Rewards</h1>
+                <p>Collect stamps, earn rewards</p>
+            </div>
+        </div>
+
+        <!-- PROGRESS SECTION -->
+        <div class="progress-container">
+            <div class="progress-header">
+                <h3>Your Progress</h3>
+                <span class="progress-count"><%= data.stamps %>/10</span>
+            </div>
+            <div class="progress-bar-wrapper">
+                <div class="progress-fill" style="width: <%= (data.stamps/10)*100 %>%;"></div>
+            </div>
+            <div class="stamp-grid">
+                <% for (var i=1; i <=10; i++) { %>
+                    <% if (i===10) { %>
+                        <div class="stamp-slot gift"><span class="material-icons">redeem</span></div>
+                        <% } else { %>
+                            <div class="stamp-slot <%= data.stamps >= i ? 'active' : '' %>">
+                                <%= data.stamps>= i ? '<span class="material-icons">check</span>' : i %>
+                            </div>
+                            <% } %>
+                                <% } %>
+            </div>
+            <div class="milestone-hint">
+                <span class="material-icons info-icon">auto_awesome</span>
+                <p id="hint-message">Almost there! Collect <%= 10 - data.stamps %> more stamps to get your free dessert.
+                </p>
+            </div>
+        </div>
+
+        <!-- RECENT VISITS SECTION -->
+        <div class="recent-visits-card">
+            <div class="section-header">
+                <h4>Recent Visits</h4>
+                <a href="#" class="view-all">View All</a>
+            </div>
+
+            <div class="visit-list">
+                <div class="visit-item">
+                    <div class="visit-info">
+                        <span class="material-icons location-icon">restaurant</span>
+                        <div>
+                            <p class="location-name">Dynamo Ramen - Orchard</p>
+                            <p class="visit-date">24 Oct 2023, 12:45 PM</p>
+                        </div>
+                    </div>
+                    <div class="visit-points">
+                        <span class="stamp-count">+1 Stamp</span>
+                    </div>
+                </div>
+
+                <div class="visit-item">
+                    <div class="visit-info">
+                        <span class="material-icons location-icon">restaurant</span>
+                        <div>
+                            <p class="location-name">Dynamo Ramen - Shinjuku Lane</p>
+                            <p class="visit-date">18 Oct 2023, 7:15 PM</p>
+                        </div>
+                    </div>
+                    <div class="visit-points">
+                        <span class="stamp-count">+1 Stamp</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSTRUCTION SECTION -->
+        <div class="instructions-card">
+            <div class="qr-cta">
+                <span class="material-icons qr-main">qr_code_scanner</span>
+                <p>Scan QR code to collect stamp</p>
+            </div>
+
+            <div class="how-to-content">
+                <h4>How It Works</h4>
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <p>Visit any of our restaurants for dining</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <p>Request for a receipt upon payment</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <p>Scan QR code presented on receipt to collect stamp</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WALLET PAGE -->
+    <div id="wallet" class="page-section">
+        <div class="wallet-header">
+            <h2>My Wallet</h2>
+            <div class="member-id">ID: GLO-91897</div>
+        </div>
+
+        <div class="balance-card">
+            <div class="balance-card-label">Current Balance</div>
+            <div class="balance-card-value">$45.50</div>
+            <div class="balance-card-footer">Last topped up: 20 Apr 2026</div>
+        </div>
+
+        <div class="vouchers">
+            <div class="section-title">Prepaid Vouchers</div>
+            <div class="vouchers-container">
+                <% data.vouchers.forEach(function(campaign) { var ownedVoucher=data.memberVouchers.find(function(mv) {
+                    return mv.campaignId===campaign._id; }); %>
+
+                    <div class="voucher-pack">
+                        <div class="pack-info">
+                            <span class="material-icons">confirmation_number</span>
+                            <div class="pack-details">
+                                <strong><%= campaign.name %></strong>
+
+                                <% if (ownedVoucher) { %>
+                                    <p>
+                                        <%= ownedVoucher.remainingQuantity %> / <%= ownedVoucher.initialQuantity %>
+                                                Vouchers Available
+                                    </p>
+                                    <% } else { %>
+                                        <p>
+                                            <%= campaign.description %>
+                                        </p>
+                                        <div style="font-size: 13px; font-weight: 700; color: #333; margin-top: 4px;">
+                                            $<%= campaign.price.toFixed(2) %>
+                                        </div>
+                                        <% } %>
+                            </div>
+
+                            <div class="pack-action">
+                                <% if (ownedVoucher) { %>
+                                    <span class="material-icons" style="color: #002663;">qr_code_2</span>
+                                    <% } else { %>
+                                        <button class="btn-get-voucher" data-id="<%= campaign._id %>">GET</button>
+                                        <% } %>
+                            </div>
+                        </div>
+
+                        <% if (ownedVoucher) { %>
+                            <div class="pack-progress-bg">
+                                <div style="width: <% (ownedVoucher.remainingQuantity / ownedVoucher.initialQuantity) * 100 %>%;"
+                                    class="pack-progress-fill"></div>
+                            </div>
+                            <% } %>
+                    </div>
+
+                    <% }); %>
+            </div>
+
+            <!-- Voucher Purchase Confirmation Modal -->
+            <div id="voucher_modal" class="custom-modal" style="display: none !important;">
+                <div class="custom-modal-content">
+                    <div class="modal-header">
+                        <h3 id="v_modal_title">Voucher Details</h3>
+                        <span class="material-icons close-modal" id="closeModalBtn">close</span>
+                    </div>
+
+                    <div id="v_modal_body" class="modal-body">
+                        <div class="v-summary-card">
+                            <span class="material-icons v-icon">confirmation_number</span>
+                            <div class="v-text">
+                                <strong id="v_display_name"></strong>
+                                <p id="v_display_desc"></p>
+                            </div>
+                        </div>
+
+                        <div class="v-billing-section">
+                            <div class="bill-row">
+                                <span>Base Price</span>
+                                <span id="v_bill_base"></span>
+                            </div>
+                            <div class="bill-row">
+                                <span>Service Charge (10%)</span>
+                                <span id="v_bill_service"></span>
+                            </div>
+                            <div class="bill-row">
+                                <span>GST (9%)</span>
+                                <span id="v_bill_tax"></span>
+                            </div>
+                            <hr>
+                            <div class="bill-row total">
+                                <span>Total Amount</span>
+                                <span id="v_bill_total"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button id="btn_v_pay" class="btn-pay-voucher">
+                      Pay Now <span class="material-icons">payments</span>
+                  </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCOUNT PAGE -->
+    <div id="account" class="page-section">
+        <div class="profile-hero">
+            <div class="profile-info">
+                <div class="avatar-wrapper">
+                    <% var photos=data.member && data.member.photo; var hasPhoto=photos && photos.length> 0 &&
+                        photos[0].url;
+                        if (hasPhoto) { %>
+                        <img src="<%= data.member.photo[0].url %>"/>
+                        <% } else { %>
+                            <span class="material-icons">account_circle</span>
+                            <% } %>
+                </div>
+                <div class="user-meta">
+                    <span class="user-name"><%= data.member?.firstName %></span>
+                    <span class="user-tier">Blue Member</span>
+                </div>
+            </div>
+            <a href="#account/edit" class="edit-btn">
+                <span class="material-icons">settings</span>
+            </a>
+        </div>
+
+        <!-- MEMBER CARD -->
+        <div class="member-card-container">
+            <div class="member-card">
+                <div class="member-tier-card">
+                    <div class="tier-info">
+                        <span class="tier-name">Blue Member</span>
+                        <span class="tier-id">ID: kclr154723</span>
+                    </div>
+                    <div class="tier-expiry">Expires on 13/07/2026</div>
+                    <div class="tier-bg-icon">
+                        <span class="material-icons">workspace_premium</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATUS BOX -->
+        <div class="status-box">
+            <div class="status-header">
+                <div class="points-main">
+                    <strong>17.78</strong> <small>Points</small>
+                </div>
+                <div class="points-goal">
+                    27.22 to Silver <span class="material-icons">chevron_right</span>
+                </div>
+            </div>
+
+            <div class="tier-progress-wrapper">
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: 25%;"></div>
+                    <div class="dot active" style="left: 0%;"></div>
+                    <div class="dot" style="left: 33%;"></div>
+                    <div class="dot" style="left: 66%;"></div>
+                    <div class="dot" style="left: 100%;"></div>
+                </div>
+                <div class="progress-labels">
+                    <span>Blue</span>
+                    <span>Silver</span>
+                    <span>Gold</span>
+                    <span>Platinum</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PERSONAL & SECURITY -->
+        <div class="menu-group">
+            <div class="group-label">PERSONAL & SECURITY</div>
+
+            <div id="personal-info" class="menu-item" onclick="toggleSection('personal-info-content', this)">
+                <div class="menu-item-left">
+                    <span class="material-icons">person_outline</span>
+                    <span>Personal Information</span>
+                </div>
+                <span class="material-icons arrow-icon">chevron_right</span>
+            </div>
+
+            <div id="personal-info-content" class="expandable-content">
+                <div class="info-card">
+                    <div class="info-row">
+                        <div class="info-row-label">
+                            <span class="material-icons">person</span>
+                            <span>Full Name</span>
+                        </div>
+                        <div class="info-row-value">
+                            <%= data.member.firstName %>
+                                <%= data.member.lastName %>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-row-label">
+                            <span class="material-icons">email</span>
+                            <span>Email Address</span>
+                        </div>
+                        <div class="info-row-value">
+                            <%= data.member.email %>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-row-label">
+                            <span class="material-icons">badge</span>
+                            <span>Member ID</span>
+                        </div>
+                        <div class="info-row-value">#<%= data.member.sid %>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-row-label">
+                            <span class="material-icons">calendar_today</span>
+                            <span>Member Since</span>
+                        </div>
+                        <div class="info-row-value">
+                            <%= new Date(data.member.createdTime).toLocaleDateString('en-GB', { day: 'numeric' ,
+                                month: 'short' , year: 'numeric' }) %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="material-icons">receipt_long</span>
+                    <span>Invoice Management</span>
+                </div>
+                <span class="material-icons">chevron_right</span>
+            </div>
+        </div>
+
+        <!-- LOGOUT SECTION -->
+        <div class="logout-section">
+            <button class="btn-logout" id="logoutBtn">Logout</button>
+        </div>
+    </div>
+</div>
+
+<!-- BOTTOM-NAVIGATION -->
+<nav class="ahg-bottom-nav">
+    <a href="#home" class="nav-item">
+        <div class="icon-wrapper"><span class="material-icons">home</span></div>
+        <span>Home</span>
+    </a>
+    <a href="#rewards" class="nav-item">
+        <div class="icon-wrapper"><span class="material-icons">stars</span></div>
+        <span>Rewards</span>
+    </a>
+    <a href="#wallet" class="nav-item">
+        <div class="icon-wrapper"><span class="material-icons">account_balance_wallet</span></div>
+        <span>Wallet</span>
+    </a>
+    <a href="#account" class="nav-item">
+        <div class="icon-wrapper"><span class="material-icons">person</span></div>
+        <span>Account</span>
+    </a>
+</nav>
