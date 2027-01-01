@@ -6,9 +6,33 @@
     "eventName": "Page being loaded",
     "actions": [
       {
+        "number": 1,
+        "next": 0,
+        "previous": null,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-1",
+          "actionTitle": "JS Editor",
+          "isHidden": false,
+          "nodeType": "JS Editor",
+          "actionName": "js_editor",
+          "isDisabled": false,
+          "properties": {
+            "variable": "response",
+            "value": "const grouped = _var.allTickets || [];\nconst facets = grouped[0] || {};\nconst hasFacets = Array.isArray(facets.a) || Array.isArray(facets.h);\nconst tickets = hasFacets\n  ? (facets.a || []).concat(facets.h || [])\n  : grouped;\nreturn {\n  data: grouped,\n  tickets: tickets.map(ticket => Object.assign({}, ticket, {\n    sequenceNumber: ticket.sequenceNumber != null ? ticket.sequenceNumber : ticket.number\n  }))\n};"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "jseditor",
+          "parent": "Functions"
+        }
+      },
+      {
         "number": 0,
         "next": null,
-        "previous": null,
+        "previous": 1,
         "parent": "",
         "configuration": {
           "actionID": "node-0",
@@ -21,7 +45,7 @@
             "type": "JSON",
             "subType": "",
             "variable": "",
-            "value": "{\n    \"data\":\"{{allTickets}}\"\n}",
+            "value": "{{response}}",
             "custom_content_type": "",
             "status_code": "200",
             "render_status": "success"

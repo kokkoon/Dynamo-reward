@@ -1,9 +1,9 @@
 (function() {
   'use strict';
 
-  var ISSUE_ENDPOINT = '/business/endpoint/queue-ticket/issue';
-  var SYNC_ENDPOINT = '/business/endpoint/queue-ticket/sync';
-  var LIST_ENDPOINT = '/business/endpoint/queue-ticket';
+  var ISSUE_ENDPOINT = 'endpoint/queue-ticket/issue';
+  var SYNC_ENDPOINT = 'endpoint/queue-ticket/sync';
+  var LIST_ENDPOINT = 'endpoint/queue-tickets';
   var REFRESH_INTERVAL_MS = 30000;
   var root;
   var formData;
@@ -142,9 +142,9 @@
 
   function toTicketArray(value) {
     if (Array.isArray(value)) return value;
-    if (value && Array.isArray(value.data)) return value.data;
     if (value && Array.isArray(value.tickets)) return value.tickets;
     if (value && value.data && Array.isArray(value.data.tickets)) return value.data.tickets;
+    if (value && Array.isArray(value.data)) return value.data;
     return [];
   }
 
@@ -302,8 +302,15 @@
     return headers;
   }
 
-  function getApiOrigin() {
-    return String(formData.origin || window.location.origin).replace(/\/+$/, '');
+  function getEndpointUrl(endpointName, query) {
+    var host = String(formData.host || '').replace(/\/+$/, '');
+    if (!host) throw new Error('The app host is missing from form.data.host.');
+    var url = host + '/' + endpointName.replace(/^\/+/, '');
+    if (query) {
+      var search = new URLSearchParams(query);
+      url += '?' + search.toString();
+    }
+    return url;
   }
 
   async function readResponse(response) {
@@ -388,7 +395,7 @@
       }
     } else {
       try {
-        var issueResponse = await fetch(getApiOrigin() + ISSUE_ENDPOINT, {
+        var issueResponse = await fetch(getEndpointUrl(ISSUE_ENDPOINT), {
           method: 'POST',
           headers: makeHeaders(),
           body: JSON.stringify({
@@ -456,7 +463,7 @@
     byId('qk-sync-now').disabled = true;
     showMessage('Syncing offline tickets…', 'warning');
     try {
-      var response = await fetch(getApiOrigin() + SYNC_ENDPOINT, {
+      var response = await fetch(getEndpointUrl(SYNC_ENDPOINT), {
         method: 'POST',
         headers: makeHeaders(),
         body: JSON.stringify({
@@ -508,12 +515,9 @@
       renderQueue();
       return;
     }
-    var params = new URLSearchParams({
-      branchId: state.branchId,
-      serviceDate: state.serviceDate,
-      timeZone: getTimeZone()
-    });
-    var response = await fetch(getApiOrigin() + LIST_ENDPOINT + '?' + params.toString(), {
+    var response = await fetch(getEndpointUrl(LIST_ENDPOINT, {
+      branchId: state.branchId
+    }), {
       method: 'GET',
       headers: makeHeaders()
     });

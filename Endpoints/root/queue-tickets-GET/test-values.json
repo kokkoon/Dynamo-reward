@@ -2,12 +2,26 @@
   "$comment": "Local testing only. Sample request and Variable values. Not imported into Glozic.",
   "request": {
     "method": "GET",
-    "query": {},
+    "query": {
+      "branchId": "test-branch-id"
+    },
     "body": {}
   },
   "variables": {
     "today": null,
-    "allTickets": [],
+    "branchId": "test-branch-id",
+    "allTickets": [
+      {
+        "a": [
+          {
+            "number": 1,
+            "status": "WAITING",
+            "branchId": "test-branch-id"
+          }
+        ],
+        "h": []
+      }
+    ],
     "all": null
   }
 }

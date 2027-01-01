@@ -3,7 +3,7 @@
   "endpointName": "queue-tickets",
   "requestMethod": "GET",
   "responseType": "json",
-  "description": "GET all queue tickets ",
+  "description": "Get today's queue tickets for one branch",
   "endpointScope": 1,
   "externalAccess": false,
   "enableLogs": false,
