@@ -299,3 +299,14 @@ endpoints:
             - flow.json
             - variables.json
             - test-values.json
+    -
+        endpointId: 6b37600abb8361001fd1db82
+        endpointName: queue-ticket
+        requestMethod: POST
+        pathName: root
+        localPath: Endpoints/root/queue-ticket-POST
+        files:
+            - endpoint.json
+            - flow.json
+            - variables.json
+            - test-values.json
