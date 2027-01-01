@@ -282,8 +282,39 @@
 .queue-kiosk .qk-issued-party { margin: 6px 0 0; color: #667263; font-size: 12px; }
 .queue-kiosk .qk-provisional-note { margin: 10px 0 0; color: #885e24; font-size: 11px; line-height: 1.45; }
 
+.queue-kiosk .qk-print-status {
+  margin: 10px 0 0;
+  color: #326344;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.queue-kiosk .qk-print-status[data-tone="error"] { color: #8f352d; }
+.queue-kiosk .qk-print-status[hidden] { display: none; }
+
+.queue-kiosk .qk-ticket-actions { display: grid; gap: 8px; margin-top: 13px; }
+
+.queue-kiosk .qk-print-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--qk-green);
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.queue-kiosk .qk-print-button:hover { background: var(--qk-green-dark); }
+.queue-kiosk .qk-print-button .material-icons { font-size: 17px; }
+
 .queue-kiosk .qk-another-button {
-  margin-top: 13px;
+  min-height: 40px;
   padding: 8px 12px;
   border: 1px solid #cfe0d1;
   border-radius: 9px;

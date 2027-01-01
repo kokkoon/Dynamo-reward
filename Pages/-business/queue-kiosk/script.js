@@ -1,7 +1,7 @@
 (function() {
   'use strict';
 
-  var ISSUE_ENDPOINT = 'endpoint/queue-ticket';
+  var ISSUE_ENDPOINT = 'endpoint/queue-number';
   var SYNC_ENDPOINT = 'endpoint/queue-ticket/sync';
   var LIST_ENDPOINT = 'endpoint/queue-tickets';
   var REFRESH_INTERVAL_MS = 30000;
@@ -14,6 +14,8 @@
     serviceDate: '',
     serverTickets: [],
     pendingTickets: [],
+    lastIssuedTicket: null,
+    lastTicketProvisional: false,
     lastSequence: 0,
     syncing: false,
     issuing: false
@@ -330,12 +332,125 @@
   }
 
   function getResponseTicket(payload) {
-    var ticket = payload.ticket || (payload.data && payload.data.ticket) ||
-      (payload.data && !Array.isArray(payload.data) ? payload.data : null);
-    if (!ticket || !Number.isFinite(Number(ticket.sequenceNumber))) {
-      throw new Error('The queue API response must include ticket.sequenceNumber.');
+    var data = payload && payload.data && !Array.isArray(payload.data) ? payload.data : payload;
+    if (data && data.data && !Array.isArray(data.data)) data = data.data;
+    var ticket = data && data.ticket || payload && payload.ticket ||
+      (data && (data.sequenceNumber != null || data.number != null) ? data : null);
+    var sequence = ticket && ticket.sequenceNumber != null ? ticket.sequenceNumber
+      : ticket && ticket.number != null ? ticket.number
+        : ticket && ticket.queueNo != null ? ticket.queueNo
+        : data && data.queueNo != null ? data.queueNo
+          : payload && payload.queueNo != null ? payload.queueNo
+            : data && data.number;
+    if (sequence == null || sequence === '' || !Number.isFinite(Number(sequence))) {
+      throw new Error('The queue-number API response must include queueNo or a ticket number.');
     }
-    return ticket;
+    return Object.assign({}, ticket || {}, {
+      sequenceNumber: Number(sequence),
+      number: Number(sequence),
+      estimatedWait: data && data.estimatedWait,
+      aheadCount: data && data.aheadCount
+    });
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function setPrintStatus(message, isError) {
+    var status = byId('qk-print-status');
+    status.textContent = message;
+    status.hidden = !message;
+    status.setAttribute('data-tone', isError ? 'error' : 'success');
+  }
+
+  function printQueueTicket(ticket, provisional) {
+    var iframe;
+    try {
+      var branch = state.branch || {};
+      var printedAt = new Date().toLocaleString();
+      var estimatedWait = Number(ticket.estimatedWait);
+      var estimateMarkup = Number.isFinite(estimatedWait) && estimatedWait > 0
+        ? '<p class="estimate">Estimated wait: ' + escapeHtml(estimatedWait) + ' min</p>'
+        : '';
+      var provisionalMarkup = provisional
+        ? '<p class="provisional">PROVISIONAL — PLEASE CONFIRM WITH STAFF</p>'
+        : '';
+      var addressMarkup = branchAddress(branch)
+        ? '<p class="address">' + escapeHtml(branchAddress(branch)) + '</p>'
+        : '';
+      var ticketMarkup = '<main>' +
+        '<p class="eyebrow">WELCOME TO</p>' +
+        '<h1>' + escapeHtml(branchName(branch) || 'Restaurant') + '</h1>' +
+        addressMarkup +
+        '<hr><p class="label">YOUR QUEUE NUMBER</p>' +
+        '<p class="number">' + escapeHtml(formatTicketNumber(ticket.sequenceNumber)) + '</p>' +
+        '<p class="party">' + escapeHtml(guestDescription(ticket)) + '</p>' +
+        estimateMarkup +
+        provisionalMarkup +
+        '<hr><p class="footer">Please wait nearby. Your number will be called when your table is ready.</p>' +
+        '<p class="time">' + escapeHtml(printedAt) + '</p>' +
+        '</main>';
+      var printCss = '@page{size:80mm auto;margin:3mm}*{box-sizing:border-box}html,body{width:74mm;margin:0;padding:0;background:#fff;color:#000;font-family:Arial,sans-serif}main{width:100%;text-align:center;padding:2mm 1mm}h1{font-size:17pt;margin:0 0 2mm;font-weight:800}.eyebrow,.label{font-size:9pt;letter-spacing:1px;font-weight:700;margin:0 0 2mm}.address{font-size:9pt;margin:0 0 3mm}.number{font-size:42pt;font-weight:900;line-height:1;margin:2mm 0}.party{font-size:12pt;font-weight:700;margin:3mm 0}.estimate{font-size:10pt;margin:2mm 0}.provisional{font-size:9pt;font-weight:800;border:1px solid #000;padding:2mm;margin:3mm 0}.footer{font-size:9pt;line-height:1.35;margin:3mm 0}.time{font-size:8pt;margin:2mm 0}hr{border:0;border-top:1px dashed #000;margin:3mm 0}';
+
+      iframe = document.getElementById('qk-thermal-print-frame');
+      if (iframe) iframe.remove();
+      iframe = document.createElement('iframe');
+      iframe.id = 'qk-thermal-print-frame';
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.cssText = 'position:fixed;left:0;top:0;width:80mm;height:1px;border:0;opacity:0;pointer-events:none;z-index:-1;';
+      document.body.appendChild(iframe);
+
+      var doc = iframe.contentDocument || iframe.contentWindow.document;
+      doc.open();
+      doc.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Queue ticket</title><style>' +
+        printCss + '</style></head><body>' + ticketMarkup + '</body></html>');
+      doc.close();
+
+      var finish = function() {
+        try {
+          var htmlContent = doc.documentElement.outerHTML;
+          var printBridge = window.posLauncher &&
+            typeof window.posLauncher.silentPrint === 'function'
+            ? window.posLauncher
+            : window.androidKiosk &&
+              typeof window.androidKiosk.silentPrint === 'function'
+              ? window.androidKiosk
+              : null;
+
+          if (printBridge) {
+            printBridge.silentPrint.call(printBridge, htmlContent);
+            setPrintStatus('Ticket sent to the printer.', false);
+          } else {
+            iframe.contentWindow.focus();
+            iframe.contentWindow.print();
+            setPrintStatus('Print dialog opened. Choose a printer to print your ticket.', false);
+          }
+        } catch (error) {
+          console.error('Queue ticket printing failed:', error);
+          setPrintStatus('Ticket issued, but printing failed: ' + error.message, true);
+        }
+        window.setTimeout(function() {
+          if (iframe && iframe.parentNode) iframe.remove();
+        }, 1500);
+      };
+
+      if (doc.readyState === 'complete') {
+        window.setTimeout(finish, 120);
+      } else {
+        iframe.onload = function() { window.setTimeout(finish, 120); };
+      }
+      setPrintStatus('Preparing your printed ticket…', false);
+    } catch (error) {
+      console.error('Could not prepare queue ticket for printing:', error);
+      setPrintStatus('Ticket issued, but printing could not be prepared: ' + error.message, true);
+      if (iframe && iframe.parentNode) iframe.remove();
+    }
   }
 
   function makeLocalTicket(adults, children, clientTicketId) {
@@ -411,6 +526,10 @@
         ticket = getResponseTicket(await readResponse(issueResponse));
         ticket.clientTicketId = ticket.clientTicketId || clientTicketId;
         ticket.branchId = ticket.branchId || state.branchId;
+        ticket.adults = adults;
+        ticket.children = children;
+        ticket.partySize = adults + children;
+        ticket.status = ticket.status || 'WAITING';
         state.serverTickets.push(ticket);
         state.lastSequence = Math.max(state.lastSequence, Number(ticket.sequenceNumber));
         writeCache();
@@ -440,8 +559,11 @@
     byId('qk-issued-party').textContent = guestDescription(ticket) + ' in your party';
     byId('qk-provisional-note').hidden = !provisional;
     byId('qk-issued-ticket').hidden = false;
+    state.lastIssuedTicket = ticket;
+    state.lastTicketProvisional = provisional;
     renderQueue();
     setConnectionStatus();
+    printQueueTicket(ticket, provisional);
     if (navigator.onLine) {
       refreshTickets().catch(function(error) {
         showMessage('Showing the loaded ticket list; live refresh failed: ' + error.message, 'warning');
@@ -585,6 +707,10 @@
         input.value = Math.max(min, Math.min(max, Number(input.value) + Number(stepButton.getAttribute('data-step'))));
       } else if (event.target.closest('#qk-another-ticket')) {
         byId('qk-issued-ticket').hidden = true;
+      } else if (event.target.closest('#qk-print-ticket')) {
+        if (state.lastIssuedTicket) {
+          printQueueTicket(state.lastIssuedTicket, state.lastTicketProvisional);
+        }
       } else if (event.target.closest('#qk-refresh')) {
         refreshTickets().catch(function(error) {
           showMessage('Could not refresh the waiting list: ' + error.message, 'error');
