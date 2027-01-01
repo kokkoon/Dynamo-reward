@@ -267,6 +267,17 @@ endpoints:
             - variables.json
             - test-values.json
     -
+        endpointId: 69e948b03be9e8001de65b0a
+        endpointName: send-socket-msg
+        requestMethod: POST
+        pathName: root
+        localPath: Endpoints/root/send-socket-msg-POST
+        files:
+            - endpoint.json
+            - flow.json
+            - variables.json
+            - test-values.json
+    -
         endpointId: 6b349edb75566d001d8619e6
         endpointName: tables
         requestMethod: POST
