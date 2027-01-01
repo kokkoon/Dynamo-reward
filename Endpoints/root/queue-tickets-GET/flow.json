@@ -19,7 +19,7 @@
           "isDisabled": false,
           "properties": {
             "variable": "response",
-            "value": "const grouped = _var.allTickets || [];\nconst facets = grouped[0] || {};\nconst hasFacets = Array.isArray(facets.a) || Array.isArray(facets.h);\nconst tickets = hasFacets\n  ? (facets.a || []).concat(facets.h || [])\n  : grouped;\nreturn {\n  data: grouped,\n  tickets: tickets.map(ticket => Object.assign({}, ticket, {\n    sequenceNumber: ticket.sequenceNumber != null ? ticket.sequenceNumber : ticket.number\n  }))\n};"
+            "value": "const grouped = _var.allTickets || [];\nconst facets = grouped[0] || {};\nconst hasFacets = Array.isArray(facets.a) || Array.isArray(facets.h);\nconst tickets = hasFacets\n  ? (facets.a || []).concat(facets.h || [])\n  : grouped;\nreturn({\n  data: grouped,\n  tickets: tickets.map(ticket => Object.assign({}, ticket, {\n    sequenceNumber: ticket.sequenceNumber != null ? ticket.sequenceNumber : ticket.number\n  }))\n});"
           }
         },
         "branches": null,
