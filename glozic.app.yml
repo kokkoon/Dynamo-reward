@@ -93,6 +93,24 @@ pages:
         libraries:
             - 'https://cdn.jsdelivr.net/npm/chart.js'
     -
+        pageId: 6a952caff6141a001efc0c00
+        pageName: kds
+        pathName: /public
+        pathId: 5a190371db85375976b48002
+        pageType: html
+        localPath: Pages/-public/kds
+        files:
+            - index.html
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries:
+            - 'https://cdn.socket.io/4.8.3/socket.io.min.js'
+            - 'https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js'
+    -
         pageId: 6aa5596c90113f001e24d90c
         pageName: menu-list
         pathName: /business
