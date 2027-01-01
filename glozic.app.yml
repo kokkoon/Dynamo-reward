@@ -366,8 +366,7 @@ pages:
             - actions.json
             - events.json
             - test-values.json
-        libraries:
-            - 'https://cdn.socket.io/4.8.3/socket.io.min.js'
+        libraries: []
 endpoints:
     -
         endpointId: 69e09ec18af0a8001effc130
