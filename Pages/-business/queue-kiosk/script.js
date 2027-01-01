@@ -3,6 +3,7 @@
 
   var ISSUE_ENDPOINT = '/business/endpoint/queue-ticket/issue';
   var SYNC_ENDPOINT = '/business/endpoint/queue-ticket/sync';
+  var LIST_ENDPOINT = '/business/endpoint/queue-ticket';
   var REFRESH_INTERVAL_MS = 30000;
   var root;
   var formData;
@@ -152,12 +153,18 @@
       var ticketLabel = document.createElement('span');
       ticketLabel.className = 'qk-waiting-number';
       ticketLabel.textContent = formatTicketNumber(ticket.sequenceNumber);
-      if (state.pendingTickets.some(function(pending) {
+      var pendingTicket = state.pendingTickets.find(function(pending) {
         return pending.clientTicketId && pending.clientTicketId === ticket.clientTicketId;
-      })) {
+      });
+      if (pendingTicket) {
         var pendingTag = document.createElement('span');
         pendingTag.className = 'qk-local-tag';
-        pendingTag.textContent = 'Sync pending';
+        var hasSequenceConflict = state.serverTickets.some(function(serverTicket) {
+          return Number(serverTicket.sequenceNumber) === Number(pendingTicket.sequenceNumber) &&
+            serverTicket.clientTicketId !== pendingTicket.clientTicketId;
+        });
+        pendingTag.textContent = hasSequenceConflict ? 'Number conflict' : 'Sync pending';
+        if (hasSequenceConflict) pendingTag.setAttribute('title', 'A server ticket already uses this number. Confirm your number with staff.');
         ticketLabel.appendChild(pendingTag);
       }
       var partyLabel = document.createElement('span');
@@ -356,6 +363,11 @@
     byId('qk-issued-ticket').hidden = false;
     renderQueue();
     setConnectionStatus();
+    if (navigator.onLine) {
+      refreshTickets().catch(function(error) {
+        showMessage('Showing the loaded ticket list; live refresh failed: ' + error.message, 'warning');
+      });
+    }
     state.issuing = false;
     byId('qk-submit').querySelector('span:last-child').textContent = 'Get a queue ticket';
 
@@ -424,13 +436,20 @@
       renderQueue();
       return;
     }
-    if (typeof window.refreshVariables === 'function') {
-      await window.refreshVariables('tickets');
-      formData = window.form && window.form.data ? window.form.data : formData;
-      state.serverTickets = toTicketArray(formData.tickets);
-      state.lastSequence = Math.max(state.lastSequence, maxSequence(state.serverTickets));
-      writeCache();
-    }
+    var params = new URLSearchParams({
+      branchId: state.branchId,
+      serviceDate: state.serviceDate,
+      timeZone: getTimeZone()
+    });
+    var response = await fetch(getApiOrigin() + LIST_ENDPOINT + '?' + params.toString(), {
+      method: 'GET',
+      headers: makeHeaders()
+    });
+    var result = await readResponse(response);
+    var refreshedTickets = toTicketArray(result);
+    state.serverTickets = refreshedTickets;
+    state.lastSequence = Math.max(state.lastSequence, maxSequence(state.serverTickets));
+    writeCache();
     renderQueue();
   }
 
