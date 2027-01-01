@@ -1,0 +1,109 @@
+[
+  {
+    "id": 0,
+    "name": "pageBeingLoaded",
+    "type": "event",
+    "eventName": "Page being loaded",
+    "actions": [
+      {
+        "number": 1,
+        "next": 2,
+        "previous": null,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-1",
+          "actionTitle": "Collection Operation",
+          "isHidden": false,
+          "nodeType": "Collection",
+          "actionName": "queryJson",
+          "isDisabled": false,
+          "properties": {
+            "reqBody": "{\n  \"mobile\": \"{{request.body.mobile}}\",\n  \"number\": \"{{newNumber}}\",\n  \"status\": \"WAITING\"\n}",
+            "variable": "newQueue",
+            "requestType": "1",
+            "isRequestBody": false,
+            "isRequestBodyAssociated": false,
+            "collectionId": "69e09d398af0a8001effc120",
+            "filters": "",
+            "accessToken": "__GLOZIC_SECRET__",
+            "isCollectionEventTrigger": true,
+            "fetchRecordField": "",
+            "fetchRecordValue": "",
+            "selectedCustomForm": "",
+            "collectionFormSchema": "",
+            "selectFields": [],
+            "dataType": "array",
+            "insertType": "insertOne",
+            "isjsonquery": false,
+            "jsonquery": null,
+            "isAdvanceFilter": false,
+            "advanceFilterJsonValue": null,
+            "selectedAppId": "69a633ac2c98f8001e051a6a",
+            "type": "collection_operation",
+            "tenant": "dynamo-dev",
+            "collection_opration_version": "2.0.0"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "collectionOperation",
+          "parent": "Integration"
+        }
+      },
+      {
+        "number": 2,
+        "next": 0,
+        "previous": 1,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-2",
+          "actionTitle": "JS Editor",
+          "isHidden": false,
+          "nodeType": "JS Editor",
+          "actionName": "js_editor",
+          "isDisabled": false,
+          "properties": {
+            "variable": "aheadCount",
+            "value": "return(_var.lastQueue.length)"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "jseditor",
+          "parent": "Functions"
+        }
+      },
+      {
+        "number": 0,
+        "next": null,
+        "previous": 2,
+        "parent": "",
+        "configuration": {
+          "actionID": "node-0",
+          "actionTitle": "Render Web Content",
+          "isHidden": false,
+          "nodeType": "Render Content",
+          "actionName": "renderwebcontent",
+          "isDisabled": false,
+          "properties": {
+            "type": "JSON",
+            "subType": "",
+            "variable": "",
+            "value": "{\n    \"queueNo\": \"{{newQueue.number}}\",\n    \"estimatedWait\": \"{{aheadCount * 3}}\",\n    \"aheadCount\": \"{{aheadCount}}\"\n}\n",
+            "custom_content_type": "",
+            "status_code": "200",
+            "render_status": "success"
+          }
+        },
+        "branches": null,
+        "taskType": "function",
+        "datatype": {
+          "type": "renderwebcontent",
+          "parent": "Integration"
+        }
+      }
+    ]
+  }
+]

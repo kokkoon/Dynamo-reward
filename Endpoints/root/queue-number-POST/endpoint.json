@@ -1,0 +1,11 @@
+{
+  "title": "Queue Number",
+  "endpointName": "queue-number",
+  "requestMethod": "POST",
+  "responseType": "json",
+  "description": "Get a new queue number",
+  "endpointScope": 1,
+  "externalAccess": false,
+  "enableLogs": false,
+  "pathName": "root"
+}
