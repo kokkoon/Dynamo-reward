@@ -6,6 +6,7 @@
     "host": null,
     "today": null,
     "branchId": "preview-branch",
+    "branches": {},
     "branchName": "Sample Restaurant",
     "tickets": []
   },
