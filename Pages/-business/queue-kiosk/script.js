@@ -1,7 +1,7 @@
 (function() {
   'use strict';
 
-  var ISSUE_ENDPOINT = 'endpoint/queue-ticket/issue';
+  var ISSUE_ENDPOINT = 'endpoint/queue-ticket';
   var SYNC_ENDPOINT = 'endpoint/queue-ticket/sync';
   var LIST_ENDPOINT = 'endpoint/queue-tickets';
   var REFRESH_INTERVAL_MS = 30000;

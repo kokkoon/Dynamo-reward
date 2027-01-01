@@ -1,1 +1,207 @@
-[]
+[
+  {
+    "url": "",
+    "var": "today",
+    "type": "JsExpression",
+    "filters": [],
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "defaultValue": "const startOfToday = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });\nreturn(new Date(`${startOfToday}T00:00:00+08:00`))",
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "accessFiledValues": [],
+    "options": "[]"
+  },
+  {
+    "url": "",
+    "var": "req",
+    "type": "Request",
+    "filters": [],
+    "role_id": "",
+    "tenant": "dynamo-dev"
+  },
+  {
+    "url": "",
+    "var": "branchId",
+    "type": "JsExpression",
+    "filters": [],
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "defaultValue": "return(String(_var.req.body && _var.req.body.branchId || '').trim())",
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "accessFiledValues": [],
+    "options": "[]"
+  },
+  {
+    "url": "",
+    "var": "clientTicketId",
+    "type": "JsExpression",
+    "filters": [],
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "defaultValue": "return(String(_var.req.body && _var.req.body.clientTicketId || '').trim())",
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "accessFiledValues": [],
+    "options": "[]"
+  },
+  {
+    "url": "",
+    "var": "adults",
+    "type": "JsExpression",
+    "filters": [],
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "defaultValue": "const value = _var.req.body && _var.req.body.adults;\nreturn(value == null || value === '' ? NaN : Number(value))",
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "accessFiledValues": [],
+    "options": "[]"
+  },
+  {
+    "url": "",
+    "var": "children",
+    "type": "JsExpression",
+    "filters": [],
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "defaultValue": "const value = _var.req.body && _var.req.body.children;\nreturn(value == null || value === '' ? NaN : Number(value))",
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "accessFiledValues": [],
+    "options": "[]"
+  },
+  {
+    "url": "",
+    "var": "existingTicket",
+    "type": "Collection",
+    "filters": [
+      {
+        "index": 0,
+        "condition_type": "$and",
+        "filters": [
+          {
+            "index": 0,
+            "condition_type": "$and",
+            "filter": {
+              "field": "branchId",
+              "op": "eq",
+              "dataField": "{{branchId}}"
+            }
+          },
+          {
+            "index": 1,
+            "condition_type": "$and",
+            "filter": {
+              "field": "clientTicketId",
+              "op": "eq",
+              "dataField": "{{clientTicketId}}"
+            }
+          }
+        ]
+      }
+    ],
+    "connId": "69e09d398af0a8001effc120",
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "first",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "accessFiledValues": [],
+    "options": "[]"
+  },
+  {
+    "url": "",
+    "var": "todayQueue",
+    "type": "Collection",
+    "filters": [
+      {
+        "index": 0,
+        "condition_type": "$and",
+        "filters": [
+          {
+            "index": 0,
+            "condition_type": "$and",
+            "filter": {
+              "field": "branchId",
+              "op": "eq",
+              "dataField": "{{branchId}}"
+            }
+          },
+          {
+            "index": 1,
+            "condition_type": "$and",
+            "filter": {
+              "field": "createdTime",
+              "op": "gt",
+              "dataField": "{{today}}"
+            }
+          }
+        ]
+      }
+    ],
+    "connId": "69e09d398af0a8001effc120",
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "accessFiledValues": [],
+    "options": "[]"
+  }
+]
