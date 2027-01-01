@@ -130,6 +130,22 @@ pages:
         libraries:
             - 'https://cdn.jsdelivr.net/npm/chart.js'
     -
+        pageId: 6a65fbfb40ead2001e819789
+        pageName: web
+        pathName: /public
+        pathId: 5a190371db85375976b48002
+        pageType: html
+        localPath: Pages/-public/web
+        files:
+            - index.html
+            - style.css
+            - script.js
+            - variables.json
+            - actions.json
+            - events.json
+            - test-values.json
+        libraries: []
+    -
         pageId: 6a7ee281fea30d0028c8c43d
         pageName: pos-cust
         pathName: /public
