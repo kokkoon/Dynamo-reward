@@ -637,18 +637,13 @@
     state.lastIssuedTicket = ticket;
     state.lastTicketProvisional = provisional;
     renderQueue();
-    setConnectionStatus();
-    printQueueTicket(ticket, provisional);
-    if (navigator.onLine) {
-      refreshTickets().catch(function(error) {
-        showMessage('Showing the loaded ticket list; live refresh failed: ' + error.message, 'warning');
-      });
-    }
     state.issuing = false;
     byId('qk-submit').querySelector('span:last-child').textContent = 'Get a queue ticket';
+    setConnectionStatus();
+    printQueueTicket(ticket, provisional);
 
     if (!provisional) {
-      refreshTickets().catch(function(refreshError) {
+      refreshTickets(ticket).catch(function(refreshError) {
         showMessage('Ticket issued, but the waiting list could not be refreshed: ' + refreshError.message, 'warning');
       });
     }
@@ -707,7 +702,7 @@
     }
   }
 
-  async function refreshTickets() {
+  async function refreshTickets(preserveTicket) {
     if (!navigator.onLine || !state.branchId) {
       renderQueue();
       return;
@@ -720,10 +715,24 @@
     });
     var result = await readResponse(response);
     var refreshedTickets = toTicketArray(result);
+    var ticketMissingFromResponse = preserveTicket && isWaiting(preserveTicket) &&
+      !refreshedTickets.some(function(ticket) {
+        return ticket && (
+          (preserveTicket.clientTicketId &&
+            ticket.clientTicketId === preserveTicket.clientTicketId) ||
+          (preserveTicket._id && ticket._id === preserveTicket._id) ||
+          (Number.isFinite(Number(preserveTicket.sequenceNumber)) &&
+            Number(ticket.sequenceNumber) === Number(preserveTicket.sequenceNumber))
+        );
+      });
+    if (ticketMissingFromResponse) refreshedTickets.push(preserveTicket);
     state.serverTickets = refreshedTickets;
     state.lastSequence = Math.max(state.lastSequence, maxSequence(state.serverTickets));
     writeCache();
     renderQueue();
+    if (ticketMissingFromResponse) {
+      showMessage('Ticket issued, but it is not in the server queue response yet. Showing it temporarily.', 'warning');
+    }
   }
 
   function init() {
