@@ -5,7 +5,15 @@
       <div>
         <p class="qk-eyebrow">WELCOME TO</p>
         <p class="qk-branch-name" id="qk-branch-name">Your branch</p>
+        <p class="qk-branch-address" id="qk-branch-address" hidden></p>
       </div>
+    </div>
+    <div class="qk-branch-picker" id="qk-branch-picker" hidden>
+      <label for="qk-branch-select">Choose your branch</label>
+      <select id="qk-branch-select">
+        <option value="">Select a branch</option>
+      </select>
+      <p id="qk-branch-message"></p>
     </div>
     <div class="qk-connection" id="qk-connection" data-state="online" role="status" aria-live="polite">
       <span class="qk-connection-dot" aria-hidden="true"></span>

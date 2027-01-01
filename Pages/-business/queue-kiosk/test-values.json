@@ -5,9 +5,20 @@
     "app": {},
     "host": null,
     "today": null,
-    "branchId": "preview-branch",
-    "branches": {},
-    "branchName": "Sample Restaurant",
+    "branchId": "",
+    "branches": {
+      "statusCode": 200,
+      "data": [
+        {
+          "_id": "preview-branch",
+          "branch": "Sample Restaurant",
+          "address1": "1 Example Street",
+          "address2": "Preview District",
+          "country": "Singapore"
+        }
+      ]
+    },
+    "branchName": "",
     "tickets": []
   },
   "context": {

@@ -9,7 +9,8 @@
   var formData;
   var state = {
     branchId: '',
-    branchName: '',
+    branch: null,
+    branches: [],
     serviceDate: '',
     serverTickets: [],
     pendingTickets: [],
@@ -31,12 +32,68 @@
   function getBranchContext() {
     var params = new URLSearchParams(window.location.search);
     var branch = formData.branch && typeof formData.branch === 'object' ? formData.branch : {};
-    return {
-      id: String(formData.branchId || branch._id || branch.id || formData.id ||
-        params.get('branchId') || params.get('id') || params.get('branchCode') || '').trim(),
-      name: String(formData.branchName || branch.branchName || branch.name ||
-        params.get('branchName') || '').trim()
-    };
+    return String(formData.branchId || branch._id || branch.id || formData.id ||
+      params.get('branchId') || params.get('id') || params.get('branchCode') || '').trim();
+  }
+
+  function getBranches() {
+    var source = formData.branches;
+    if (Array.isArray(source)) return source;
+    if (source && Array.isArray(source.data)) return source.data;
+    if (source && source.data && Array.isArray(source.data.data)) return source.data.data;
+    return [];
+  }
+
+  function branchId(branch) {
+    return String(branch && (branch._id || branch.id) || '').trim();
+  }
+
+  function branchName(branch) {
+    return String(branch && (branch.branch || branch.branchName || branch.name) || '').trim();
+  }
+
+  function branchAddress(branch) {
+    return [branch && branch.address1, branch && branch.address2, branch && branch.country]
+      .filter(function(part) { return typeof part === 'string' && part.trim(); })
+      .join(', ');
+  }
+
+  function findBranch(id) {
+    var key = String(id || '').trim();
+    return state.branches.find(function(branch) {
+      return branchId(branch) === key ||
+        String(branch && (branch.branchCode || branch.code || branch.branch) || '').trim() === key;
+    }) || null;
+  }
+
+  function renderBranchOptions() {
+    var select = byId('qk-branch-select');
+    state.branches.forEach(function(branch) {
+      var id = branchId(branch);
+      if (!id) return;
+      var option = document.createElement('option');
+      option.value = id;
+      option.textContent = branchName(branch) || id;
+      select.appendChild(option);
+    });
+  }
+
+  function renderBranchHeader(message) {
+    byId('qk-branch-name').textContent = state.branch
+      ? branchName(state.branch) || 'Your branch'
+      : 'Select your branch';
+    var address = branchAddress(state.branch);
+    byId('qk-branch-address').textContent = address;
+    byId('qk-branch-address').hidden = !address;
+    var picker = byId('qk-branch-picker');
+    picker.hidden = Boolean(state.branch);
+    var branchMessage = byId('qk-branch-message');
+    branchMessage.textContent = message || (
+      state.branches.length ? 'Select a branch to view its queue and issue a ticket.' :
+        'No branches are available. Check the branch list and reload this page.'
+    );
+    branchMessage.classList.toggle('is-error', Boolean(message));
+    byId('qk-branch-select').disabled = !state.branches.length;
   }
 
   function getTimeZone() {
@@ -89,6 +146,16 @@
     if (value && Array.isArray(value.tickets)) return value.tickets;
     if (value && value.data && Array.isArray(value.data.tickets)) return value.data.tickets;
     return [];
+  }
+
+  function ticketsForBranch(branchKey) {
+    return toTicketArray(formData.tickets).filter(function(ticket) {
+      var ticketBranch = ticket && (ticket.branchId || ticket.branch);
+      if (ticketBranch && typeof ticketBranch === 'object') {
+        ticketBranch = ticketBranch._id || ticketBranch.id;
+      }
+      return String(ticketBranch || '') === branchKey;
+    });
   }
 
   function maxSequence(tickets) {
@@ -195,12 +262,14 @@
         'warning'
       );
     } else if (!state.branchId) {
-      showMessage('This kiosk is missing its branch ID. Add a branchId URL parameter to enable ticketing.', 'error');
+      showMessage('Select a branch before viewing or joining its queue.', 'warning');
     } else {
       showMessage('', '');
     }
     if (!state.branchId) {
-      byId('qk-footer-note').textContent = 'Open this kiosk with a branchId URL parameter to enable ticketing.';
+      byId('qk-footer-note').textContent = 'Choose your branch above to view its queue and get a ticket.';
+    } else {
+      byId('qk-footer-note').textContent = 'Please listen for your ticket number when it is called.';
     }
   }
 
@@ -209,6 +278,7 @@
     byId('qk-connection').setAttribute('data-state', online ? 'online' : 'offline');
     byId('qk-connection-label').textContent = online ? 'Connected' : 'Offline mode';
     byId('qk-submit').disabled = state.issuing || !state.branchId;
+    byId('qk-refresh').disabled = !state.branchId;
     if (!online && state.pendingTickets.length) {
       showMessage(state.pendingTickets.length + ' offline ticket(s) are saved on this device.', 'warning');
     } else if (online && state.pendingTickets.length) {
@@ -272,6 +342,7 @@
       partySize: adults + children,
       status: 'waiting',
       dateTime1: new Date().toISOString(),
+      branchId: state.branchId,
       serviceDate: state.serviceDate,
       timeZone: getTimeZone(),
     };
@@ -332,6 +403,7 @@
         });
         ticket = getResponseTicket(await readResponse(issueResponse));
         ticket.clientTicketId = ticket.clientTicketId || clientTicketId;
+        ticket.branchId = ticket.branchId || state.branchId;
         state.serverTickets.push(ticket);
         state.lastSequence = Math.max(state.lastSequence, Number(ticket.sequenceNumber));
         writeCache();
@@ -432,7 +504,7 @@
   }
 
   async function refreshTickets() {
-    if (!navigator.onLine) {
+    if (!navigator.onLine || !state.branchId) {
       renderQueue();
       return;
     }
@@ -457,17 +529,48 @@
     root = document.getElementById('queue-kiosk');
     if (!root) return;
     formData = window.form && window.form.data ? window.form.data : {};
-    var branch = getBranchContext();
-    state.branchId = branch.id;
-    state.branchName = branch.name || 'Your branch';
+    state.branches = getBranches();
+    renderBranchOptions();
+    var requestedBranchId = getBranchContext();
+    state.branch = findBranch(requestedBranchId);
+    if (state.branch) {
+      state.branchId = branchId(state.branch);
+      state.serverTickets = ticketsForBranch(state.branchId);
+    } else {
+      state.branchId = '';
+      state.serverTickets = [];
+    }
     state.serviceDate = localDateKey(new Date());
-    state.serverTickets = toTicketArray(formData.tickets);
+    if (!state.branch && requestedBranchId) {
+      renderBranchHeader('The requested branch was not found. Select an available branch to continue.');
+    } else {
+      renderBranchHeader('');
+    }
     state.lastSequence = maxSequence(state.serverTickets);
-    byId('qk-branch-name').textContent = state.branchName;
-    readCache();
+    if (state.branchId) readCache();
     state.lastSequence = Math.max(state.lastSequence, maxSequence(state.serverTickets));
     renderQueue();
     setConnectionStatus();
+
+    byId('qk-branch-select').addEventListener('change', function(event) {
+      var selectedBranch = findBranch(event.target.value);
+      if (!selectedBranch) return;
+      state.branch = selectedBranch;
+      state.branchId = branchId(selectedBranch);
+      state.serverTickets = ticketsForBranch(state.branchId);
+      state.pendingTickets = [];
+      state.lastSequence = maxSequence(state.serverTickets);
+      readCache();
+      state.lastSequence = Math.max(state.lastSequence, maxSequence(state.serverTickets));
+      renderBranchHeader('');
+      renderQueue();
+      setConnectionStatus();
+      if (navigator.onLine) {
+        refreshTickets().catch(function(error) {
+          showMessage('Could not load this branch’s waiting list: ' + error.message, 'warning');
+        });
+      }
+    });
 
     root.addEventListener('click', function(event) {
       var stepButton = event.target.closest('[data-step-target]');
