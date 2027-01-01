@@ -243,4 +243,15 @@ pages:
             - events.json
             - test-values.json
         libraries: []
-endpoints: []
+endpoints:
+    -
+        endpointId: 6b349edb75566d001d8619e6
+        endpointName: tables
+        requestMethod: POST
+        pathName: root
+        localPath: Endpoints/root/tables-POST
+        files:
+            - endpoint.json
+            - flow.json
+            - variables.json
+            - test-values.json
