@@ -1,0 +1,902 @@
+<!-- LANDING SCREEN (START OF SESSION) -->
+<div style="display: none;" id="landing_screen" class="page-section">
+    <!-- Slider Container -->
+    <div class="gz-slider-container" id="sliderContainer">
+        <!-- Slides will be injected dynamically via JavaScript -->
+    </div>
+
+    <!-- Slider Dots -->
+    <div class="gz-slider-dots" id="sliderDots"></div>
+
+    <!-- Welcome Content -->
+    <div class="gz-kiosk-welcome">
+        <h2>
+            <%= form.data.paymentDetails.name%>
+        </h2>
+        <p class="gz-welcome-text">Please select your dining option to start ordering</p>
+        <% 
+            // Get available languages from company config
+            const company = form.data.paymentDetails.company && form.data.paymentDetails.company[0];
+            const languageTags = company && company.languageTags 
+                ? String(company.languageTags).split(',').map(t => t.trim()).filter(t => t)
+                : ['en'];
+
+            // Native endonym map (kept in sync with getLanguageDisplayName in JS)
+            const languageDisplayNames = {
+                'en': 'English',
+                'zh': '中文',
+                'ja': '日本語',
+                'id': 'Bahasa Indonesia',
+                'ms': 'Bahasa Melayu',
+                'ko': '한국어',
+                'th': 'ไทย',
+                'vi': 'Tiếng Việt',
+                'fr': 'Français',
+                'de': 'Deutsch',
+                'es': 'Español',
+                'it': 'Italiano',
+                'pt': 'Português',
+                'ru': 'Русский',
+                'ar': 'العربية',
+                'hi': 'हिन्दी'
+            };
+
+            // Only show the language ribbon if there are 2 or more languages
+            if (languageTags.length > 1) {
+        %>
+        <div style="display: flex; gap: 20px; margin-bottom: 40px; justify-content: center; flex-wrap: wrap;" class="gz-lang-ribbon">
+            <% languageTags.forEach((lang, index) => { 
+                const label = languageDisplayNames[lang.toLowerCase()] || lang.toUpperCase();
+            %>
+                <button
+                    style="padding: 12px 30px; font-size: 18px; font-weight: 700; border-radius: 30px; border: 2px solid <%= index === 0 ? '#002663' : '#e2e8f0' %>; background: #ffffff; cursor: pointer;"
+                    data-lang="<%= lang %>" 
+                    class="gz-lang-selector <%= index === 0 ? 'active' : '' %>">
+                    <%= label %>
+                </button>
+            <% }); %>
+        </div>
+        <% } %>
+        <div class="gz-service-modes">
+            <button data-mode="dine_in" class="gz-btn-mode">
+                <span class="material-icons">local_dining</span>
+                <b>Eat In</b>
+            </button>
+            <button data-mode="take_away" class="gz-btn-mode">
+                <span class="material-icons">shopping_bag</span>
+                <b>Take Out</b>
+            </button>
+        </div>
+        <div style="display: flex; justify-content: center; width: 100%; margin-top: 50px;">
+            <a href="#" id="gz_trigger_terms"
+                style="color: #94a3b8; font-size: 14px; font-weight: 500; text-decoration: underline; letter-spacing: 0.5px; transition: color 0.2s; cursor: pointer;">Terms
+                of Use</a>
+        </div>
+    </div>
+</div>
+<!-- TERMS MODAL - Dynamically Loaded -->
+<div id="gz_terms_modal"
+    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 99999; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; font-family: sans-serif;">
+    <div
+        style="background: #ffffff; width: 100%; max-width: 700px; height: 80vh; border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div
+            style="padding: 20px 24px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #fafafa;">
+            <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #002663;" id="terms_modal_title">
+                Terms of Use
+            </h3>
+            <button id="gz_close_terms_x"
+                style="background: none; border: none; font-size: 24px; font-weight: bold; color: #94a3b8; cursor: pointer; line-height: 1;">&times;</button>
+        </div>
+        <div
+            style="padding: 24px; overflow-y: auto; flex: 1; font-size: 14px; line-height: 1.6; color: #334155; text-align: left;"
+            id="terms_modal_content">
+            <% 
+                const termsArray = company && company.terms ? company.terms : [];
+                
+                // If no terms available, show a placeholder
+                if (termsArray.length === 0) {
+            %>
+                <p style="color: #94a3b8; text-align: center;">Terms of Use content is not available at this time.</p>
+            <% } else { %>
+                <% termsArray.forEach((term, index) => { %>
+                    <div class="lang-<%= term.termLanguage %>" style="<%= index === 0 ? '' : 'display: none;' %>">
+                        <%= term.termsContent %>
+                    </div>
+                <% }); %>
+            <% } %>
+        </div>
+        <div style="padding: 16px 24px; border-top: 1px solid #e2e8f0; text-align: right; background: #fafafa;">
+            <button id="gz_close_terms_btn"
+                style="padding: 10px 24px; background: #002663; color: #ffffff; border: none; font-size: 14px; font-weight: 600; border-radius: 8px; cursor: pointer;">
+                <span id="terms_close_label">Close and Accept</span>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- GLOBAL LANGUAGE SELECTOR OVERLAY -->
+<div id="global_language_modal" class="gz-bottom-sheet" style="display: none;">
+    <div class="gz-modal-content-card"
+        style="height: auto !important; max-height: 400px !important; padding-bottom: 24px !important;">
+        <div class="gz-modal-header"
+            style="background: #ffffff !important; color: #1e293b !important; border-bottom: 1px solid #edf2f7 !important;">
+            <button class="gz-btn-back" onclick="closeLanguageModal()">
+                <span class="material-icons">close</span>
+            </button>
+            <h3 style="color: #002663; font-weight: 800; font-size: 20px; margin: 0; text-align: center; flex: 1;">
+                Select Language / 选择语言</h3>
+            <div style="width: 28px;">
+            </div>
+            <!-- Structural alignment spacer -->
+        </div>
+        <div class="gz-modal-body" style="padding: 24px !important; background: #ffffff !important;">
+            <div id="global_language_modal_list"
+                style="display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 400px; margin: 0 auto;">
+                <!-- Language rows rendered dynamically from languageTags -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- GLOBAL RESET & TIMEOUT MODAL OVERLAY (CENTERED DIALOG VIEW) -->
+<div id="global_reset_modal"
+    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 99999; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; font-family: sans-serif;">
+    <div
+        style="background: #ffffff; width: 100%; max-width: 500px; padding: 32px; border-radius: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <!-- Modal Header Text -->
+        <h3 id="reset_modal_title"
+            style="color: #002663; font-weight: 800; font-size: 22px; margin-top: 0; margin-bottom: 12px; line-height: 1.3;">
+            Are you still there? / 是否继续点餐？
+        </h3>
+        <!-- Timer Ring / Message Dynamic Copy Block -->
+        <div id="reset_modal_message"
+            style="font-size: 15px; font-weight: 500; color: #64748b; line-height: 1.6; margin-bottom: 28px; max-width: 90%;">
+            Your session is about to expire due to inactivity.
+        </div>
+        <!-- Action Control Buttons Matrix Platform Layout -->
+        <div style="display: flex; gap: 14px; width: 100%; box-sizing: border-box;">
+            <!-- Cancel Button: Stay and Continue Ordering -->
+            <button id="btn_reset_modal_cancel"
+                style="flex: 1; height: 50px; border-radius: 12px; border: 2px solid #e2e8f0; background: #ffffff; color: #475569; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.15s ease;"
+                onclick="cancelResetFlow()">
+                <span id="reset_cancel_text">Continue Ordering</span>
+            </button>
+            <!-- Confirm Button: Force Back to Landing View -->
+            <button id="btn_reset_modal_confirm"
+                style="flex: 1; height: 50px; border-radius: 12px; border: none; background: #dc2626; color: #ffffff; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2); transition: all 0.15s ease;"
+                onclick="confirmResetFlow()">
+                <span id="reset_confirm_text">Start Over</span>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="dynamo-wrapper">
+    <!-- REWARDS HEADER (RESPONSIVE DUAL MODE) -->
+    <div class="rewards-header" id="rewards_header">
+        <div class="gz-header-main-row">
+            <!-- Left Side: Brand Identity & Table / Branch Badges -->
+            <div class="gz-header-brand-group">
+                <span class="material-icons bowl-icon">local_dining</span>
+                <div class="brand-info">
+                    <h1 id="header_brand_name">
+                        <%= form.data.paymentDetails?.name || '' %>
+                    </h1>
+                </div>
+
+                <!-- Dynamic Branch & Table Metadata Badges -->
+                <div class="gz-order-meta-badges" id="header_order_meta">
+                    <% if (form.data.branchCode) { %>
+                        <span class="gz-meta-pill branch-pill" title="Branch Code">
+                            <span class="material-icons">storefront</span>
+                            <span id="badge_branch_code"><%= form.data.branchCode %></span>
+                        </span>
+                    <% } %>
+
+                    <% 
+                    // const company = form.data.paymentDetails?.company?.[0] || {};
+                    const kioskAllowedTable = company.kioskAllowedTableNo === true || company.kioskAllowedTableNo === 'true';
+                    const isKiosk = (form.data.device || 'k') === 'k';
+                    %>
+
+                    <span class="gz-meta-pill table-pill <%= (isKiosk && kioskAllowedTable) ? 'clickable-table' : '' %>" 
+                        id="badge_table_pill"
+                        <% if (isKiosk && kioskAllowedTable) { %> onclick="openKioskTableModal()" title="Tap to enter table" <% } %>>
+                        <span class="material-icons">table_restaurant</span>
+                        <span id="badge_table_display">
+                            <%= form.data.tableNo ? 'Table ' + form.data.tableNo : ((isKiosk && kioskAllowedTable) ? 'Select Table' : '') %>
+                        </span>
+                        <% if (isKiosk && kioskAllowedTable) { %>
+                            <span class="material-icons edit-icon">edit</span>
+                        <% } %>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Right Side: Desktop Search + Action Buttons -->
+            <div class="gz-header-actions">
+                <!-- Search Bar (Visible on Desktop / Tablets) -->
+                <div class="gz-search-wrapper desktop-search">
+                    <div class="gz-search-container">
+                        <span class="material-icons gz-search-icon">search</span>
+                        <input type="text" class="gz-search-input menuSearchInput" 
+                            placeholder="Search menu..." 
+                            aria-label="Search menu items"
+                            autocomplete="off">
+                        <button class="gz-search-clear menuSearchClear" style="display: none;" type="button">
+                            <span class="material-icons">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Language Switch Trigger -->
+                <button class="gz-header-btn" onclick="openLanguageModal()" title="Switch Language" aria-label="Switch Language">
+                    <span class="material-icons">language</span>
+                </button>
+                <!-- Restart / Home Trigger -->
+                <% 
+                    const isMobileSession = (form.data?.device === 'm') || Boolean(form.data?.qrToken);
+                    if (!isMobileSession) { 
+                %>
+                <button class="gz-header-btn gz-btn-restart-action" onclick="resetOrderFlow()" title="Start Over" aria-label="Start Over">
+                    <span class="material-icons">home</span>
+                </button>
+                <% } %>
+            </div>
+        </div>
+
+        <!-- Tier 2: Search Bar Row (Mobile Only, Slides Away On Scroll) -->
+        <div class="gz-header-search-row" id="header_search_row">
+            <div class="gz-search-wrapper mobile-search">
+                <div class="gz-search-container">
+                    <span class="material-icons gz-search-icon">search</span>
+                    <input type="text" class="gz-search-input menuSearchInput" 
+                        placeholder="Search menu..." 
+                        aria-label="Search menu items"
+                        autocomplete="off">
+                    <button class="gz-search-clear menuSearchClear" style="display: none;" type="button">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KIOSK TABLE NUMBER DIALOG (Shown when kioskAllowedTableNo is enabled) -->
+    <div id="kiosk_table_modal" class="gz-table-modal" style="display: none;">
+        <div class="gz-table-card">
+            <div class="gz-table-card-header">
+                <h3>Enter Table Number</h3>
+                <button type="button" class="gz-close-table-btn" onclick="closeKioskTableModal()">&times;</button>
+            </div>
+            <p class="gz-table-card-sub">Please enter the table number displayed on your table tent/stand.</p>
+            
+            <div class="gz-table-input-wrap">
+                <input type="text" id="kiosk_table_input" maxlength="8" placeholder="e.g. 12 or A4" autocomplete="off" />
+            </div>
+
+            <!-- Numeric keypad helper for touchscreen kiosks -->
+            <div class="gz-kiosk-numpad">
+                <button type="button" class="np-key" onclick="appendTableKey('1')">1</button>
+                <button type="button" class="np-key" onclick="appendTableKey('2')">2</button>
+                <button type="button" class="np-key" onclick="appendTableKey('3')">3</button>
+                <button type="button" class="np-key" onclick="appendTableKey('4')">4</button>
+                <button type="button" class="np-key" onclick="appendTableKey('5')">5</button>
+                <button type="button" class="np-key" onclick="appendTableKey('6')">6</button>
+                <button type="button" class="np-key" onclick="appendTableKey('7')">7</button>
+                <button type="button" class="np-key" onclick="appendTableKey('8')">8</button>
+                <button type="button" class="np-key" onclick="appendTableKey('9')">9</button>
+                <button type="button" class="np-key" onclick="clearTableKey()">C</button>
+                <button type="button" class="np-key" onclick="appendTableKey('0')">0</button>
+                <button type="button" class="np-key" onclick="backspaceTableKey()">⌫</button>
+            </div>
+
+            <div class="gz-table-card-actions">
+                <button type="button" class="btn-cancel" onclick="closeKioskTableModal()">Cancel</button>
+                <button type="button" class="btn-confirm" onclick="saveKioskTableNumber()">Confirm Table</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="menu_container" id="menu_container">
+        <div class="gz-menu-categories">
+            <div class="gz-category-scroll">
+                <% form.data.categories.forEach((cat, index)=> { %>
+                    <% let catName=cat.name; const lang=form.data.language || 'en' ; if (cat.displayNames) { const
+                        localized=cat.displayNames.find(d=> d.language === lang);
+                        if (localized) catName = localized.displayName;
+                        }
+                        %>
+                        <button class="gz-cat-tab <% if(index === 0){ %> active <% } %>" data-cat="<%= cat.sid %>">
+                            <span class="gz-cat-tab-text">
+                                <%= catName %>
+                            </span>
+                        </button>
+                        <% }); %>
+            </div>
+        </div>
+        <div class="gz-menu-scroll-wrapper" id="food_list">
+
+            <% form.data.categories.forEach(cat=> { %>
+
+                <% let catHeaderName=cat.name; const lang=form.data.language || 'en' ; if (cat.displayNames) { const
+                    localized=cat.displayNames.find( d=> d.language === lang
+                    );
+
+                    if (localized) {
+                    catHeaderName = localized.displayName;
+                    }
+                    }
+
+                    // Filter items belonging to this specific category block
+                    const filteredItems = form.data.menu.filter(item =>
+                    String(item.category?.value || item.category) === String(cat.sid)
+                    );
+                    %>
+
+                    <% if (filteredItems.length> 0) { %>
+
+                        <div class="gz-category-section" id="cat_sec_<%= cat.sid %>" data-cat-id="<%= cat.sid %>">
+
+                            <h3 class="gz-category-heading">
+                                <%= catHeaderName %>
+                            </h3>
+
+                            <div class="gz-food-grid">
+
+                                <% filteredItems.forEach(item=> { %>
+
+                                    <% const imgUrl=item.photo && item.photo.length> 0
+                                        ? item.photo[0].url
+                                        : '';
+
+                                        let displayName = item.name;
+                                        let displayShortDesc = item.shortDescription || '';
+
+                                        const isAvailable = item.available > 0;
+
+                                        if (item.displayNames) {
+                                        const localizedItem = item.displayNames.find(
+                                        d => d.language === lang
+                                        );
+
+                                        if (localizedItem) {
+                                        displayName =
+                                        localizedItem.displayName || displayName;
+
+                                        displayShortDesc =
+                                        localizedItem.displayShortDescription ||
+                                        displayShortDesc;
+                                        }
+                                        }
+
+                                        const hasVoucher =
+                                        form.data.memberVouchers?.some(
+                                        mv =>
+                                        mv.status === 'active' &&
+                                        mv.remainingQuantity > 0 &&
+                                        mv.voucher?.[0]?.applicableItems?.includes(
+                                        item._id
+                                        )
+                                        );
+                                        %>
+
+                                        <div class="gz-food-card <%= !isAvailable ? 'unavailable' : '' %>">
+
+                                            <img src="<%= imgUrl %>" class="gz-food-img" alt="<%= displayName %>"
+                                                decoding="async">
+
+                                            <div class="gz-food-content">
+
+                                                <div class="gz-food-name-wrapper"
+                                                    style="display: flex; flex-direction: column; gap: 2px;">
+
+                                                    <div class="gz-food-name"
+                                                        style="font-size: 18px; font-weight: 800; color: #2d3748; line-height: 1.2;">
+
+                                                        <%= displayName %>
+
+                                                            <% if (hasVoucher) { %>
+
+                                                                <span class="material-icons voucher-icon"
+                                                                    style="font-size: 16px; color: #FF6B35; vertical-align: middle;">
+                                                                    confirmation_number
+                                                                </span>
+
+                                                                <% } %>
+
+                                                                    <% if (!isAvailable) { %>
+
+                                                                        <span class="unavailable-badge"
+                                                                            style="font-size: 11px; background: #dc2626; color: #fff; padding: 2px 10px; border-radius: 12px; margin-left: 8px; font-weight: 700; display: inline-block;">
+                                                                            Unavailable
+                                                                        </span>
+
+                                                                        <% } %>
+
+                                                    </div>
+
+                                                    <% let subLanguageName='' ; if ( item.displayNames &&
+                                                        Array.isArray(item.displayNames) ) { if (lang==='cn' ) { const
+                                                        enTarget=item.displayNames.find( d=> d.language === 'en'
+                                                        );
+
+                                                        subLanguageName = enTarget
+                                                        ? enTarget.displayName
+                                                        : item.name;
+
+                                                        } else if (lang === 'en') {
+                                                        const cnTarget =
+                                                        item.displayNames.find(
+                                                        d => d.language === 'cn'
+                                                        );
+
+                                                        subLanguageName = cnTarget
+                                                        ? cnTarget.displayName
+                                                        : '';
+
+                                                        } else {
+                                                        const enTarget =
+                                                        item.displayNames.find(
+                                                        d => d.language === 'en'
+                                                        );
+
+                                                        subLanguageName = enTarget
+                                                        ? enTarget.displayName
+                                                        : item.name;
+                                                        }
+
+                                                        } else if (lang !== 'en') {
+                                                        subLanguageName = item.name;
+                                                        }
+                                                        %>
+
+                                                        <% if ( subLanguageName && subLanguageName !==displayName ) { %>
+
+                                                            <div class="gz-food-subtitle"
+                                                                style="font-size: 13px; font-weight: 500; color: #64748b; line-height: 1.1;">
+                                                                <%= subLanguageName %>
+                                                            </div>
+
+                                                            <% } %>
+
+                                                </div>
+
+                                                <div class="gz-food-desc"
+                                                    style="font-size: 11px; color: #666; margin-bottom: 4px; height: 34px; overflow: hidden;">
+                                                    <%= displayShortDesc %>
+                                                </div>
+
+                                                <%
+                                                    const curCode = (form.data.paymentDetails?.currency || 'USD').toUpperCase();
+                                                    const zeroDecCurrencies = ['IDR', 'JPY', 'VND', 'KRW', 'TWD', 'THB', 'HUF'];
+                                                    const curSymbols = { 'IDR': 'Rp ', 'SGD': 'S$', 'USD': '$', 'EUR': '€', 'GBP': '£', 'JPY': '¥', 'MYR': 'RM ', 'THB': '฿', 'TWD': 'NT$', 'VND': '₫' };
+                                                    const curSymbol = curSymbols[curCode] !== undefined ? curSymbols[curCode] : (curCode + ' ');
+                                                    const isZeroDec = zeroDecCurrencies.includes(curCode);
+                                                    const rawPrice = Number(item.price || 0);
+                                                    const displayPriceText = isZeroDec ? Math.round(rawPrice).toLocaleString('id-ID') : rawPrice.toFixed(2);
+                                                %>
+                                                <div class="gz-food-price">
+                                                    <%= curSymbol %><%= displayPriceText %>
+                                                </div>
+
+                                                <button class="gz-btn-add <%= !isAvailable ? 'disabled' : '' %>"
+                                                    data-id="<%= item._id %>" <%=!isAvailable ? 'disabled' : '' %>
+                                                    >
+
+                                                    <%= isAvailable ? 'Select' : 'Unavailable' %>
+
+                                                        <span class="material-icons"
+                                                            style="font-size: 18px; margin-left: 4px;">
+                                                            <%= isAvailable ? 'chevron_right' : 'block' %>
+                                                        </span>
+
+                                                </button>
+
+                                            </div>
+                                        </div>
+
+                                        <% }); %>
+
+                            </div>
+                        </div>
+
+                        <% } %>
+
+                            <% }); %>
+
+        </div>
+        <div class="gz-cart-bar" id="cart_bar" style="display: none;">
+            <div class="gz-cart-summary">
+                <span class="gz-cart-count" id="cart_count">0</span>
+                <div class="gz-cart-totals">
+                    <small>Total Amount</small>
+                    <span id="cart_total">$0.00</span>
+                </div>
+            </div>
+            <button class="gz-btn-checkout">
+                Checkout <span class="material-icons">shopping_cart_checkout</span>
+            </button>
+        </div>
+    </div>
+    <div class="gz-bottom-sheet" id="selection_modal" style="display: none;">
+        <div class="gz-modal-content-card">
+            <div class="gz-modal-header">
+                <button onclick="closeModal()" class="gz-btn-back">
+                    <span class="material-icons">arrow_back</span>
+                </button>
+                <h3 id="modal_title">Customize Item</h3>
+                <div style="width:40px;">
+                </div>
+            </div>
+            <div class="gz-modal-body" id="modal_content">
+                <!-- Options inject here dynamically -->
+            </div>
+            <div class="gz-modal-footer">
+                <button class="gz-btn-add-cart" id="modal_add_btn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    <section id="checkout" class="page-section">
+        <div class="gz-checkout-dialog">
+            <!-- Header -->
+            <div class="gz-checkout-header">
+                <button id="btn_checkout_back_nav" type="button" class="gz-btn-back gz-checkout-header-back" aria-label="Back">
+                    <span class="material-icons">chevron_left</span>
+                </button>
+                <h3 id="checkout_page_title">Checkout</h3>
+                <div style="width: 32px;"></div>
+            </div>
+
+            <!-- Scrollable Body Content -->
+            <div class="gz-checkout-body">
+                <!-- Open Tab Banner (Appears if Round > 1) -->
+                <div id="open_tab_banner" class="gz-open-tab-banner" style="display: none;">
+                    <div class="banner-icon-wrap">
+                        <span class="material-icons">receipt_long</span>
+                    </div>
+                    <div class="banner-text-wrap">
+                        <h4 id="open_tab_banner_title">Open Tab — Round <span id="current_round_num">2</span></h4>
+                        <p>Items ordered in this round will be sent to the kitchen.</p>
+                    </div>
+                </div>
+
+                <!-- Card 1: Current Round Order Details -->
+                <div class="gz-order-card" id="current_round_card">
+                    <div class="gz-card-title-row">
+                        <span class="gz-card-title" id="current_round_title">CURRENT ROUND ITEMS</span>
+                        <span class="gz-round-badge" id="current_round_badge">Round 1</span>
+                    </div>
+                    <div id="checkout_items_list">
+                        <!-- Dynamically populated from window.cart -->
+                    </div>
+                </div>
+
+                <!-- Card 2: Previous Open Rounds (Shown when openBills exist for table) -->
+                <div class="gz-order-card" id="open_bills_card" style="display: none;">
+                    <div class="gz-card-title-row">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span class="material-icons" style="font-size: 18px; color: var(--theme-primary);">history</span>
+                            <span class="gz-card-title" style="margin-bottom: 0;">PREVIOUS OPEN ROUNDS</span>
+                        </div>
+                        <label class="gz-toggle-all-label" style="display: none !important;">
+                            <input type="checkbox" id="chk_select_all_open_bills" checked />
+                            <span>Pay All</span>
+                        </label>
+                    </div>
+                    <p class="gz-open-bills-hint">
+                        Check orders you wish to settle now. Uncheck to keep them open on your table tab.
+                    </p>
+                    <div id="open_bills_accordion_list">
+                        <!-- Injected dynamically from openBills data -->
+                    </div>
+                </div>
+
+                <!-- Card 3: Payment Method Selection -->
+                <div class="gz-order-card">
+                    <div class="gz-card-title">PAYMENT METHOD</div>
+                    <div class="gz-payment-methods-grid">
+                        <label class="gz-pay-card disabled" id="gz_pay_card" data-pay-method="ONLINE" data-xendit-method="card">
+                            <input type="radio" name="gz_payment_choice" value="ONLINE" disabled style="display: none;">
+                            <span class="material-icons">credit_card</span>
+                            <span class="pay-title-en">Card Payment</span>
+                            <span class="pay-title-id" style="display: none;">Pembayaran Kartu</span>
+                            <span class="pay-title-zh" style="display: none;">银行卡支付</span>
+                            <span class="pay-title-ja" style="display: none;">カード決済</span>
+                            <span class="pay-badge-coming-soon">Coming Soon</span>
+                        </label>
+                        <label class="gz-pay-card disabled" id="gz_pay_qr" data-pay-method="ONLINE" data-xendit-method="qr">
+                            <input type="radio" name="gz_payment_choice" value="ONLINE" disabled style="display: none;">
+                            <span class="material-icons">qr_code_2</span>
+                            <span class="pay-title-en">QR Payment</span>
+                            <span class="pay-title-id" style="display: none;">Pembayaran QR</span>
+                            <span class="pay-title-zh" style="display: none;">二维码支付</span>
+                            <span class="pay-title-ja" style="display: none;">QR決済</span>
+                            <span class="pay-badge-coming-soon">Coming Soon</span>
+                        </label>
+                        <label class="gz-pay-card active" id="gz_pay_cashier" data-pay-method="CASHIER">
+                            <input type="radio" name="gz_payment_choice" value="CASHIER" checked style="display: none;">
+                            <span class="material-icons">point_of_sale</span>
+                            <span class="pay-title-en">Pay at Cashier / Tab</span>
+                            <span class="pay-title-id" style="display: none;">Bayar di Kasir</span>
+                            <span class="pay-title-zh" style="display: none;">前台结账 / 记账</span>
+                            <span class="pay-title-ja" style="display: none;">レジでお支払い</span>
+                        </label>
+                    </div>
+
+                    <!-- Bill Breakdown Calculations -->
+                    <div class="gz-bill-calc">
+                        <div class="gz-bill-row">
+                            <span>Current Round Subtotal</span>
+                            <span id="bill_current_subtotal">Rp 0</span>
+                        </div>
+                        <div class="gz-bill-row" id="row_previous_bills_total" style="display: none;">
+                            <span>Selected Previous Rounds</span>
+                            <span id="bill_previous_total">Rp 0</span>
+                        </div>
+                        <div class="gz-bill-row">
+                            <span id="bill_service_label">Service Charge</span>
+                            <span id="bill_service">Rp 0</span>
+                        </div>
+                        <div class="gz-bill-row">
+                            <span id="bill_tax_label">Tax</span>
+                            <span id="bill_tax">Rp 0</span>
+                        </div>
+                        <div class="gz-bill-row gz-grand-total">
+                            <span>Total Payable Now</span>
+                            <span id="bill_total">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Action Button (Docked inside Dialog) -->
+            <div class="gz-checkout-footer">
+                <button class="gz-btn-place-order" onclick="processOrder()" type="button">
+                    <span id="gz_submit_order_text">Confirm & Send to Kitchen</span>
+                    <span id="btn_total_display">Rp 0</span>
+                </button>
+            </div>
+        </div>
+    </section>
+    <div id="edc_terminal_modal" class="gz-xendit-overlay" style="display: none;">
+        <div class="gz-xendit-modal-card" style="max-width: 440px; padding: 32px 24px;">
+            <div style="width: 72px; height: 72px; border-radius: 50%; background: #eff6ff; color: var(--theme-primary, #002663); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                <span class="material-icons" id="edc_modal_icon" style="font-size: 38px;">contactless</span>
+            </div>
+            <h2 id="edc_modal_title" style="margin: 0 0 8px 0; font-size: 22px; font-weight: 800; color: var(--theme-primary, #002663);">
+                Complete Payment on Terminal
+            </h2>
+            <p id="edc_modal_instruction" style="font-size: 15px; color: #475569; line-height: 1.5; margin: 0 0 20px 0;">
+                Please follow the instructions on the EDC terminal below.
+            </p>
+            <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px; margin-bottom: 20px;">
+                <div style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Amount Due</div>
+                <div id="edc_modal_amount" style="font-size: 26px; font-weight: 900; color: var(--theme-primary, #002663); margin-top: 2px;">Rp 0</div>
+            </div>
+            <div class="gz-xendit-spinner" id="edc_modal_spinner" aria-hidden="true" style="margin-bottom: 12px;">
+                <span class="material-icons">sync</span>
+            </div>
+            <p id="edc_modal_status" style="font-size: 14px; font-weight: 700; color: var(--theme-primary, #002663); margin: 0 0 18px 0;">
+                Waiting for EDC terminal...
+            </p>
+            <button type="button" id="btn_edc_cancel" class="gz-xendit-cancel-btn">
+                Cancel Payment
+            </button>
+        </div>
+    </div>
+    <div id="payment_qr_modal">
+        <div class="gz-payment-qr-card">
+            <h2 id="payment_status_text">Waiting for payment...</h2>
+            <p id="payment_qr_hint">Please scan the QR code using your banking application to complete your transaction.
+            </p>
+            <div class="gz-payment-qr-frame">
+                <img id="payment_qr_image" src="" alt="Payment Gateway QR">
+                <div id="payment_qr_local"></div>
+            </div>
+            <div id="midtrans_qr_url_section" class="gz-payment-qr-url">
+                <p>Please use this URL for mark as paid</p>
+                <div class="gz-payment-qr-url-row">
+                    <input id="midtrans_qr_url_input" type="text" readonly>
+                    <button id="btn_copy_midtrans_qr_url" type="button">Copy</button>
+                </div>
+            </div>
+            <div class="gz-payment-qr-timer">
+                <span class="material-icons">schedule</span>
+                <span id="qr_timer">5:00</span>
+            </div>
+            <div class="gz-payment-qr-actions">
+                <button id="btn_mark_paid" type="button">✔ Mark as Paid</button>
+                <button id="btn_mark_failed" type="button">✖ Mark as Failed</button>
+            </div>
+            <button type="button" id="btn_payment_qr_cancel" class="gz-xendit-cancel-btn">Cancel</button>
+        </div>
+    </div>
+    <div id="xendit_method_modal" class="gz-xendit-overlay gz-xendit-sheet">
+        <div class="gz-xendit-modal-card">
+            <div class="gz-xendit-modal-header">
+                <h3 id="xendit_method_title">Select Payment Method</h3>
+                <button type="button" id="btn_close_xendit_method" class="gz-xendit-close-btn"
+                    aria-label="Close">&times;</button>
+            </div>
+            <p id="xendit_method_subtitle" class="gz-xendit-subtitle">Choose how you want to pay online</p>
+            <div class="gz-xendit-options">
+                <button type="button" class="gz-xendit-option" id="xendit_opt_card" data-xendit-method="card">
+                    <span class="material-icons">credit_card</span>
+                    <span class="gz-xendit-option-label" id="xendit_opt_card_label">Card Payment</span>
+                </button>
+                <button type="button" class="gz-xendit-option" id="xendit_opt_qr" data-xendit-method="qr">
+                    <span class="material-icons">qr_code_2</span>
+                    <span class="gz-xendit-option-label" id="xendit_opt_qr_label">QR Payment</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="xendit_card_modal" class="gz-xendit-overlay">
+        <div class="gz-xendit-modal-card gz-xendit-card-processing">
+            <h2 id="xendit_card_title">Card Payment</h2>
+            <p id="xendit_card_hint">Please wait while we start your card payment.</p>
+            <div class="gz-xendit-spinner" aria-hidden="true">
+                <span class="material-icons">sync</span>
+            </div>
+            <p id="xendit_card_status">Initializing payment...</p>
+            <div class="gz-xendit-card-actions">
+                <button type="button" id="btn_xendit_card_paid">✔ Mark as Paid</button>
+                <button type="button" id="btn_xendit_card_failed">✖ Mark as Failed</button>
+            </div>
+            <button type="button" id="btn_xendit_card_cancel" class="gz-xendit-cancel-btn">Cancel</button>
+        </div>
+    </div>
+    <div id="receipt_modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 99999; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; font-family: sans-serif;">
+        <div
+            style="background: #ffffff; width: 100%; max-width: 600px; max-height: 90vh; border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+            <div class="gz-modal-header"
+                style="padding: 20px 24px; color: #ffffff; background: #4CAF50; display: flex; justify-content: space-between; align-items: center;">
+                <h3 id="receipt_title" style="margin: 0; font-size: 20px; font-weight: 700;">Order Confirmed!</h3>
+                <button id="btn_close_receipt_x"
+                    style="background: none; border: none; font-size: 24px; font-weight: bold; color: #ffffff; cursor: pointer; line-height: 1;">&times;</button>
+            </div>
+            <div class="gz-modal-body" style="padding: 24px; overflow-y: auto; flex: 1; background: #f8fafc;">
+                <div class="gz-order-card"
+                    style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; text-align: center;">
+                    <span class="material-icons success-ring"
+                        style="font-size: 56px; color: #4CAF50;">check_circle</span>
+                    <h2 style="margin: 10px 0 5px 0; font-size: 24px; color: #1e293b;">Order Number</h2>
+                    <h1 id="receipt_order_no" style="margin: 0; font-size: 36px; font-weight: 900; color: #002663;">---
+                    </h1>
+                    <p style="color: #64748b; margin: 5px 0 0 0; font-size: 14px;">Please look out for your order number
+                        on the queue screen.</p>
+                </div>
+                <div class="gz-order-card"
+                    style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin-top: 15px;">
+                    <div class="gz-card-title"
+                        style="font-weight: 700; color: #64748b; margin-bottom: 10px; font-size: 12px; letter-spacing: 0.5px;">
+                        ITEMS ORDERED</div>
+                    <div id="receipt_items_list">
+                    </div>
+                    <div class="gz-bill-calc"
+                        style="margin-top: 15px; border-top: 1px solid #f1f5f9; padding-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+                        <div class="gz-bill-row"
+                            style="display: flex; justify-content: space-between; font-size: 14px; color: #475569;">
+                            <span>Subtotal</span>
+                            <span id="receipt_subtotal">$0.00</span>
+                        </div>
+                        <div class="gz-bill-row"
+                            style="display: flex; justify-content: space-between; font-size: 14px; color: #475569;">
+                            <span id="receipt_service_label">Service Charge</span>
+                            <span id="receipt_service">$0.00</span>
+                        </div>
+                        <div class="gz-bill-row"
+                            style="display: flex; justify-content: space-between; font-size: 14px; color: #475569;">
+                            <span id="receipt_tax_label">Tax</span>
+                            <span id="receipt_tax">$0.00</span>
+                        </div>
+                        <div class="gz-bill-row gz-grand-total"
+                            style="display: flex; justify-content: space-between; border-top: 1px dashed #cbd5e1; padding-top: 10px; margin-top: 4px; font-size: 18px; font-weight: 800; color: #002663;">
+                            <span>Total Paid</span>
+                            <span id="receipt_total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="gz-modal-footer"
+                style="padding: 16px 24px; border-top: 1px solid #e2e8f0; background: #fafafa; display: flex; flex-direction: column; gap: 10px;">
+                <button id="btn_hardware_print_receipt" class="gz-btn-add-cart"
+                    style="background: #002663; color: #ffffff; border-radius: 8px; height: 46px; border: none; font-weight: 600; cursor: pointer; display: flex !important; align-items: center !important; justify-content: center !important;">
+                    <span class="material-icons" style="font-size: 20px; margin-right: 8px;">print</span>
+                    <span>Print Receipt</span>
+                </button>
+                <button id="btn_receipt_back"
+                    style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 8px; height: 46px; font-weight: 600; cursor: pointer;">Back
+                    to Main Menu</button>
+            </div>
+        </div>
+    </div>
+    <!-- THE ACTUAL PRINT CANVAS TETHERED TO YOUR JS/CSS -->
+    <div id="gz_thermal_print_canvas">
+        <div style="text-align: center; margin-bottom: 10px;" class="gz-print-meta-text">
+            <!--<h3 style="margin: 0; font-weight: bold;font-size:26px !important;">
+                <%=form.data.paymentDetails.name%>
+            </h3>
+            <div><span id="print_order_address">
+                </span>
+            </div>-->
+            <%=form.data.receiptHeader%>
+            <div style="text-align:center; margin:8px 0;">
+                <svg id="print_order_barcode"></svg>
+            </div>
+            <div>Order: <span id="print_order_no">
+                </span>
+            </div>
+            <div>Mode: <span id="print_order_mode"> </span>
+                <span style="padding: 0px 4px 0px 4px;">|</span>
+                Branch: <span id="print_order_branch" style="font-weight:bold;"></span>
+            </div>
+            <div id="print_order_table" style="display:none; font-size:11pt; font-weight:900; margin:2px 0;"></div>
+
+            <div>Date: <span id="print_order_date">
+                </span>
+            </div>
+        </div>
+        <div style="border-top: 1px dashed #000000; margin: 6px 0; width: 100%;">
+        </div>
+        <div id="print_items_container" style="width: 100%;">
+        </div>
+        <div style="border-top: 1px dashed #000000; margin: 6px 0; width: 100%;">
+        </div>
+        <div style="width: 100%;">
+            <div style="display: flex; justify-content: space-between;">
+                <span>Subtotal:</span>
+                <span id="print_subtotal">
+                </span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span>Service Charge:</span>
+                <span id="print_service">
+                </span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span>Tax:</span>
+                <span id="print_tax">
+                </span>
+            </div>
+            <div style="border-top: 1px dotted #000000; margin: 4px 0; width: 100%;">
+            </div>
+            <div class="gz-print-grand-total" style="display: flex; justify-content: space-between; font-weight: bold;">
+                <span>TOTAL:</span>
+                <span id="print_total">
+                </span>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 20px; padding-top: 5px;" class="gz-print-meta-text">
+        Thank you for your order!
+    </div>
+    <!-- ============================================================
+        CUSTOM AI CHATBOT - No Branding
+        ============================================================ -->
+    <!-- Chatbot Container -->
+    <div id="custom-chatbot-container">
+        <div class="custom-chatbot-header">
+            <span class="material-icons">smart_toy</span>
+            <span class="chatbot-title">Menu Assistant</span>
+            <button class="custom-chatbot-close" onclick="closeCustomChatbot()" aria-label="Close chat">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <div class="custom-chatbot-messages" id="custom-chat-messages">
+            <div class="custom-chat-message bot">
+                👋 Hello! How can I help you with your order today?
+            </div>
+        </div>
+        <div class="custom-chatbot-input">
+            <input type="text" id="custom-chat-input" placeholder="Type your message..." onkeydown="if(event.key==='Enter') sendCustomMessage()">
+            <button class="send-btn" onclick="sendCustomMessage()">
+                <span class="material-icons">send</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button id="chatbot-toggle-btn" class="gz-chatbot-toggle" style="display: none;" onclick="toggleCustomChatbot()" aria-label="Toggle Chatbot">
+        <span class="material-icons">chat</span>
+    </button>
+</div>

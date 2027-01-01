@@ -1,0 +1,20 @@
+{
+  "pageBeingLoaded": [
+    {
+      "id": 0,
+      "name": "pageBeingLoaded",
+      "type": "event",
+      "eventName": "Page being loaded",
+      "actions": []
+    }
+  ],
+  "pageLoaded": [
+    {
+      "id": 0,
+      "name": "pageLoaded",
+      "type": "eventafter",
+      "eventName": "Page loaded",
+      "actions": []
+    }
+  ]
+}

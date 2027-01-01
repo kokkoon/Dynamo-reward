@@ -1,0 +1,102 @@
+{
+  "$comment": "Local testing only. Same shape as the page Variables (form.data). Not imported into Glozic.",
+  "variables": {
+    "origin": null,
+    "appDetails": {},
+    "qrUI": null,
+    "host": null,
+    "ObjectID": null,
+    "genDocID": null,
+    "qrToken": "qrToken",
+    "qrTokenDecoded": null,
+    "terminal": "term",
+    "branch": "branch",
+    "paymentDetails": {},
+    "user": null,
+    "categories": [],
+    "member": {},
+    "memberVouchers": [],
+    "language": "language",
+    "slider": [],
+    "sliderBackground": null,
+    "theme": null,
+    "receiptHeader": null,
+    "device": null,
+    "tableNo": null,
+    "branchCode": null,
+    "menu": [],
+    "getDayRangeISO": null,
+    "matchStage": null,
+    "tempHolder": [
+      {
+        "$match": {
+          "branch": {
+            "$regex": "{{branchCode}}",
+            "$options": "i"
+          },
+          "tableNo": {
+            "$regex": "{{tableNo}}",
+            "$options": "i"
+          },
+          "$expr": {
+            "$and": [
+              {
+                "$ne": [
+                  {
+                    "$toLower": {
+                      "$ifNull": [
+                        "$paymentStatus",
+                        ""
+                      ]
+                    }
+                  },
+                  "paid"
+                ]
+              },
+              {
+                "$eq": [
+                  {
+                    "$dateToString": {
+                      "format": "%Y-%m-%d",
+                      "date": {
+                        "$dateFromString": {
+                          "dateString": "$orderTime"
+                        }
+                      },
+                      "timezone": "Asia/Singapore"
+                    }
+                  },
+                  {
+                    "$dateToString": {
+                      "format": "%Y-%m-%d",
+                      "date": "$$NOW",
+                      "timezone": "Asia/Singapore"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "openBills": []
+  },
+  "context": {
+    "user": {
+      "_id": "000000000000000000000001",
+      "firstName": "Test",
+      "lastName": "User",
+      "email": "test.user@example.com",
+      "status": true
+    },
+    "app": {
+      "id": "",
+      "name": "local-preview"
+    },
+    "tenant": {
+      "name": "local"
+    },
+    "query": {}
+  }
+}
