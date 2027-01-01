@@ -1,0 +1,475 @@
+<div class="pos-container" id="pos-main-container">
+    <!-- ===== MENU PANEL ===== -->
+    <div class="menu-panel" id="menu-panel">
+        <div class="pos-header">
+            <button type="button" class="mobile-drawer-close-btn" id="mobile-drawer-close-btn" title="Back to Cart">
+                <span class="material-icons">arrow_back</span>
+                <span class="back-text">Cart</span>
+                <span class="mobile-cart-badge" id="mobile-header-cart-count">(0)</span>
+            </button>
+            <div class="header-brand">
+                <span class="material-icons">restaurant</span>
+            </div>
+            <button class="pos-header-btn-refresh" id="btn-pos-reload" title="Reload POS Application">
+                <span class="material-icons">refresh</span>
+            </button>
+            <!-- Mode Switcher: Menu vs Orders (KDS View) -->
+            <div class="view-mode-tabs" id="view-mode-tabs">
+                <button type="button" class="view-tab active" data-view="menu" id="view-tab-menu">
+                    <span class="material-icons">restaurant_menu</span>
+                    <span>Menu</span>
+                </button>
+                <button type="button" class="view-tab" data-view="orders" id="view-tab-orders">
+                    <span class="material-icons">receipt_long</span>
+                    <span>Orders</span>
+                    <!-- Green: Food waiting on counter (Hidden when 0) -->
+                    <span class="orders-badge-pill badge-ready" id="header-badge-ready" title="Ready to serve (Food on counter)" style="display:none;"></span>
+                    <!-- Amber: Open unpaid tables (Hidden when 0) -->
+                    <span class="orders-badge-pill badge-unpaid" id="header-badge-unpaid" title="Unpaid bills pending settlement" style="display:none;"></span>
+                    <!-- Blue: Kitchen cooking (Hidden when 0) -->
+                    <span class="orders-badge-pill badge-active" id="header-badge-active" title="Kitchen orders in prep" style="display:none;"></span>
+                </button>
+            </div>
+
+            <div class="header-controls">
+                <!-- Branch & Terminal Info -->
+                <div class="location-info">
+                    <span class="material-icons" style="font-size:15px;">storefront</span>
+                    <span class="branch-name" id="branch-display">Main Branch</span>
+                    <span class="divider">|</span>
+                    <span class="material-icons" style="font-size:14px;">devices</span>
+                    <span class="terminal-name" id="terminal-display">POS Terminal</span>
+                </div>
+
+                <button class="quick-add-btn" id="quick-add-btn" type="button">
+                    <span class="material-icons">add_circle</span>
+                    Quick Add
+                </button>
+
+                <div class="datetime" id="current-datetime"></div>
+            </div>
+        </div>
+
+        <div class="category-tabs-wrapper">
+            <button class="category-scroll-btn left" onclick="scrollCategoryTabs(-1)">
+                <span class="material-icons" style="font-size:18px;">chevron_left</span>
+            </button>
+
+            <div class="category-tabs" id="category-tabs">
+                <!-- Categories rendered here -->
+            </div>
+
+            <button class="category-scroll-btn right" onclick="scrollCategoryTabs(1)">
+                <span class="material-icons" style="font-size:18px;">chevron_right</span>
+            </button>
+
+            <div class="category-search-wrapper">
+                <div class="category-search-box">
+                    <span class="material-icons" style="font-size:18px;color:#6c757d;">search</span>
+                    <input type="text" id="menu-search-input" placeholder="Search menu..."
+                        title="Search for menu items">
+                    <button id="menu-search-clear" class="search-clear-btn" style="display:none;"
+                        onclick="clearMenuSearch()">
+                        <span class="material-icons" style="font-size:16px;">close</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-grid-container">
+            <div class="menu-grid" id="menu-grid"></div>
+        </div>
+
+        <!-- NEW: Orders / KDS Queue Container -->
+        <div class="orders-view-container" id="orders-view-container" style="display:none;">
+            <!-- Orders Filter Bar -->
+            <div class="orders-toolbar">
+                <div class="orders-subtabs">
+                    <button type="button" class="orders-subtab" data-kds-filter="all">
+                        All <span class="badge" id="kds-count-all">0</span>
+                    </button>
+                    <button type="button" class="orders-subtab active" data-kds-filter="active">
+                        Active Queue <span class="badge" id="kds-count-active">0</span>
+                    </button>
+                    <button type="button" class="orders-subtab" data-kds-filter="ready">
+                        Ready to Serve <span class="badge" id="kds-count-ready">0</span>
+                    </button>
+                    <button type="button" class="orders-subtab orders-subtab--unpaid" data-kds-filter="unpaid">
+                        Unpaid Bills <span class="badge badge-unpaid" id="kds-count-unpaid">0</span>
+                    </button>
+                    <button type="button" class="orders-subtab" data-kds-filter="past">
+                        Completed / Past <span class="badge" id="kds-count-past">0</span>
+                    </button>
+                </div>
+                <div class="orders-search-wrapper">
+                    <span class="material-icons">search</span>
+                    <input type="text" id="orders-kds-search-input" placeholder="Search order #, table, customer..." autocomplete="off">
+                    <button type="button" id="orders-kds-refresh-btn" title="Refresh Orders">
+                        <span class="material-icons">sync</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Orders Ticket Cards Grid -->
+            <div class="orders-cards-grid" id="orders-cards-grid">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DRAGGABLE RESIZER SPLITTER ===== -->
+    <div class="pos-resizer" id="pos-resizer">
+        <div class="resizer-handle-line"></div>
+    </div>
+
+    <!-- ===== CART PANEL ===== -->
+    <div class="cart-panel" id="cart-panel">
+        <div class="mobile-drawer-tabs" id="mobile-drawer-tabs">
+            <!-- 1. Cart Tab -->
+            <button type="button" class="mobile-tab-btn active" id="mobile-nav-cart" data-view="cart">
+                <span class="material-icons">shopping_cart</span>
+                <div class="mobile-tab-label-wrap">
+                    <span>Cart</span>
+                    <span class="mobile-nav-count" id="mobile-nav-cart-count">(0)</span>
+                </div>
+            </button>
+
+            <!-- 2. Menu Tab -->
+            <button type="button" class="mobile-tab-btn" id="mobile-nav-menu" data-view="menu">
+                <span class="material-icons">restaurant_menu</span>
+                <span>Menu</span>
+            </button>
+
+            <!-- 3. Orders Tab (Labels & Badges inline side-by-side) -->
+            <button type="button" class="mobile-tab-btn" id="mobile-nav-orders" data-view="orders">
+                <span class="material-icons">receipt_long</span>
+                <div class="mobile-tab-label-wrap">
+                    <span>Orders</span>
+                    <span class="orders-badge-pill badge-ready" id="mobile-badge-ready" style="display:none !important;"></span>
+                    <span class="orders-badge-pill badge-unpaid" id="mobile-badge-unpaid" style="display:none !important;"></span>
+                    <span class="orders-badge-pill badge-active" id="mobile-badge-active" style="display:none !important;"></span>
+                </div>
+            </button>
+        </div>
+        <div class="cart-header">
+            <div class="cart-header-top">
+                <div class="cart-title-wrap">
+                    <h2>
+                        <span class="material-icons">shopping_cart</span>
+                        <span id="cart-title-text">Current Order</span>
+                        <span id="cart-count" style="font-size:13px;color:#6c757d;">(0)</span>
+                    </h2>
+                    <!-- Dynamic Loaded Order Badge: hidden on draft, visible when loaded from lookup/open bills -->
+                    <div id="cart-loaded-order-badge" class="loaded-order-badge" style="display:none;">
+                        <span class="order-id-label" id="cart-order-no-display">#OR2600-000</span>
+                        <span class="order-status-pill" id="cart-order-status-pill">UNPAID</span>
+                    </div>
+                </div>
+                <div class="cart-header-actions">
+                    <button class="btn-dock-toggle" id="btn-dock-toggle" type="button" title="Switch Cart Left / Right">
+                        <span class="material-icons">swap_horiz</span>
+                    </button>
+                    <div class="table-selector-wrap" title="Tap to enter table number or dine-in identifier">
+                        <span class="material-icons">table_restaurant</span>
+                        <input type="text" id="table-number" class="table-selector" placeholder="Table #" value="T-01" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-tab-rounds-bar" id="cart-tab-rounds-bar" style="display: none;">
+            <div class="cart-tab-rounds-header">
+                <span>Open Tab Rounds</span>
+                <span class="tab-badge" id="cart-tab-badge">Table 30</span>
+            </div>
+            <div class="cart-tab-rounds-list" id="cart-tab-rounds-list">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </div>
+
+        <div class="cart-items-container" id="cart-items">
+            <div style="text-align:center;color:#adb5bd;padding:40px 0;font-size:13px;">
+                <span class="material-icons"
+                    style="font-size:48px;display:block;margin-bottom:10px;">shopping_cart</span>
+                No items in cart<br>
+                <span style="font-size:11px;">Click on menu items or use Quick Add</span>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">0</span>
+            </div>
+            <div class="summary-row">
+                <span>Service Charge (10%)</span>
+                <span id="service-charge">0</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax (8%)</span>
+                <span id="tax">0</span>
+            </div>
+            <div class="summary-row total">
+                <span>Grand Total</span>
+                <span id="grand-total">0</span>
+            </div>
+
+            <div class="cart-actions">
+                <button class="btn-pos btn-clear" id="clear-cart">
+                    <span class="material-icons">delete</span> Clear
+                </button>
+                <button class="btn-pos btn-checkout" id="checkout-order" disabled>
+                    <span class="material-icons">check_circle</span> Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sticky Top-Edge Menu Blind -->
+<div class="blind-menu-container" id="blindMenuContainer">
+    <!-- The blind/dropdown panel that pulls down -->
+    <div class="blind-panel" id="blindPanel">
+        <div class="blind-content">
+            <!--<a href="#" class="blind-item">
+                <i class="fas fa-utensils"></i>
+                Business Setup
+            </a>-->
+            <a href="<%= form.data.host %>/page/public/menu-v2" class="blind-item">
+                <i class="fas fa-utensil-spoon"></i>
+                Menu Setup
+            </a>
+            <a href="<%= form.data.host %>/page/public/kds/all/<%= form.data.branch %>" class="blind-item">
+                <i class="fas fa-utensil-spoon"></i>
+                KDS Console
+            </a>
+        </div>
+    </div>
+
+    <!-- The handle/tab that pulls the blind down -->
+    <div class="blind-handle" id="blindHandle">
+        <i class="fas fa-chevron-down"></i>
+        <span>MENU</span>
+        <!--<i class="fas fa-chevron-down"></i> -->
+    </div>
+</div>
+
+<!-- ===== CUSTOM ITEM MODAL ===== -->
+<div id="custom-item-modal">
+    <div class="custom-modal-content">
+        <h2>
+            <span class="material-icons" style="color:#28a745;">add_circle</span>
+            Quick Add Custom Item
+        </h2>
+
+        <div class="form-group">
+            <label>Item Description *</label>
+            <input type="text" id="custom-item-name" placeholder="e.g., Daily Special, Chef's Choice, Extra Sauce"
+                autofocus>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Price *</label>
+                <input type="number" id="custom-item-price" placeholder="0.00" step="0.01" min="0">
+            </div>
+            <div class="form-group">
+                <label>Quantity</label>
+                <input type="number" id="custom-item-qty" value="1" min="1" max="99">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Category (Optional)</label>
+            <select id="custom-item-category">
+                <option value="Custom">Custom Item</option>
+                <option value="Daily Special">Daily Special</option>
+                <option value="Add-on">Add-on</option>
+                <option value="Modification">Modification</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Notes / Instructions (Optional)</label>
+            <textarea id="custom-item-notes" placeholder="e.g., No onions, extra spicy, special request..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn-cancel" id="custom-item-cancel">Cancel</button>
+            <button class="btn-confirm" id="custom-item-add">
+                <span class="material-icons" style="font-size:18px;">add</span>
+                Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== CHECKOUT MODAL ===== -->
+<div id="checkout-modal">
+    <div class="checkout-modal-content">
+        <div class="checkout-topbar">
+        <div class="checkout-location-info">
+            <div class="location-item" id="checkout-order-item" style="display:none;">
+            <span class="material-icons">receipt_long</span>
+            <strong id="checkout-order-no">—</strong>
+            </div>
+            <div class="location-item">
+            <span class="material-icons">store</span>
+            <span id="checkout-branch">Main Branch</span>
+            </div>
+            <div class="location-item">
+            <span class="material-icons">devices</span>
+            <span id="checkout-terminal">POS-001</span>
+            </div>
+            <div class="location-item">
+            <span class="material-icons">table_restaurant</span>
+            <strong id="checkout-table">T-01</strong>
+            </div>
+        </div>
+        <div class="checkout-amount-hero">
+            <div class="checkout-amount-label">Total Amount</div>
+            <div class="checkout-amount-value" id="modal-total">0</div>
+        </div>
+        </div>
+
+        <div id="checkout-step-container">
+            <!-- Steps rendered by JS: Pay Now / Pay Later, payment options -->
+        </div>
+    </div>
+</div>
+
+<!-- ===== RECEIPT MODAL ===== -->
+<div id="receipt-modal">
+    <div class="receipt-modal-content">
+        <div class="receipt-modal-header">
+            <h2>
+                <span class="material-icons">receipt_long</span>
+                Print Receipt
+            </h2>
+            <button type="button" class="receipt-close-btn" id="receipt-close-btn">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <div class="receipt-preview">
+            <div class="receipt-order-no" id="receipt-order-no">—</div>
+            <div class="receipt-payment-badge" id="receipt-payment-badge">Paid</div>
+            <div class="receipt-method-line" id="receipt-payment-method">Method: —</div>
+            <div class="receipt-items" id="receipt-items-list"></div>
+            <div class="receipt-totals">
+                <div class="receipt-row"><span>Subtotal</span><span id="receipt-subtotal">$0.00</span></div>
+                <div class="receipt-row"><span>Service Charge</span><span id="receipt-service">$0.00</span></div>
+                <div class="receipt-row"><span>Tax</span><span id="receipt-tax">$0.00</span></div>
+                <div class="receipt-row receipt-grand"><span>Grand Total</span><span id="receipt-total">$0.00</span>
+                </div>
+                <div class="receipt-row receipt-change" id="receipt-change-row" style="display:none;">
+                    <span>Change</span><span id="receipt-change">$0.00</span>
+                </div>
+            </div>
+            <div class="receipt-qr-section">
+                <div id="receipt-qr-display"></div>
+                <p class="receipt-qr-hint" id="receipt-qr-hint">Scan QR for order details</p>
+            </div>
+        </div>
+        <div class="receipt-modal-actions">
+            <button type="button" class="btn-cancel" id="receipt-skip-btn">
+                <span class="material-icons" style="font-size:16px;vertical-align:middle;">close</span>
+                Close
+            </button>
+            <button type="button" class="btn-confirm" id="receipt-print-btn">
+                <span class="material-icons" style="font-size:18px;">print</span>
+                Print Receipt
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden thermal print canvas -->
+<div id="pos-thermal-print-canvas" aria-hidden="true">
+    <div class="pos-print-meta">
+        <h3 class="pos-print-title" id="print-company-name"></h3>
+        <div id="print-order-address"></div>
+        <div>Order: <span id="print-order-no"></span></div>
+        <div class="pos-print-mode-branch">
+            Mode: <span id="print-order-mode">DINE IN</span>
+            <span class="pos-print-sep">|</span>
+            Branch: <strong id="print-order-branch"></strong>
+        </div>
+        <div>Date: <span id="print-order-date"></span></div>
+    </div>
+    <div class="pos-print-divider"></div>
+    <div id="print-items-container"></div>
+    <div class="pos-print-divider"></div>
+    <div class="pos-print-totals">
+        <div class="pos-print-row"><span>Subtotal:</span><span id="print-subtotal"></span></div>
+        <div class="pos-print-row"><span>Service Charge:</span><span id="print-service"></span></div>
+        <div class="pos-print-row"><span>Tax:</span><span id="print-tax"></span></div>
+        <div class="pos-print-divider pos-print-divider--dotted"></div>
+        <div class="pos-print-row pos-print-grand"><span>TOTAL:</span><span id="print-total"></span></div>
+        <div class="pos-print-row"><span>Method:</span><span id="print-payment-method"></span></div>
+
+        <!-- ADD THIS: Cash Received / Tendered row -->
+        <div class="pos-print-row" id="print-cash-row" style="display:none;">
+            <span>Cash Tendered:</span><span id="print-cash-received"></span>
+        </div>
+
+        <!-- Existing: Change row -->
+        <div class="pos-print-row" id="print-change-row" style="display:none;">
+            <span>Change:</span><span id="print-change"></span>
+        </div>
+    </div>
+    <div id="print-qr-container">
+        <div id="print-receipt-qr"></div>
+        <div class="pos-print-qr-caption">Scan above QR code to collect Reward!</div>
+    </div>
+</div>
+
+<!-- ===== ORDER LOOKUP MODAL ===== -->
+<div id="order-lookup-modal">
+    <div class="order-lookup-content">
+        <h2>
+            <span class="material-icons" style="color:#1a1a2e;">search</span>
+            Find Order
+        </h2>
+
+        <div class="lookup-input-group">
+            <div class="form-group">
+                <label>Enter Order Number or Order ID</label>
+                <div class="lookup-input-wrapper">
+                    <input type="text" id="order-lookup-input"
+                        placeholder="e.g., OR2600-126 or 6a4c1bd48d0d521e7fa60589">
+                    <button id="order-lookup-btn" class="lookup-btn">
+                        <span class="material-icons">search</span>
+                        Find
+                    </button>
+                </div>
+                <div class="lookup-hint">
+                    <span class="material-icons" style="font-size:14px;">info</span>
+                    Scan barcode or enter order number
+                </div>
+            </div>
+        </div>
+
+        <div id="order-lookup-results" style="display:none;">
+            <div class="lookup-divider">
+                <span>Order Found</span>
+            </div>
+            <div id="order-lookup-details">
+                <!-- Order details rendered here -->
+            </div>
+        </div>
+
+        <div id="order-lookup-error" style="display:none;" class="lookup-error">
+            <span class="material-icons">error</span>
+            <span id="order-lookup-error-msg">Order not found. Please check the order number and try again.</span>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn-cancel" id="order-lookup-cancel">Cancel</button>
+            <button class="btn-confirm" id="order-lookup-load" disabled>
+                <span class="material-icons">check_circle</span>
+                Load Order
+            </button>
+        </div>
+    </div>
+</div>
