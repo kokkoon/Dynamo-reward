@@ -144,11 +144,30 @@
     }
   }
 
+  function normalizeTicketArray(tickets) {
+    var flattened = [];
+    tickets.forEach(function(ticket) {
+      if (ticket && (Array.isArray(ticket.a) || Array.isArray(ticket.h))) {
+        if (Array.isArray(ticket.a)) flattened.push.apply(flattened, ticket.a);
+        if (Array.isArray(ticket.h)) flattened.push.apply(flattened, ticket.h);
+      } else {
+        flattened.push(ticket);
+      }
+    });
+    return flattened.map(function(ticket) {
+      if (!ticket || typeof ticket !== 'object' || ticket.sequenceNumber != null ||
+          ticket.number == null) return ticket;
+      return Object.assign({}, ticket, { sequenceNumber: ticket.number });
+    });
+  }
+
   function toTicketArray(value) {
-    if (Array.isArray(value)) return value;
-    if (value && Array.isArray(value.tickets)) return value.tickets;
-    if (value && value.data && Array.isArray(value.data.tickets)) return value.data.tickets;
-    if (value && Array.isArray(value.data)) return value.data;
+    if (Array.isArray(value)) return normalizeTicketArray(value);
+    if (value && Array.isArray(value.tickets)) return normalizeTicketArray(value.tickets);
+    if (value && value.data && Array.isArray(value.data.tickets)) {
+      return normalizeTicketArray(value.data.tickets);
+    }
+    if (value && Array.isArray(value.data)) return normalizeTicketArray(value.data);
     return [];
   }
 
