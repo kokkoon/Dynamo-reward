@@ -1,0 +1,67 @@
+<div class="ods-board">
+    <div class="ods-header">
+        <div class="header-left">
+            <div class="header-brand">
+                <span class="material-icons">tv</span>
+                <h1><span id="company-name"><%= form.data.paymentDetails.name %></span></h1>
+            </div>
+            <button class="ods-header-btn-refresh" id="btn-ods-reload" title="Reload Order Display">
+                <span class="material-icons">refresh</span>
+            </button>
+            <div class="header-divider"></div>
+            <div class="header-location">
+                <span class="material-icons">storefront</span>
+                <span class="branch-name" id="header-branch"><%= form.data.branch || 'Main Branch' %></span>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="ods-title-pill">
+                <span class="material-icons">notifications_active</span>
+                <span>ORDER STATUS DISPLAY</span>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <button class="header-sound-btn" id="btn-toggle-ods-sound" title="Toggle Ready Chime">
+                <span class="material-icons" id="ods-sound-icon">volume_up</span>
+            </button>
+            <div class="header-divider"></div>
+            <div class="header-datetime" id="header-datetime">
+                <span class="material-icons">schedule</span>
+                <span id="header-time"><%= moment().format("HH:mm") %></span>
+                <span class="date" id="header-date"><%= moment().format("DD MMM YYYY") %></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="ods-container">
+        <!-- LEFT PANEL: IN PREPARATION -->
+        <section class="ods-panel panel-preparing">
+            <div class="panel-header">
+                <div class="panel-title-group">
+                    <span class="material-icons">skillet</span>
+                    <h2>PREPARING</h2>
+                </div>
+                <span class="panel-count-badge" id="preparing-count">0</span>
+            </div>
+            <div class="ods-grid preparing-grid" id="preparing-orders-grid">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: READY FOR COLLECTION -->
+        <section class="ods-panel panel-ready">
+            <div class="panel-header">
+                <div class="panel-title-group">
+                    <span class="material-icons">check_circle</span>
+                    <h2>READY FOR COLLECTION</h2>
+                </div>
+                <span class="panel-count-badge" id="ready-count">0</span>
+            </div>
+            <div class="ods-grid ready-grid" id="ready-orders-grid">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+    </div>
+</div>

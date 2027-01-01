@@ -1,0 +1,440 @@
+/* ============================================================
+   MODULE 1: MASTER CONTROLLER VIEWPORT ARCHITECTURE (FORM.IO SAFE)
+   ============================================================ */
+html:has(.ods-board),
+body:has(.ods-board),
+body:has(.ods-board) #root,
+body:has(.ods-board) .default-layout,
+body:has(.ods-board) #layout-wrapper,
+body:has(.ods-board) .main-content,
+body:has(.ods-board) #main-page-content,
+body:has(.ods-board) .container-fluid,
+body:has(.ods-board) .view-page-layout,
+body:has(.ods-board) .bg-white,
+body:has(.ods-board) .home-page-remove-margin-default,
+body:has(.ods-board) #formio,
+body:has(.ods-board) .formio-form,
+body:has(.ods-board) [ref="webform"],
+body:has(.ods-board) .ods-board {
+    height: 100vh !important;
+    max-height: 100vh !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    background: #0f172a !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body:has(.ods-board) .formio-component-form,
+body:has(.ods-board) .formio-component-form > div,
+body:has(.ods-board) div[ref="component"]:has(> .ods-board),
+body:has(.ods-board) div[ref="component"]:has(.ods-container),
+body:has(.ods-board) .formio-component-htmlelement {
+    height: 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    flex: 1 !important;
+    min-height: 0 !important;
+}
+
+/* ============================================================
+   MODULE 2: SIGNAGE HEADER BAR
+   ============================================================ */
+.ods-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 8px 24px !important;
+    background: #1e293b !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    min-height: 56px !important;
+    max-height: 56px !important;
+    box-sizing: border-box !important;
+}
+
+.ods-header .header-left,
+.ods-header .header-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    flex-shrink: 0 !important;
+}
+
+.ods-header .header-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.ods-header .header-brand .material-icons {
+    font-size: 26px !important;
+    color: #22c55e !important;
+}
+
+.ods-header .header-brand h1 {
+    margin: 0 !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: 0.4px !important;
+}
+
+.ods-header .header-divider {
+    width: 1px !important;
+    height: 24px !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.ods-header .header-location {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 14px !important;
+    color: #94a3b8 !important;
+}
+
+.ods-header .header-location .branch-name {
+    color: #f8fafc !important;
+    font-weight: 600 !important;
+}
+
+.ods-header .header-center {
+    flex: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+}
+
+.ods-title-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: rgba(34, 197, 94, 0.12) !important;
+    border: 1px solid rgba(34, 197, 94, 0.35) !important;
+    color: #4ade80 !important;
+    padding: 5px 16px !important;
+    border-radius: 20px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+}
+
+.ods-title-pill .material-icons {
+    font-size: 16px !important;
+}
+
+.ods-header-btn-refresh,
+.ods-header .header-sound-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #94a3b8 !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 30px !important;
+    width: 32px !important;
+    padding: 0 !important;
+    transition: all 0.2s ease !important;
+}
+
+.ods-header .header-sound-btn {
+    color: #22c55e !important;
+}
+
+.ods-header .header-sound-btn.muted {
+    color: #ef4444 !important;
+    border-color: rgba(239, 68, 68, 0.35) !important;
+}
+
+.ods-header-btn-refresh:hover,
+.ods-header .header-sound-btn:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+}
+
+.ods-header-btn-refresh.reloading .material-icons {
+    animation: odsSpin 0.75s linear infinite !important;
+    color: #22c55e !important;
+}
+
+@keyframes odsSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.ods-header .header-datetime {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 14px !important;
+    color: #94a3b8 !important;
+}
+
+.ods-header .header-datetime #header-time {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 16px !important;
+}
+
+/* ============================================================
+   MODULE 3: TWO-COLUMN SIGNAGE SPLIT BOARD
+   ============================================================ */
+.ods-container {
+    display: grid !important;
+    grid-template-columns: 1fr 1.15fr !important;
+    gap: 20px !important;
+    padding: 20px 24px !important;
+    flex: 1 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: #0f172a !important;
+}
+
+.ods-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    background: #1e293b !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    overflow: hidden !important;
+    min-height: 0 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+.panel-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 16px 22px !important;
+    flex-shrink: 0 !important;
+}
+
+.panel-title-group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.panel-title-group h2 {
+    margin: 0 !important;
+    font-size: 22px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px !important;
+    color: #ffffff !important;
+}
+
+.panel-title-group .material-icons {
+    font-size: 28px !important;
+    color: #ffffff !important;
+}
+
+.panel-count-badge {
+    background: rgba(0, 0, 0, 0.28) !important;
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    padding: 4px 16px !important;
+    border-radius: 999px !important;
+    min-width: 44px !important;
+    text-align: center !important;
+}
+
+/* Preparing Header Theme (Amber / Slate) */
+.panel-preparing .panel-header {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+    border-bottom: 2px solid #f59e0b !important;
+}
+
+/* Ready Header Theme (Vibrant Emerald Green) */
+.panel-ready {
+    border: 2px solid rgba(34, 197, 94, 0.45) !important;
+}
+
+.panel-ready .panel-header {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%) !important;
+    border-bottom: 2px solid #22c55e !important;
+}
+
+/* ============================================================
+   MODULE 4: ORDER NUMBER TILES & ANIMATIONS
+   ============================================================ */
+.ods-grid {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    padding: 20px !important;
+    display: grid !important;
+    gap: 16px !important;
+    align-content: start !important;
+}
+
+.preparing-grid {
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)) !important;
+}
+
+.ready-grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important;
+}
+
+.ods-order-card {
+    border-radius: 12px !important;
+    padding: 18px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    position: relative !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+    user-select: none !important;
+}
+
+/* Preparing Card Style */
+.ods-order-card.status-preparing {
+    background: #334155 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-left: 6px solid #f59e0b !important;
+    color: #f8fafc !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+.ods-order-card.status-preparing .ods-order-no {
+    font-size: 36px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px !important;
+    line-height: 1.1 !important;
+    color: #ffffff !important;
+}
+
+/* Ready Card Style */
+.ods-order-card.status-ready {
+    background: #ecfdf5 !important;
+    border: 2px solid #22c55e !important;
+    border-left: 8px solid #16a34a !important;
+    color: #064e3b !important;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28) !important;
+}
+
+.ods-order-card.status-ready .ods-order-no {
+    font-size: 46px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.5px !important;
+    line-height: 1.05 !important;
+    color: #065f46 !important;
+}
+
+.ods-table-pill {
+    margin-top: 8px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    padding: 3px 12px !important;
+    border-radius: 999px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+.status-preparing .ods-table-pill {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #cbd5e1 !important;
+}
+
+.status-ready .ods-table-pill {
+    background: #d1fae5 !important;
+    color: #047857 !important;
+}
+
+/* Pulse animation when an order just moved to READY */
+@keyframes odsReadyArrivalPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7), 0 8px 20px rgba(22, 163, 74, 0.35);
+        background-color: #ecfdf5;
+    }
+    50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0), 0 12px 28px rgba(34, 197, 94, 0.65);
+        background-color: #bbf7d0;
+    }
+}
+
+.ods-order-card.just-ready {
+    animation: odsReadyArrivalPulse 1.3s infinite ease-in-out !important;
+    z-index: 10 !important;
+}
+
+.ods-order-card.just-ready::before {
+    content: "NOW READY" !important;
+    position: absolute !important;
+    top: -11px !important;
+    background: #16a34a !important;
+    color: #ffffff !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.8px !important;
+    padding: 2px 10px !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+}
+
+.ods-empty-state {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 48px 20px !important;
+    color: #64748b !important;
+    text-align: center !important;
+}
+
+.ods-empty-state .material-icons {
+    font-size: 48px !important;
+    margin-bottom: 10px !important;
+    opacity: 0.45 !important;
+}
+
+.ods-empty-state p {
+    margin: 0 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+/* ============================================================
+   MODULE 5: RESPONSIVE BREAKPOINTS (TV, 1024x768, PORTRAIT)
+   ============================================================ */
+@media screen and (min-width: 1600px) {
+    .ods-order-card.status-preparing .ods-order-no { font-size: 44px !important; }
+    .ods-order-card.status-ready .ods-order-no { font-size: 58px !important; }
+    .preparing-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important; }
+    .ready-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important; }
+}
+
+@media screen and (max-width: 1024px) {
+    .ods-container {
+        gap: 12px !important;
+        padding: 12px 14px !important;
+    }
+    .panel-header { padding: 12px 16px !important; }
+    .panel-title-group h2 { font-size: 17px !important; }
+    .ods-order-card.status-preparing .ods-order-no { font-size: 28px !important; }
+    .ods-order-card.status-ready .ods-order-no { font-size: 36px !important; }
+}
+
+@media screen and (max-width: 768px) {
+    .ods-container {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: 1fr 1.2fr !important;
+    }
+    .ods-title-pill { display: none !important; }
+}
