@@ -1,10 +1,24 @@
-[]
 [
-  {
+    {
     "url": "",
     "var": "branchId",
+    "verified": false,
     "type": "JsExpression",
+    "filters": [],
+    "role_id": "",
+    "tenant": "dynamo-dev",
     "defaultValue": "return(String(_var.request.body && _var.request.body.branchId || '').trim())",
-    "tenant": "dynamo-dev"
+    "accessFiledValues": [],
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "last",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "options": "[]"
   }
 ]
