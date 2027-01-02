@@ -5,5 +5,7 @@
     "query": {},
     "body": {}
   },
-  "variables": {}
+  "variables": {
+    "branchId": null
+  }
 }
