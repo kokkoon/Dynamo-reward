@@ -273,7 +273,55 @@
   text-align: center;
 }
 
-.queue-kiosk .qk-issued-ticket[hidden],
+.queue-kiosk .qk-ticket-dialog {
+  width: min(440px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100vh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--qk-ink);
+}
+
+.queue-kiosk .qk-ticket-dialog::backdrop {
+  background: rgb(20 29 23 / 62%);
+  backdrop-filter: blur(3px);
+}
+
+.queue-kiosk .qk-ticket-dialog .qk-issued-ticket {
+  margin: 0;
+  padding: 25px 22px 20px;
+  border-style: solid;
+  box-shadow: 0 24px 70px rgb(10 20 12 / 25%);
+}
+
+.queue-kiosk .qk-ticket-dialog-title {
+  margin: 0;
+  color: #596757;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.queue-kiosk .qk-modal-countdown {
+  margin: 14px auto 0;
+  max-width: 300px;
+  color: #687466;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.queue-kiosk .qk-modal-countdown strong { color: var(--qk-green); }
+
+.queue-kiosk .qk-modal-status {
+  margin: 12px 0 0;
+  color: #8f352d;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.queue-kiosk .qk-modal-status[hidden],
 .queue-kiosk .qk-provisional-note[hidden],
 .queue-kiosk .qk-sync-notice[hidden] { display: none; }
 
@@ -313,13 +361,13 @@
 .queue-kiosk .qk-print-button:hover { background: var(--qk-green-dark); }
 .queue-kiosk .qk-print-button .material-icons { font-size: 17px; }
 
-.queue-kiosk .qk-another-button {
+.queue-kiosk .qk-cancel-retry {
   min-height: 40px;
   padding: 8px 12px;
-  border: 1px solid #cfe0d1;
+  border: 1px solid #efc2bd;
   border-radius: 9px;
   background: #fff;
-  color: var(--qk-green);
+  color: #8f352d;
   cursor: pointer;
   font-size: 11px;
   font-weight: 750;

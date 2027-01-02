@@ -2,21 +2,25 @@
   'use strict';
 
   var ISSUE_ENDPOINT = 'endpoint/queue-number';
+  var CANCEL_ENDPOINT = 'endpoint/queue-ticket';
   var SYNC_ENDPOINT = 'endpoint/queue-ticket/sync';
   var LIST_ENDPOINT = 'endpoint/queue-tickets';
   var REFRESH_INTERVAL_MS = 30000;
+  var CONFIRM_TIMEOUT_MS = 10000;
   var root;
   var formData;
   var socketRefreshTimeout;
+  var ticketConfirmationTimer;
+  var ticketCountdownInterval;
   var state = {
     branchId: '',
     branch: null,
     branches: [],
     serviceDate: '',
     serverTickets: [],
+    optimisticTickets: [],
     pendingTickets: [],
-    lastIssuedTicket: null,
-    lastTicketProvisional: false,
+    pendingConfirmation: null,
     lastSequence: 0,
     syncing: false,
     issuing: false,
@@ -188,13 +192,26 @@
     }, 0);
   }
 
+  function sameTicket(first, second) {
+    if (!first || !second) return false;
+    if (first.clientTicketId && second.clientTicketId) {
+      return first.clientTicketId === second.clientTicketId;
+    }
+    if (first._id && second._id) return first._id === second._id;
+    var firstSequence = Number(first.sequenceNumber);
+    var secondSequence = Number(second.sequenceNumber);
+    return Number.isFinite(firstSequence) && Number.isFinite(secondSequence) &&
+      firstSequence === secondSequence;
+  }
+
   function currentTickets() {
     var combined = state.serverTickets.slice();
-    var knownIds = new Set(combined.map(function(ticket) {
-      return ticket.clientTicketId || ticket._id || '';
-    }).filter(Boolean));
-    state.pendingTickets.forEach(function(ticket) {
-      if (!knownIds.has(ticket.clientTicketId)) combined.push(ticket);
+    [state.optimisticTickets, state.pendingTickets].forEach(function(localTickets) {
+      localTickets.forEach(function(ticket) {
+        if (!combined.some(function(existing) { return sameTicket(existing, ticket); })) {
+          combined.push(ticket);
+        }
+      });
     });
     return combined;
   }
@@ -528,6 +545,126 @@
     }
   }
 
+  function clearTicketConfirmationTimers() {
+    if (ticketConfirmationTimer) window.clearTimeout(ticketConfirmationTimer);
+    if (ticketCountdownInterval) window.clearInterval(ticketCountdownInterval);
+    ticketConfirmationTimer = null;
+    ticketCountdownInterval = null;
+  }
+
+  function updateTicketCountdown() {
+    if (!state.pendingConfirmation) return;
+    var remaining = Math.max(
+      0,
+      Math.ceil((state.pendingConfirmation.expiresAt - Date.now()) / 1000)
+    );
+    byId('qk-countdown').textContent = String(remaining);
+  }
+
+  function showTicketModal(ticket, provisional) {
+    clearTicketConfirmationTimers();
+    state.pendingConfirmation = {
+      ticket: ticket,
+      provisional: provisional,
+      expiresAt: Date.now() + CONFIRM_TIMEOUT_MS,
+      canceling: false
+    };
+    byId('qk-issued-number').textContent = formatTicketNumber(ticket.sequenceNumber);
+    byId('qk-issued-party').textContent = guestDescription(ticket) + ' in your party';
+    byId('qk-provisional-note').hidden = !provisional;
+    byId('qk-modal-countdown').hidden = false;
+    byId('qk-modal-status').hidden = true;
+    byId('qk-modal-status').textContent = '';
+    byId('qk-print-status').hidden = true;
+    byId('qk-print-ticket').disabled = false;
+    byId('qk-cancel-retry').hidden = true;
+    updateTicketCountdown();
+
+    var dialog = byId('qk-ticket-dialog');
+    if (!dialog.open) dialog.showModal();
+    ticketCountdownInterval = window.setInterval(updateTicketCountdown, 250);
+    ticketConfirmationTimer = window.setTimeout(cancelPendingTicket, CONFIRM_TIMEOUT_MS);
+  }
+
+  function confirmTicketPrint() {
+    var confirmation = state.pendingConfirmation;
+    if (!confirmation || confirmation.canceling) return;
+    clearTicketConfirmationTimers();
+    state.pendingConfirmation = null;
+    byId('qk-cancel-retry').hidden = true;
+    var dialog = byId('qk-ticket-dialog');
+    if (dialog.open) dialog.close();
+    printQueueTicket(confirmation.ticket, confirmation.provisional);
+  }
+
+  function removeTicketFromLocalLists(ticket) {
+    state.serverTickets = state.serverTickets.filter(function(item) {
+      return !sameTicket(item, ticket);
+    });
+    state.optimisticTickets = state.optimisticTickets.filter(function(item) {
+      return !sameTicket(item, ticket);
+    });
+    state.pendingTickets = state.pendingTickets.filter(function(item) {
+      return !sameTicket(item, ticket);
+    });
+  }
+
+  async function cancelPendingTicket() {
+    var confirmation = state.pendingConfirmation;
+    if (!confirmation || confirmation.canceling) return;
+    clearTicketConfirmationTimers();
+    confirmation.canceling = true;
+    byId('qk-modal-countdown').hidden = true;
+    byId('qk-modal-status').textContent = 'Time expired. Cancelling your ticket…';
+    byId('qk-modal-status').hidden = false;
+    byId('qk-cancel-retry').hidden = true;
+    byId('qk-print-ticket').disabled = true;
+
+    try {
+      if (confirmation.provisional) {
+        var previousPending = state.pendingTickets.slice();
+        removeTicketFromLocalLists(confirmation.ticket);
+        if (!writeCache()) {
+          state.pendingTickets = previousPending;
+          throw new Error('This device could not save the cancellation.');
+        }
+      } else {
+        var response = await fetch(getEndpointUrl(CANCEL_ENDPOINT), {
+          method: 'POST',
+          headers: makeHeaders(),
+          body: JSON.stringify({
+            branchId: state.branchId,
+            clientTicketId: confirmation.ticket.clientTicketId
+          })
+        });
+        var result = await readResponse(response);
+        if (result.cancelled !== true || String(result.status).toUpperCase() !== 'CANCELLED') {
+          throw new Error(result.error || 'The server did not confirm cancellation.');
+        }
+        removeTicketFromLocalLists(confirmation.ticket);
+      }
+
+      state.pendingConfirmation = null;
+      var dialog = byId('qk-ticket-dialog');
+      if (dialog.open) dialog.close();
+      renderQueue();
+      showMessage('Ticket ' + formatTicketNumber(confirmation.ticket.sequenceNumber) +
+        ' was cancelled because it was not printed in time.', 'success');
+      if (!confirmation.provisional) {
+        refreshTickets().catch(function(error) {
+          showMessage('Ticket cancelled, but the waiting list could not be refreshed: ' + error.message, 'warning');
+        });
+      }
+    } catch (error) {
+      confirmation.canceling = false;
+      byId('qk-modal-status').textContent =
+        'The ticket may still be active. Print it to keep the ticket, or retry cancellation. ' + error.message;
+      byId('qk-modal-status').hidden = false;
+      byId('qk-print-ticket').disabled = false;
+      byId('qk-cancel-retry').hidden = false;
+    }
+  }
+
   function makeLocalTicket(adults, children, clientTicketId) {
     var serverMaximum = maxSequence(state.serverTickets);
     state.lastSequence = Math.max(state.lastSequence, serverMaximum) + 1;
@@ -605,7 +742,7 @@
         ticket.children = children;
         ticket.partySize = adults + children;
         ticket.status = ticket.status || 'WAITING';
-        state.serverTickets.push(ticket);
+        state.optimisticTickets.push(ticket);
         state.lastSequence = Math.max(state.lastSequence, Number(ticket.sequenceNumber));
         writeCache();
       } catch (requestError) {
@@ -630,20 +767,14 @@
       }
     }
 
-    byId('qk-issued-number').textContent = formatTicketNumber(ticket.sequenceNumber);
-    byId('qk-issued-party').textContent = guestDescription(ticket) + ' in your party';
-    byId('qk-provisional-note').hidden = !provisional;
-    byId('qk-issued-ticket').hidden = false;
-    state.lastIssuedTicket = ticket;
-    state.lastTicketProvisional = provisional;
     renderQueue();
     state.issuing = false;
     byId('qk-submit').querySelector('span:last-child').textContent = 'Get a queue ticket';
     setConnectionStatus();
-    printQueueTicket(ticket, provisional);
+    showTicketModal(ticket, provisional);
 
     if (!provisional) {
-      refreshTickets(ticket).catch(function(refreshError) {
+      refreshTickets().catch(function(refreshError) {
         showMessage('Ticket issued, but the waiting list could not be refreshed: ' + refreshError.message, 'warning');
       });
     }
@@ -702,7 +833,7 @@
     }
   }
 
-  async function refreshTickets(preserveTicket) {
+  async function refreshTickets() {
     if (!navigator.onLine || !state.branchId) {
       renderQueue();
       return;
@@ -715,23 +846,25 @@
     });
     var result = await readResponse(response);
     var refreshedTickets = toTicketArray(result);
-    var ticketMissingFromResponse = preserveTicket && isWaiting(preserveTicket) &&
-      !refreshedTickets.some(function(ticket) {
-        return ticket && (
-          (preserveTicket.clientTicketId &&
-            ticket.clientTicketId === preserveTicket.clientTicketId) ||
-          (preserveTicket._id && ticket._id === preserveTicket._id) ||
-          (Number.isFinite(Number(preserveTicket.sequenceNumber)) &&
-            Number(ticket.sequenceNumber) === Number(preserveTicket.sequenceNumber))
-        );
+    state.optimisticTickets = state.optimisticTickets.filter(function(ticket) {
+      var serverTicket = refreshedTickets.find(function(item) {
+        return sameTicket(item, ticket);
       });
-    if (ticketMissingFromResponse) refreshedTickets.push(preserveTicket);
+      return !serverTicket || isWaiting(serverTicket);
+    });
     state.serverTickets = refreshedTickets;
     state.lastSequence = Math.max(state.lastSequence, maxSequence(state.serverTickets));
     writeCache();
     renderQueue();
-    if (ticketMissingFromResponse) {
-      showMessage('Ticket issued, but it is not in the server queue response yet. Showing it temporarily.', 'warning');
+    var unconfirmedTickets = state.optimisticTickets.filter(function(ticket) {
+      return !refreshedTickets.some(function(item) {
+        return sameTicket(item, ticket);
+      });
+    });
+    if (unconfirmedTickets.length) {
+      showMessage('The server has not confirmed ticket ' +
+        formatTicketNumber(unconfirmedTickets[0].sequenceNumber) +
+        ' yet; it remains visible on this kiosk.', 'warning');
     }
   }
 
@@ -769,6 +902,7 @@
       state.branch = selectedBranch;
       state.branchId = branchId(selectedBranch);
       state.serverTickets = ticketsForBranch(state.branchId);
+      state.optimisticTickets = [];
       state.pendingTickets = [];
       state.lastSequence = maxSequence(state.serverTickets);
       readCache();
@@ -790,12 +924,10 @@
         var min = Number(input.min);
         var max = Number(input.max);
         input.value = Math.max(min, Math.min(max, Number(input.value) + Number(stepButton.getAttribute('data-step'))));
-      } else if (event.target.closest('#qk-another-ticket')) {
-        byId('qk-issued-ticket').hidden = true;
       } else if (event.target.closest('#qk-print-ticket')) {
-        if (state.lastIssuedTicket) {
-          printQueueTicket(state.lastIssuedTicket, state.lastTicketProvisional);
-        }
+        confirmTicketPrint();
+      } else if (event.target.closest('#qk-cancel-retry')) {
+        cancelPendingTicket();
       } else if (event.target.closest('#qk-refresh')) {
         refreshTickets().catch(function(error) {
           showMessage('Could not refresh the waiting list: ' + error.message, 'error');
@@ -807,6 +939,11 @@
 
     root.addEventListener('submit', function(event) {
       if (event.target.id === 'qk-ticket-form') issueTicket(event);
+    });
+
+    byId('qk-ticket-dialog').addEventListener('cancel', function(event) {
+      event.preventDefault();
+      cancelPendingTicket();
     });
 
     window.addEventListener('online', function() {

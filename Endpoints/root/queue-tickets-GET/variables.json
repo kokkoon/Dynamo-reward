@@ -53,7 +53,7 @@
     "isAllowPagination": false,
     "isAdvanceFilter": true,
     "isjsonquery": false,
-    "advanceFilterJsonValue": "[\n  {\n    \"$match\": {\n      \"createdTime\": { \"$gte\": \"{{today}}\" },\n      \"branchId\": { \"$eq\": \"{{branchId}}\" }\n    }\n  },\n  {\n    \"$sort\": { \"createdTime\": 1 }\n  },\n  {\n    \"$facet\": {\n      \"a\": [\n        { \"$match\": { \"status\": { \"$nin\": [\"CALLED\", \"MISSED\"] } } }\n      ],\n      \"h\": [\n        { \"$match\": { \"status\": { \"$in\": [\"CALLED\", \"MISSED\"] } } },\n        { \"$sort\": { \"createdTime\": -1 } }\n      ]\n    }\n  }\n]",
+    "advanceFilterJsonValue": "[\n  {\n    \"$match\": {\n      \"createdTime\": {\n        \"$gte\": \"{{today}}\"\n      },\n      \"branchId\": {\n        \"$eq\": \"{{branchId}}\"\n      }\n    }\n  },\n  {\n    \"$sort\": {\n      \"createdTime\": 1\n    }\n  },\n  {\n    \"$facet\": {\n      \"a\": [\n        {\n          \"$match\": {\n            \"status\": {\n              \"$nin\": [\n                \"CALLED\",\n                \"MISSED\",\n                \"CANCELLED\"\n              ]\n            }\n          }\n        }\n      ],\n      \"h\": [\n        {\n          \"$match\": {\n            \"status\": {\n              \"$in\": [\n                \"CALLED\",\n                \"MISSED\",\n                \"CANCELLED\"\n              ]\n            }\n          }\n        },\n        {\n          \"$sort\": {\n            \"createdTime\": -1\n          }\n        }\n      ]\n    }\n  }\n]",
     "jsonquery": "",
     "isDateRangeFilter": false,
     "dataOrder": "first",

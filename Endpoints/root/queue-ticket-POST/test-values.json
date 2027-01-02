@@ -3,7 +3,44 @@
   "request": {
     "method": "POST",
     "query": {},
-    "body": {}
+    "body": {
+      "branchId": "test-branch-id",
+      "clientTicketId": "test-ticket-id"
+    }
   },
-  "variables": {}
+  "variables": {
+    "req": {
+      "body": {
+        "branchId": "test-branch-id",
+        "clientTicketId": "test-ticket-id"
+      }
+    },
+    "branchId": "test-branch-id",
+    "clientTicketId": "test-ticket-id",
+    "ticketToCancel": [
+      {
+        "_id": "test-document-id",
+        "branchId": "test-branch-id",
+        "clientTicketId": "test-ticket-id",
+        "status": "WAITING"
+      }
+    ],
+    "cancelValidation": {
+      "valid": true,
+      "error": "",
+      "ticketId": "test-document-id",
+      "ticket": {
+        "_id": "test-document-id",
+        "branchId": "test-branch-id",
+        "clientTicketId": "test-ticket-id",
+        "status": "WAITING"
+      }
+    },
+    "cancelUpdate": {
+      "_id": "test-document-id",
+      "branchId": "test-branch-id",
+      "clientTicketId": "test-ticket-id",
+      "status": "CANCELLED"
+    }
+  }
 }

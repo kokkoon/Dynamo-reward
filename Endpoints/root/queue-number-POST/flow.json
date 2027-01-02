@@ -18,7 +18,7 @@
           "actionName": "queryJson",
           "isDisabled": false,
           "properties": {
-            "reqBody": "{\n  \"mobile\": \"{{request.body.mobile}}\",\n  \"branchId\": \"{{branchId}}\",\n  \"number\": \"{{newNumber}}\",\n  \"status\": \"WAITING\"\n}",
+            "reqBody": "{\n  \"mobile\": \"{{request.body.mobile}}\",\n  \"branchId\": \"{{branchId}}\",\n  \"clientTicketId\": \"{{request.body.clientTicketId}}\",\n  \"number\": \"{{newNumber}}\",\n  \"adults\": \"{{request.body.adults}}\",\n  \"children\": \"{{request.body.children}}\",\n  \"partySize\": \"{{request.body.partySize}}\",\n  \"serviceDate\": \"{{request.body.serviceDate}}\",\n  \"timeZone\": \"{{request.body.timeZone}}\",\n  \"status\": \"WAITING\"\n}",
             "variable": "newQueue",
             "requestType": "1",
             "isRequestBody": false,

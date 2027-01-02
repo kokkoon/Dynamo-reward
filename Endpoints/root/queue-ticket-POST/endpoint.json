@@ -1,10 +1,10 @@
 {
-  "title": "Queue Ticket",
+  "title": "Cancel Queue Ticket",
   "endpointName": "queue-ticket",
   "requestMethod": "POST",
   "responseType": "json",
-  "description": "Issue a branch queue ticket with an idempotency key - created in Studio",
-  "endpointScope": 2,
+  "description": "Cancel an unconfirmed waiting ticket for its branch",
+  "endpointScope": 1,
   "externalAccess": false,
   "enableLogs": false,
   "pathName": "root"

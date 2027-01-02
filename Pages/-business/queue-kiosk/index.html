@@ -75,23 +75,7 @@
           </p>
         </form>
 
-        <section class="qk-issued-ticket" id="qk-issued-ticket" aria-live="polite" hidden>
-          <div class="qk-issued-check material-icons" aria-hidden="true">check_circle</div>
-          <p class="qk-eyebrow">YOUR TICKET NUMBER</p>
-          <p class="qk-issued-number" id="qk-issued-number">—</p>
-          <p class="qk-issued-party" id="qk-issued-party"></p>
-          <p class="qk-provisional-note" id="qk-provisional-note" hidden>
-            Saved on this device while offline. Your number is provisional and may conflict with another ticket until it syncs.
-          </p>
-          <p class="qk-print-status" id="qk-print-status" role="status" aria-live="polite" hidden></p>
-          <div class="qk-ticket-actions">
-            <button class="qk-print-button" id="qk-print-ticket" type="button">
-              <span class="material-icons" aria-hidden="true">print</span>
-              <span>Print ticket</span>
-            </button>
-            <button class="qk-another-button" id="qk-another-ticket" type="button">Add another party</button>
-          </div>
-        </section>
+        <p class="qk-print-status" id="qk-print-status" role="status" aria-live="polite" hidden></p>
       </section>
 
       <section class="qk-card qk-queue-card" aria-labelledby="qk-queue-title">
@@ -139,4 +123,30 @@
       Please listen for your ticket number when it is called.
     </p>
   </main>
+
+  <dialog class="qk-ticket-dialog" id="qk-ticket-dialog" aria-labelledby="qk-ticket-dialog-title">
+    <section class="qk-issued-ticket">
+      <div class="qk-issued-check material-icons" aria-hidden="true">confirmation_number</div>
+      <h2 class="qk-ticket-dialog-title" id="qk-ticket-dialog-title">Your queue ticket</h2>
+      <p class="qk-issued-number" id="qk-issued-number">—</p>
+      <p class="qk-issued-party" id="qk-issued-party"></p>
+      <p class="qk-provisional-note" id="qk-provisional-note" hidden>
+        Saved on this device while offline. This number is provisional until it syncs.
+      </p>
+      <p class="qk-modal-countdown" id="qk-modal-countdown">
+        Tap <strong>Print ticket</strong> within <strong id="qk-countdown">10</strong> seconds to keep your place.
+        Otherwise, the ticket will be cancelled.
+      </p>
+      <p class="qk-modal-status" id="qk-modal-status" role="alert" hidden></p>
+      <div class="qk-ticket-actions">
+        <button class="qk-print-button" id="qk-print-ticket" type="button">
+          <span class="material-icons" aria-hidden="true">print</span>
+          <span>Print ticket</span>
+        </button>
+        <button class="qk-cancel-retry" id="qk-cancel-retry" type="button" hidden>
+          Retry cancellation
+        </button>
+      </div>
+    </section>
+  </dialog>
 </div>

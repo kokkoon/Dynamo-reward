@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "url": "",
+    "var": "req",
+    "type": "Request",
+    "tenant": "dynamo-dev"
+  },
+  {
+    "url": "",
+    "var": "branchId",
+    "type": "JsExpression",
+    "defaultValue": "return(String(_var.req.body && _var.req.body.branchId || '').trim())",
+    "tenant": "dynamo-dev"
+  },
+  {
+    "url": "",
+    "var": "clientTicketId",
+    "type": "JsExpression",
+    "defaultValue": "return(String(_var.req.body && _var.req.body.clientTicketId || '').trim())",
+    "tenant": "dynamo-dev"
+  },
+  {
+    "url": "",
+    "var": "ticketToCancel",
+    "type": "Collection",
+    "filters": [
+      {
+        "index": 0,
+        "condition_type": "$and",
+        "filters": [
+          {
+            "index": 0,
+            "condition_type": "$and",
+            "filter": {
+              "field": "branchId",
+              "op": "eq",
+              "dataField": "{{branchId}}"
+            }
+          },
+          {
+            "index": 1,
+            "condition_type": "$and",
+            "filter": {
+              "field": "clientTicketId",
+              "op": "eq",
+              "dataField": "{{clientTicketId}}"
+            }
+          }
+        ]
+      }
+    ],
+    "connId": "69e09d398af0a8001effc120",
+    "role_id": "",
+    "tenant": "dynamo-dev",
+    "isAllowPagination": false,
+    "isAdvanceFilter": false,
+    "isjsonquery": false,
+    "advanceFilterJsonValue": "",
+    "jsonquery": "",
+    "isDateRangeFilter": false,
+    "dataOrder": "first",
+    "sorting_field": "sid",
+    "pageNo": "",
+    "pageRecord": "",
+    "accessFiledValues": [],
+    "options": "[]"
+  },
+  {
+    "url": "",
+    "var": "cancelValidation",
+    "type": "JsExpression",
+    "defaultValue": "const ticket = Array.isArray(_var.ticketToCancel) ? _var.ticketToCancel[0] : null;\nconst status = String(ticket && ticket.status || '').toUpperCase();\nconst validStatus = ['WAITING', 'QUEUED', 'PENDING'].includes(status);\nlet error = '';\nif (!_var.branchId) error = 'branchId is required.';\nelse if (!_var.clientTicketId) error = 'clientTicketId is required.';\nelse if (!ticket) error = 'Ticket was not found for this branch.';\nelse if (!validStatus) error = 'Ticket is no longer waiting.';\nelse if (!(ticket._id || ticket.documentId)) error = 'Ticket record ID is unavailable.';\nreturn({ valid: !error, error: error, ticketId: ticket && (ticket._id || ticket.documentId), ticket: ticket })",
+    "tenant": "dynamo-dev"
+  },
+  {
+    "url": "",
+    "var": "cancelUpdate",
+    "type": "JsExpression",
+    "defaultValue": "const ticket = _var.cancelValidation.ticket;\nreturn(ticket ? Object.assign({}, ticket, { status: 'CANCELLED' }) : {})",
+    "tenant": "dynamo-dev"
+  }
+]
