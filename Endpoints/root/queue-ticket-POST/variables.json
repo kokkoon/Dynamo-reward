@@ -1,1 +1,10 @@
 []
+[
+  {
+    "url": "",
+    "var": "branchId",
+    "type": "JsExpression",
+    "defaultValue": "return(String(_var.request.body && _var.request.body.branchId || '').trim())",
+    "tenant": "dynamo-dev"
+  }
+]
