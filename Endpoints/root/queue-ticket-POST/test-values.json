@@ -6,6 +6,10 @@
     "body": {}
   },
   "variables": {
-    "branchId": null
+    "branchId": null,
+    "clientTicketId": null,
+    "ticketToCancel": [],
+    "cancelValidation": null,
+    "cancelUpdate": null
   }
 }
