@@ -4,7 +4,7 @@
   "requestMethod": "POST",
   "responseType": "json",
   "description": "Issue a branch queue ticket with an idempotency key - created in Studio",
-  "endpointScope": 2,
+  "endpointScope": 1,
   "externalAccess": false,
   "enableLogs": false,
   "pathName": "root"
